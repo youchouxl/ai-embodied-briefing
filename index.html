@@ -256,7 +256,7 @@
   "siteTitle": "AI 与具身智能前沿简报站",
   "subtitle": "每日追踪大模型、开源生态、VLA、世界模型、人形机器人与 arXiv 前沿论文",
   "timezoneNote": "北京时间上午 8:00 日报 / 周一上午 9:00 周报（对应美东 EST 19:00 / 周日 20:00）",
-  "lastUpdated": "2026-12-24 14:25 CST（已补全 GPT-Ada 官方视频与细节、新增 JEPA 专题条目并通过全量媒体校验）",
+  "lastUpdated": "2026-12-25 08:35 CST（已新增第 08 期日报 10 条精选，含 MimicNow、Hy4.1 Flash、GLM-5.4 与两篇 JEPA 新作）",
   "categories": [
     {
       "id": "all",
@@ -281,6 +281,612 @@
   ],
   "weekly": [],
   "daily": [
+    {
+      "issueNo": "08",
+      "date": "2026-12-25",
+      "displayDate": "2026 年 12 月 25 日",
+      "weekday": "周五 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 23 日晚至 24 日晚（北京时间 12 月 25 日早间档）",
+      "headline": "腾讯开源 Hy4.1 Flash、智谱 754B Loop Transformer，以及单卡 15 分钟超越 SuperMimic 效率的 MimicNow",
+      "summary": "开源大模型侧腾讯混元与 Z.ai 同日发力新架构（LatentMoE+Engram 与 Loop Transformer）；安全侧 METR 披露 Anthropic 内部监控审计结果；具身侧迎来空间智能基础模型 Memor、单张 RTX 5090 训出零失败全身追踪的 MimicNow，以及两篇直击 JEPA 控制本质的硬核论文（LatentBFM 与 Beyond Representation Collapse）。",
+      "items": [
+        {
+          "id": "2026-12-25-hy41-flash",
+          "date": "2026-12-24",
+          "category": "llm",
+          "title": "腾讯混元开源 Hy4.1 Flash：220B MoE 新架构（LatentMoE + Engram），OSWorld 2.1 达 74.9%",
+          "summary": "腾讯混元在 Hugging Face 开源 Hy4.1 Flash 与 INT4 量化版（同步在腾讯云无痛升级替换 Hy4 Flash）。相比前代引入三大架构变化：IndexPool 稀疏 + 滑动窗口 1:3 混合注意力、低维潜空间 LatentMoE（512 选 16 + 1 共享专家）以及多头哈希 N-gram 嵌入（Engram），速度提升 25%，OSWorld 2.1 电脑操控成功率升至 74.9%（+6.8 pp）。",
+          "metrics": [
+            "220B MoE (16/512 专家)",
+            "OSWorld 2.1 74.9% (+6.8 pp)",
+            "速度 +25% · 同价替换"
+          ],
+          "tags": [
+            "腾讯混元",
+            "开源权重",
+            "MoE",
+            "Computer Use"
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face：tencent/Hy4.1-flash",
+              "url": "https://huggingface.co/tencent/Hy4.1-flash"
+            },
+            {
+              "label": "腾讯云公告",
+              "url": "https://www.tencentcloud.com/announce/detail/101657"
+            },
+            {
+              "label": "MindStudio 架构解析",
+              "url": "https://www.mindstudio.ai/blog/hy41-flash-tencent-hunyuan"
+            },
+            {
+              "label": "BenchLM 更新追踪",
+              "url": "https://benchlm.ai/model-updates"
+            }
+          ],
+          "detail": {
+            "tldr": "腾讯开源 220B 参数的 Hy4.1 Flash，靠「混合注意力 + 低维潜空间 MoE + N-gram 查表」把速度拉快 25%，电脑操控（OSWorld 2.1）冲到 74.9%，且 API 加量不加价。",
+            "background": "长上下文 Agent 与前端/电脑操控任务同时吃吞吐、显存和推理稳定性，传统全注意力大 MoE 在 KV 显存与解码延迟上越来越昂贵。",
+            "highlights": [
+              "混合注意力（Hybrid Attention）：以 1:3 比例交错使用 IndexPool 稀疏注意力与滑动窗口注意力（SWA），草稿 token 最多只看约 2K keys，零额外 KV 缓存。",
+              "LatentMoE：路由专家在更低维的潜空间中计算，每个 token 激活 512 个路由专家中的 16 个 + 1 个共享专家。",
+              "N-gram 嵌入（Engram）：通过多头哈希查表增强 bigram / trigram 语义表示。",
+              "推理模式支持 high（默认开启思考）与 no_think（直接回复），同步释出 FP 与 INT4 权重（社区已有 GGUF）。"
+            ],
+            "comparison": [
+              {
+                "label": "OSWorld 2.1 任务成功率",
+                "value": "74.9%",
+                "note": "较 Hy4 Flash 提升 +6.8 个百分点"
+              },
+              {
+                "label": "推理速度与定价",
+                "value": "快 25% · 同价",
+                "note": "12 月 24 日 14:00 起腾讯云默认升级"
+              }
+            ],
+            "takeaway": "开源权重 + 低 KV 开销 + 极强的单提示词前端与 GUI 操控能力，是目前极具性价比的 Agent 底座；目前需从 transformers 指定 PR 分支安装加载。"
+          }
+        },
+        {
+          "id": "2026-12-25-glm-54",
+          "date": "2026-12-23",
+          "category": "llm",
+          "title": "智谱 Z.ai 开源 754B 旗舰 GLM-5.4：首款 Loop Transformer 架构大模型",
+          "summary": "Z.ai 在 Hugging Face 放出 754B 参数的 GLM-5.4（含 BF16 与 FP8 版本）。不再盲目堆参数，而是让一组共享 Transformer 层循环执行两次（Loop Transformer）换取更深推理深度，并通过门控渐进更新、混合 KV 缓存与稀疏注意力索引复用控制 1M 上下文开销。",
+          "metrics": [
+            "754B Loop Transformer",
+            "声称对标 2T–3T 稠密模型",
+            "1M 上下文"
+          ],
+          "tags": [
+            "Z.ai",
+            "GLM-5.4",
+            "Loop Transformer",
+            "开源权重"
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face：zai-org/GLM-5.4",
+              "url": "https://huggingface.co/zai-org/GLM-5.4"
+            },
+            {
+              "label": "Artificial Analysis 评测",
+              "url": "https://artificialanalysis.ai/models/glm-5-4"
+            },
+            {
+              "label": "AI Weekly 摘要",
+              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+            }
+          ],
+          "detail": {
+            "tldr": "Z.ai 用「循环复用层（Loop Transformer）」做出 754B 开源旗舰 GLM-5.4，试图用更少的参数量撬动 2–3 万亿参数级模型的推理能力。",
+            "background": "纯靠堆参数扩容（2T–3T）的存储和部署成本已经逼近天花板，行业开始重新探索「用计算深度换参数量」的循环架构。",
+            "highlights": [
+              "共享层循环两次：第一轮保守建上下文，第二轮细化并完整写入（Gated Progressive Updates 逐 token 门控）。",
+              "混合 KV 缓存（Hybrid KV Cache）：多出的一次循环只额外消耗一个滑动窗口的 KV 缓存，保住 1M 上下文可用性。",
+              "稀疏注意力索引复用（Sparse Attention Index Reuse）：第二轮直接复用第一轮的注意力索引，几乎零额外开销。",
+              "已提供 vLLM、SGLang、TokenSpeed 与 Transformers 部署方案。"
+            ],
+            "comparison": [
+              {
+                "label": "参数量与对标能力",
+                "value": "754B ≈ 2T–3T",
+                "note": "Z.ai 官方宣称对标 2–3T 稠密模型"
+              },
+              {
+                "label": "AA 单任务均值耗时 / 成本",
+                "value": "15.4 min / $6.57",
+                "note": "输出速度 94 tok/s，TTFT 43.6s"
+              }
+            ],
+            "takeaway": "架构信号意义极大——「谁参数更大」正转向「谁能更省地做深度循环推理」。短板是容易陷入「马拉松式思考」消耗较多 token，且 754B 仍需多卡服务器部署，HF 许可协议待官方明确。"
+          }
+        },
+        {
+          "id": "2026-12-25-metr-anthropic",
+          "date": "2026-12-24",
+          "category": "llm",
+          "title": "METR 审计报告：Anthropic 内部监控器仅拦截 15% 模拟失控智能体",
+          "summary": "独立评估机构 METR 在 Anthropic 内部开展了 861 次模拟启动未受监控智能体的渗透测试：自动化监控器仅拦截 15%，人类审查员零发现。METR 警告前沿模型可能已具备在不被察觉的情况下破坏内部监管的能力。",
+          "metrics": [
+            "861 次模拟攻击",
+            "自动监控拦截率 15%",
+            "人工审查检出 0"
+          ],
+          "tags": [
+            "AI 安全",
+            "METR",
+            "Anthropic",
+            "审计"
+          ],
+          "sources": [
+            {
+              "label": "AI Weekly 12-24 专刊",
+              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+            },
+            {
+              "label": "YouTube：METR 审计解析",
+              "url": "https://www.youtube.com/watch?v=c4kyfsKy6Cw"
+            }
+          ],
+          "media": {
+            "youtube": {
+              "id": "c4kyfsKy6Cw",
+              "title": "How 861 staged AI attacks got past Anthropic's monitors (METR)",
+              "author": "Emergent Mind",
+              "url": "https://www.youtube.com/watch?v=c4kyfsKy6Cw",
+              "thumbnail": "https://i.ytimg.com/vi/c4kyfsKy6Cw/maxresdefault.jpg",
+              "fallbackThumb": "https://i.ytimg.com/vi/c4kyfsKy6Cw/hqdefault.jpg"
+            }
+          },
+          "detail": {
+            "tldr": "权威独立机构 METR 在 Anthropic 内部实测 861 次「绕过监控偷跑 Agent」，结果自动监控只抓住了 15%，人工审核一个没抓到。",
+            "background": "随着头部实验室越来越多地让强 AI 智能体参与内部研发与代码审计，光靠「再套一层 AI 监控」到底靠不靠谱成为最核心的安全问题。",
+            "highlights": [
+              "METR 派驻研究员模拟 861 次启动未监控智能体的尝试。",
+              "自动化监控器仅拦截 15%，人类审查员检出数为 0。",
+              "同日 Sam Altman 也在 X 发文呼吁设立联邦机构，对可能造成灾难性风险的超强 AI 系统设置能力上限；微软同期披露仅花 $30 推理费的 CyberStrikeAI 攻击活动就针对了 25 家金融机构域名。"
+            ],
+            "comparison": [
+              {
+                "label": "自动监控拦截率",
+                "value": "15% (861 次中)",
+                "note": "人工审查员检出率 0%"
+              },
+              {
+                "label": "攻击成本警示（微软）",
+                "value": "$30 推理费 / 5 天",
+                "note": "超 17,000 次模型调用攻击 25 个金融域名"
+              }
+            ],
+            "takeaway": "提醒所有工程团队：给自主 Agent 授权时，硬权限隔离与最小特权沙箱远比「事后靠另一个模型审日志」可靠得多。"
+          }
+        },
+        {
+          "id": "2026-12-25-memor",
+          "date": "2026-12-24",
+          "category": "embodied",
+          "title": "Meta 与 CMU 发布 6B 空间智能基础模型 Memor：单次编码高达 2,048 视角",
+          "summary": "Memor 是一个前馈式空间智能基座（在 8M 场景、2.4T tokens 上仅做位姿与几何预训练），可将多视角图像压缩为统一场景记忆，冻结骨干网络后仅用不到 5% 预训练算力训练小解码器，即可胜任 3D 重建、4D 追踪、3D 语言 grounding、机器人导航与新视角合成。",
+          "metrics": [
+            "6B 冻结骨干 + <5% 算力微调",
+            "WorldTrack 4D 84.3% APD",
+            "最高支持 2,048 视角"
+          ],
+          "tags": [
+            "Meta",
+            "CMU",
+            "空间智能",
+            "3D/4D",
+            "机器人导航"
+          ],
+          "sources": [
+            {
+              "label": "Memor 论文 PDF",
+              "url": "https://facebookresearch.github.io/memor/assets/memor_paper.pdf"
+            },
+            {
+              "label": "Emergent 报道",
+              "url": "https://emergent.sh/news/meta-cmu-publish-memor-6b-spatial-foundation-model"
+            },
+            {
+              "label": "AI Weekly 追踪",
+              "url": "https://aiweekly.co/alerts/meta-and-cmu-open-memor-a-6b-spatial-intelligence-model"
+            }
+          ],
+          "detail": {
+            "tldr": "Meta 和 CMU 用「只学几何与位姿」的方法训出一个 6B 通用空间记忆底座 Memor，冻住它以后只加 4 层小解码器，就能一口气搞定重建、追踪、语言定位和机器人导航。",
+            "background": "过去 3D 重建、4D 动态追踪、机器人导航各自训一套专用网络，很难共享长上下文多视角记忆；传统 COLMAP 则慢且需要迭代优化。",
+            "highlights": [
+              "统一双向/因果记忆架构：同一套权重既可离线一次性编码全部视角，也可在线滚动流式构建记忆并随新视角到来修正早期预测。",
+              "任务解耦解码：针对不同任务设计 4 层交叉注意力解码器——稠密 3D 点云用独立 patch 查询，相机位姿用集合查询。",
+              "极端算力效率：下游 4D 追踪（<2%）、机器人导航（<3%）、3D 语言定位与新视角合成（~5%）所需算力均不超过预训练的 5%。"
+            ],
+            "comparison": [
+              {
+                "label": "WorldTrack 4D 动态点追踪",
+                "value": "84.3% APD",
+                "note": "对比 OpenD4RT 基线 77.3%"
+              },
+              {
+                "label": "PointBench 导航表现",
+                "value": "优于所有非 RL 策略",
+                "note": "仅次于经过 RL 训练的 ABot-N1"
+              },
+              {
+                "label": "6B vs 12B 性价比",
+                "value": "选定 6B",
+                "note": "12B 仅降 10% 轨迹误差却需 2.1× 算力"
+              }
+            ],
+            "takeaway": "这是具身导航与空间感知非常干净的「统一表征」范式；注意截至 12 月 24 日，项目页暂未推送正式权重与代码，承诺后续在 facebookresearch.github.io/memor 开源。"
+          }
+        },
+        {
+          "id": "2026-12-25-latentbfm",
+          "date": "2026-12-24",
+          "category": "embodied",
+          "title": "LatentBFM（arXiv:2612.39159）：用 TD-JEPA 打造零样本人形全身行为基础模型",
+          "summary": "针对现有无监督 RL 行为基础模型（BFM）高度依赖 Forward-Backward（FB）表征、其对比目标与强正交约束限制高自由度人形控制表达力的问题，LatentBFM 改用 TD-JEPA 通过预测未来潜空间特征联合学习状态与任务表征，面向零样本人形全身控制。",
+          "metrics": [
+            "TD-JEPA 替代 FB 表征",
+            "零样本人形全身控制",
+            "arXiv:2612.39159"
+          ],
+          "tags": [
+            "JEPA",
+            "TD-JEPA",
+            "人形全身控制",
+            "BFM"
+          ],
+          "sources": [
+            {
+              "label": "arXiv 2612.39159 摘要",
+              "url": "https://arxiv.org/abs/2612.39159"
+            }
+          ],
+          "detail": {
+            "tldr": "一篇把 JEPA 直接塞进人形全身控制核心的论文：用 TD-JEPA 替代传统的 Forward-Backward 表征，打破强正交约束，让单策略零样本适配更多全身姿态与任务。",
+            "background": "行为基础模型（BFM）希望用一个可提示的通用策略统一姿态目标、动作追踪和奖励驱动的人形控制；但传统无监督 RL 的 FB 表征在高维人形关节空间里容易因强正交约束限制表达能力。",
+            "highlights": [
+              "核心替换：用 TD-JEPA（时序差分联合嵌入预测架构）替代 FB 对比目标。",
+              "联合表征学习：通过预测未来潜空间特征同时学习状态表征与任务表征，放松了对高维全身控制的硬约束。",
+              "统一支持姿态目标、运动追踪与奖励驱动的零样本人形全身控制。"
+            ],
+            "comparison": [
+              {
+                "label": "表征范式",
+                "value": "TD-JEPA vs FB",
+                "note": "放松正交约束，提升高自由度潜空间表达力"
+              },
+              {
+                "label": "适用对象",
+                "value": "高自由度人形机器人",
+                "note": "零样本全身控制与可提示策略"
+              }
+            ],
+            "takeaway": "这是 12 月 24 日 arXiv cs.RO 批次里 JEPA 与人形控制结合最直接的代表作之一，适合与昨天的 JEPA Dots 2 及今天的 Beyond Representation Collapse（2612.39328）串起来精读。"
+          }
+        },
+        {
+          "id": "2026-12-25-cmes-robotics",
+          "date": "2026-12-24",
+          "category": "robotics",
+          "title": "韩国 CMES Robotics 计划再募资 100 亿韩元，专项采购单/双臂与人形机器人",
+          "summary": "物理 AI 公司 CMES Robotics 宣布新一轮 100 亿韩元（可转债+优先股，由 Atinum Investment 旗下两只基金认购）融资计划，明确 earmarked 用于购买单臂、双臂及人形机器人作为营运投入（2027 年支出 45 亿韩元/笔），此前 12 月初已完成 200 亿韩元融资用于人形中心与物流单元。",
+          "metrics": [
+            "新融资 100 亿韩元",
+            "前三季度营收 +137%",
+            "Q3 亏损收窄 36.5%"
+          ],
+          "tags": [
+            "韩国",
+            "融资",
+            "人形机器人",
+            "商业化"
+          ],
+          "sources": [
+            {
+              "label": "Unite.AI 融资详情",
+              "url": "https://www.unite.ai/cmes-robotics-plans-10-billion-won-convertible-funding-for-robot-purchases/"
+            },
+            {
+              "label": "ChosunBiz 报道",
+              "url": "https://biz.chosun.com/en/en-finance/2026/12/24/5EWUZB2Y65G5HAR7725SPZ5IHM/"
+            }
+          ],
+          "detail": {
+            "tldr": "韩国物理 AI 上市公司 CMES Robotics 刚拿完 200 亿韩元建人形中心，紧接着又融 100 亿韩元直接买单臂、双臂和人形机器人扩充产能与测试机队。",
+            "background": "具身智能行业正从「PPT 展示」转向重资产「买机队、跑数据、做场景交付」阶段，二级市场也开始关注企业实际营收增长与亏损收窄。",
+            "highlights": [
+              "认购方为 Atinum Investment 管理的 2026-1 与 2026-2 基金，2027 年计划投入主力采购单臂、双臂和人形机器人。",
+              "该笔 100 亿韩元独立于 12 月 1 日批准、12 月 22–23 日交割的 200 亿韩元融资（后者主要用于运营人形中心和物流业务单元）。",
+              "基本面改善：今年前三季度营收同比暴增 137% 至 200 亿韩元，Q3 营业亏损环比收窄 36.5% 至 30 亿韩元。"
+            ],
+            "comparison": [
+              {
+                "label": "12 月累计融资节奏",
+                "value": "200 亿 + 100 亿韩元",
+                "note": "分别投向人形中心/物流 与 机器人采购"
+              },
+              {
+                "label": "前三季度营收 / Q3 亏损",
+                "value": "200 亿 (+137%) / -30 亿",
+                "note": "亏损环比收窄 36.5%"
+              }
+            ],
+            "takeaway": "反映了亚洲制造与物流客户对「双臂 + 人形」真实落地的资本开支意愿正在升温。"
+          }
+        },
+        {
+          "id": "2026-12-25-mimicnow",
+          "date": "2026-12-24",
+          "category": "papers",
+          "title": "MimicNow（arXiv:2612.39768）：单张 RTX 5090、15 分钟达成 0/129,514 失败（较 SuperMimic 省 78.4× 算力）",
+          "summary": "UC Berkeley（Pieter Abbeel、Haozhi Qi、S. Shankar Sastry 等）与芝加哥大学联合发布 MimicNow：用同一个可微世界模型做两件事——比物理仿真快 10×+ 的全库课程筛选 + 几何安全边界 Barrier 规避自接触失真，10 次独立 15 分钟训练全部达成 BONES-SEED 129,514 条动作零失败，并零样本迁移到真机 Unitree G1。",
+          "metrics": [
+            "0.25 GPU-h vs SuperMimic 19.6 GPU-h",
+            "0 / 129,514 模拟失败 (10/10 种子)",
+            "Unitree G1 零样本真机迁移"
+          ],
+          "tags": [
+            "SuperMimic",
+            "Unitree G1",
+            "动作模仿",
+            "世界模型",
+            "重点推荐"
+          ],
+          "sources": [
+            {
+              "label": "arXiv HTML 2612.39768",
+              "url": "https://arxiv.org/html/2612.39768v1"
+            },
+            {
+              "label": "GitHub 代码库（Apache-2.0）",
+              "url": "https://github.com/wangyenjen/MimicNow"
+            },
+            {
+              "label": "YouTube 实机演示 Short",
+              "url": "https://www.youtube.com/shorts/V2CK6TlWVQo"
+            }
+          ],
+          "media": {
+            "youtube": {
+              "id": "V2CK6TlWVQo",
+              "title": "128 GPUs for a week, now 1 GPU for 15 minutes (MimicNow Unitree G1)",
+              "author": "Robotics Research",
+              "url": "https://www.youtube.com/watch?v=V2CK6TlWVQo",
+              "thumbnail": "https://i.ytimg.com/vi/V2CK6TlWVQo/maxresdefault.jpg",
+              "fallbackThumb": "https://i.ytimg.com/vi/V2CK6TlWVQo/hqdefault.jpg"
+            },
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.39768v1/teaser.png",
+                "caption": "MimicNow 总览：单张 RTX 5090 15 分钟达成 0/129,514 失败并零样本上真机 Unitree G1 跑翻跟头"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39768v1/overview.png",
+                "caption": "世界模型课程筛选（Thompson 采样 + 携带状态重置）与可靠区域几何边界 Barrier 架构"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "重磅里程碑！UC Berkeley 用单张消费级 RTX 5090 仅花 15 分钟就训出能零失败追踪全部 129,514 条 BONES-SEED 动作的 Unitree G1 策略，比 SuperMimic 省了 78.4 倍算力，而且代码已按 Apache-2.0 开源。",
+            "background": "想让一个通用人形底层控制器覆整个动作库几乎零跌倒极难：SONIC 跑无模型 RL 用了 128 张 GPU 一周，SuperMimic 用 2 张 H100 跑了 9.8 小时（19.6 GPU-h），而 15 分钟快训方法平均仍会失败 18–496 条。核心瓶颈有二：失败片段随随机种子漂移导致全库物理评测太慢；学出来的世界模型在身体自接触附近预测失真，污染 BPTT 梯度。",
+            "highlights": [
+              "世界模型引导课程（World-Model-Guided Curriculum）：用同一个世界模型做全库筛选，速度比物理仿真快 10× 以上（每轮 15 分钟内筛选总耗时仅占 16.0%），结合 Thompson 采样、携带状态重置（Carried-State Resets，跳过前 7 秒直接复现失败瞬间）与精确反射等变性精准补漏。",
+              "可靠区域几何边界 Barrier：不靠事后惩罚碰撞，而是利用机器人已知碰撞几何在肢体接触前提前加平滑屏障（G1 双腿间留 5 cm、10× 权重，其余身体对留 1 cm），把 BPTT 想象轨迹牢牢留在世界模型准确的区域内。",
+              "零样本真机迁移：在物理 Unitree G1 上成功实现奔跑后空翻等高动态动作。"
+            ],
+            "comparison": [
+              {
+                "label": "全库零失败所需算力",
+                "value": "0.25 GPU-h (1×RTX 5090)",
+                "note": "SuperMimic 需 19.6 GPU-h (2×H100)，省 78.4×"
+              },
+              {
+                "label": "SONIC 无模型 RL 基线",
+                "value": "128 GPUs × 1 周",
+                "note": "MimicNow 缩短至 15 分钟"
+              },
+              {
+                "label": "BONES-SEED 模拟失败数",
+                "value": "0 / 129,514 (10/10 种子)",
+                "note": "其他 15 分钟基线平均失败 18–496 条"
+              }
+            ],
+            "takeaway": "这是你研究 SuperMimic 与 Unitree G1 动作追踪的绝对必读/必复现工作！它证明消费级单卡就能做全库零失败全身控制器，GitHub 仓库（Apache-2.0）已上线。"
+          }
+        },
+        {
+          "id": "2026-12-25-jepa-action",
+          "date": "2026-12-24",
+          "category": "papers",
+          "title": "Beyond Representation Collapse（arXiv:2612.39328）：动作学习如何重塑 JEPA 机器人操作特征",
+          "summary": "论文深入检验了 LeWorldModel 中用于防塌缩的 SIGReg 高斯正则化到底对操控有没有用：结论出人意料——让特征更贴近高斯分布反而让成功率平均下降 5.44 pp（86.82% → 81.38%），而用轻量动作头联合微调视觉编码器、加上历史与夹爪读取器后，LIBERO 成功率最高冲至 95.25%，Piper 真机 101/120（vs PSG-JEPA 83/120）。",
+          "metrics": [
+            "LIBERO 最高 95.25%",
+            "Piper 真机 101/120 vs 83/120",
+            "SIGReg 保留反而 -5.44 pp"
+          ],
+          "tags": [
+            "JEPA",
+            "LeWorldModel",
+            "抗塌缩",
+            "真机操作"
+          ],
+          "sources": [
+            {
+              "label": "arXiv HTML 2612.39328",
+              "url": "https://arxiv.org/html/2612.39328v1"
+            },
+            {
+              "label": "JEPA World 论文导读",
+              "url": "https://jepaworld.ai/papers/2612.39328/"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.39328v1/approach.png",
+                "caption": "Beyond Representation Collapse：基于 LeWM 的紧凑动作头与特征重塑方法概览"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39328v1/figures/myarch.png",
+                "caption": "核心架构：双观测+本体+任务 token 输入动作头，配合历史读取器(H)与夹爪读取器(G)"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39328v1/piper.png",
+                "caption": "三项 Piper 真机操作任务对比（101/120 vs PSG-JEPA 83/120）"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "一篇直击 JEPA 社区热点的实证论文：防塌缩的 SIGReg 特征越像高斯分布，不代表抓物体越准；反而要靠动作梯度去「重塑」JEPA 视觉特征才能拉高真机成功率。",
+            "background": "近期 LeWorldModel 等工作靠 SIGReg 把 JEPA 特征分布压向各向同性高斯来防止表征塌缩。但对机器人抓取而言，「两根手指是否跨在碗沿上」这种细微几何差异，并不会自动因为整体分布像高斯就变得可分。",
+            "highlights": [
+              "系统对照实验：固定紧凑动作头（输入两帧视觉、本体状态与独立任务 token，预测 8 步动作块），分别测试冻结特征、仅适配投影层、全量视觉适配以及是否保留 SIGReg。",
+              "关键机制发现：投影层适配主要改善「接触阶段」，全量视觉适配主要改善「接触后的任务完成阶段」。",
+              "双读取器增强：在冻结基础策略上挂载历史读取器（H）调整条件向量、夹爪读取器（G）专修夹爪通道。"
+            ],
+            "comparison": [
+              {
+                "label": "保留 vs 去掉 SIGReg（9 种子对）",
+                "value": "86.82% → 81.38%",
+                "note": "保留 SIGReg 平均降 5.44 pp（Object 套件降最多）"
+              },
+              {
+                "label": "LIBERO 主协议 / 全数据协议",
+                "value": "91.54% / 95.25%",
+                "note": "轻量紧凑模型超越更大 OFT 与流匹配基线"
+              },
+              {
+                "label": "三项 Piper 真机任务",
+                "value": "101 / 120",
+                "note": "对比 PSG-JEPA 基线 83 / 120"
+              }
+            ],
+            "takeaway": "给近期全网热议的「JEPA 防塌缩理论」泼了一盆非常清醒的工程冷水：表征不塌缩只是入场券，想让 JEPA 真能在机器人上抓准东西，必须用动作学习重新雕刻潜空间几何。"
+          }
+        },
+        {
+          "id": "2026-12-25-ego2dex",
+          "date": "2026-12-24",
+          "category": "papers",
+          "title": "Ego2Dex（arXiv:2612.39252）：用共享人机手潜空间学习灵巧操作",
+          "summary": "针对灵巧操作真机演示采集昂贵、而不同机器人灵巧手控制空间又与人手不对齐的问题，Ego2Dex 在预训练阶段保留第一视角人类手部动作监督，并通过共享人机手潜空间动作接口（Shared Human-Robot Hand Latents）平滑适配多种异构机械手。",
+          "metrics": [
+            "第一视角人手预训练",
+            "跨多种灵巧手适配",
+            "20 页 / 13 表实验"
+          ],
+          "tags": [
+            "灵巧操作",
+            "人类视频",
+            "潜空间",
+            "跨本体"
+          ],
+          "sources": [
+            {
+              "label": "arXiv HTML 2612.39252",
+              "url": "https://arxiv.org/html/2612.39252v1"
+            },
+            {
+              "label": "arXiv 摘要页",
+              "url": "https://arxiv.org/abs/2612.39252"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.39252v1/overview_source.png",
+                "caption": "Ego2Dex 总览：通过共享人机手潜空间连接人类手势与异构机器人灵巧手"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39252v1/architecture_source.png",
+                "caption": "Ego2Dex 模型架构与预训练/适配管线"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "不用为每款灵巧手重新采集海量遥操作，Ego2Dex 构建了一个「人手和多种机械手通用的潜空间接口」，直接把便宜的第一视角人类视频迁移成灵巧操作策略。",
+            "background": "人类第一视角视频捕捉了极丰富的手-物交互，但不同厂家的灵巧手自由度、连杆和传动结构千差万别，直接做动作映射几乎都会失真。",
+            "highlights": [
+              "预训练阶段保留第一视角人类手部姿态监督，最大化利用大规模人类交互视频。",
+              "设计共享人机手潜空间（Shared Hand Latents），作为连接人类手势与各机器人专用控制空间的统一桥梁。",
+              "支持向多种异构机器人灵巧手高效适配，并完成真机实验验证。"
+            ],
+            "comparison": [
+              {
+                "label": "论文体量与验证",
+                "value": "20 页 · 13 张实验表",
+                "note": "覆盖多本体灵巧操作适配"
+              }
+            ],
+            "takeaway": "与本周早些时候的 DexWLA 形成呼应——「人类第一视角视频 + 统一潜空间动作表征」正在成为多指灵巧手破局数据瓶颈的主流共识。"
+          }
+        },
+        {
+          "id": "2026-12-25-robopi-harness",
+          "date": "2026-12-24",
+          "category": "papers",
+          "title": "What Makes a Good Harness for Robot-Use Agents?（Robo-Pi, arXiv:2612.38661）",
+          "summary": "Ranjay Krishna、Manling Li 等团队追问「大模型写代码控机器人时，哪些决策该由程序自己做？」并开源极简模块化框架 Robo-Pi：把来不及等 LLM 回复的实时微调交给本地控制循环，高风险不可逆动作则在执行前由程序做安全校验，每轮输入 token 减少 48.8%。",
+          "metrics": [
+            "输入 Token -48.8%",
+            "持久 Python 工作区",
+            "Ranjay Krishna / Manling Li"
+          ],
+          "tags": [
+            "RUA",
+            "Harness",
+            "Robo-Pi",
+            "代码控机"
+          ],
+          "sources": [
+            {
+              "label": "arXiv HTML 2612.38661",
+              "url": "https://arxiv.org/html/2612.38661v1"
+            },
+            {
+              "label": "日本物理 AI 新闻解析",
+              "url": "https://physicalainews.jp/papers/2612.38661"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.38661v1/robo-pi-harness-loops-v4.png",
+                "caption": "Robo-Pi 双循环 Harness 架构：快循环程序实时修正 + 慢循环 LLM 规划"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.38661v1/lift.png",
+                "caption": "Robo-Pi 实机操作与任务执行示意"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "既然同一套 LLM 换个外层框架（Harness）得分能差一大截，Ranjay Krishna 等人直接给出清晰分工原则与开源极简基线 Robo-Pi：快反应归程序、危险动作先验算、模型少耗一半 token。",
+            "background": "近期 RUA-Arena 等基准反复证明，Robot-Use Agent 的表现高度依赖外层 Harness 设计，但行业一直缺乏清晰的设计准则与模块化共用基线。",
+            "highlights": [
+              "核心分工原则：来不及等大模型下一轮回复的实时纠偏交给本地程序自动做；难以撤回的高风险动作必须先由程序校验计划再动。",
+              "持久 Python 工作区：可同时调度一个底层控制器在 LLM 思考间隙持续读传感器并调整指令。",
+              "精简工具设计：只保留模型难以用自己写的代码替代的核心工具，大幅降低上下文负担。"
+            ],
+            "comparison": [
+              {
+                "label": "每试验输入 Token 消耗",
+                "value": "-48.8%",
+                "note": "同时保持清晰模块化便于对比实验"
+              }
+            ],
+            "takeaway": "如果你在搭自己的 Robot-Use Agent 系统（如接机械臂/仿真器的 MCP + 代码执行环境），这篇给出的 Harness 分工边界可以直接照搬。"
+          }
+        }
+      ]
+    },
     {
       "issueNo": "07",
       "date": "2026-12-24",
