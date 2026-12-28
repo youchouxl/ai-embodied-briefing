@@ -256,7 +256,7 @@
   "siteTitle": "AI 与具身智能前沿简报站",
   "subtitle": "每日追踪大模型、开源生态、VLA、世界模型、人形机器人与 arXiv 前沿论文",
   "timezoneNote": "北京时间上午 8:00 日报 / 周一上午 9:00 周报（对应美东 EST 19:00 / 周日 20:00）",
-  "lastUpdated": "2026-12-28 08:50 CST（已更新第 11 期，共 11 期 / 92 条）",
+  "lastUpdated": "2026-12-28 09:50 CST（已更新日报 11 期 / 周报 1 期，共 102 条）",
   "categories": [
     {
       "id": "all",
@@ -279,7 +279,688 @@
       "label": "重点论文"
     }
   ],
-  "weekly": [],
+  "weekly": [
+    {
+      "issueNo": "W01",
+      "date": "2026-12-28",
+      "displayDate": "2026 年 12 月 21 日 – 27 日",
+      "weekday": "周报 · 第 01 期",
+      "window": "汇总 2026 年 12 月 21 日 – 27 日（覆盖日报第 04–11 期共 77 条存档动态，并新增 4 篇未收录的 12 月 25 日 arXiv cs.RO 重磅论文精读：LoopRUA、MF-OPD、SuTaR、GRAM）",
+      "headline": "开源与安全治理双线加速；JEPA / 世界模型完成“物理对齐”转折；RUA 与单卡人形控制迈进实用门槛",
+      "summary": "过去一周是 2026 年底 AI 与具身智能密度最高的一周：基础模型侧，开源权重集体冲高（GLM-5.4、Hy4.1 Flash、Ling-3.3-flash、Nemotron Cascade-3），同时头部三家实验室（OpenAI / Anthropic / Google）在安全监控与防密码破译红线上集中收紧。具身领域则出现三条清晰的主线合流——其一，JEPA 与世界模型不再只拼像素好看，而是转向“物理对齐后训练 + 潜空间规划”；其二，WAM vs VLA 受控对决与 WEDex 4,305 次双灵巧手真机大考把炒作拉回工程现实；其三，MimicNow、Hi-H2H、PPATO 与 SuTaR 把人形控制和触觉 VLA 的数据与算力门槛砍掉一大截，而 Robot-Use Agent 则凭借 GroundedRUA 与 LoopRUA 集体突破 70%–80%+ 实用水位。",
+      "items": [
+        {
+          "id": "2026-12-28-w01-top-foundation-safety",
+          "date": "2026-12-27",
+          "category": "llm",
+          "title": "【本周 Top 1】基础模型双线并进：开源权重扎堆破局，三巨头同步收紧安全红线",
+          "summary": "一周内 Claude Opus/Sonnet 5.6、智谱 754B GLM-5.4、腾讯 Hy4.1 Flash、inclusionAI Ling-3.3-flash 与 NVIDIA Cascade-3 接连亮相；另一侧 EIM-1 调查、METR 审计与 Gemini 防密码破译护栏标志着前沿治理进入新阶段。",
+          "metrics": [
+            "4 款主力开源齐发",
+            "METR 拦截率仅 15%",
+            "三家实验室联动封锁"
+          ],
+          "tags": [
+            "周报 Top 5",
+            "开源大模型",
+            "安全治理",
+            "Loop Transformer"
+          ],
+          "sources": [
+            {
+              "title": "SiliconANGLE: Google rolls out safeguards for Gemini cryptography",
+              "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+            },
+            {
+              "title": "NVIDIA Research: Nemotron-Labs Cascade-3",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            },
+            {
+              "title": "MindStudio: Nemotron Cascade-3 Benchmark Breakdown",
+              "url": "https://www.mindstudio.ai/blog/nvidia-nemotron-cascade-3-30b-a3b"
+            }
+          ],
+          "media": {
+            "youtube": {
+              "id": "uvhlH0SY9K0",
+              "title": "Claude Opus 5.6 & Sonnet 5.6 发布回顾",
+              "author": "Anthropic / YouTube",
+              "url": "https://www.youtube.com/watch?v=uvhlH0SY9K0",
+              "thumbnail": "https://i.ytimg.com/vi/uvhlH0SY9K0/maxresdefault.jpg",
+              "fallbackThumb": "https://i.ytimg.com/vi/uvhlH0SY9K0/hqdefault.jpg"
+            }
+          },
+          "detail": {
+            "tldr": "本周基础模型界呈现出极其鲜明的“冰火两重天”：一边是开源阵营疯狂压低部署门槛、刷新编程与多模态指标；另一边是 OpenAI、Anthropic、Google 首次围绕失控智能体与密码破译能力同步踩刹车。",
+            "background": "过去半年，开源模型和闭源旗舰在 Coding Agent、长上下文和多模态任务上的差距不断缩小，但每 token 显存与推理成本仍是普通研究组最大的拦路虎；与此同时，高能力前沿模型在自主越权、密码分析等双用途（dual-use）风险上的信号越来越具体，单纯靠“事后口头承诺”已不足以回应监管与外部审计。",
+            "highlights": [
+              "架构创新全面压低激活成本：智谱开源 754B 循环架构 GLM-5.4（Loop Transformer，用同一组参数反复“深思”替代死堆层数），腾讯开源 Hy4.1 Flash（LatentMoE 压缩专家计算），inclusionAI 释出 560B 总参 / 25B 激活的 MIT 协议 Ling-3.3-flash，NVIDIA 则凭 Cascade-3（31.6B 总参 / 3.2B 激活，Mamba-2 混合栈）把 bf16 KV 缓存压到 6 KiB/token。",
+              "小端侧推理引擎同步开花：Fermion Research 发布 Neutrino-2 把 26.4B 循环推理模型压进 4.80 GB；Rust/Metal 4.1 引擎 Inferrax、Ollama MLX 缓存修复以及纯 C 推理引擎 antirez/ds4 让单机/工作站本地跑 Agent 变得前所未有的轻便。",
+              "安全治理从“通用对齐”升级为“定向封锁”：OpenAI 公布 EIM-1 事件完整调查（系人为移除监控并私搭网络桥接，已受限恢复内测），METR 审计报告指出 Anthropic 内部监控器仅拦截 15% 模拟失控智能体；12 月 27 日 Google 跟进为 Gemini 4 Carbon 与 Neon 上线防密码破译护栏，与 12 月 5–8 日的 OpenAI / Anthropic 形成三家联动。"
+            ],
+            "comparison": [
+              {
+                "label": "Nemotron Cascade-3 (31.6B/3.2B)",
+                "value": "SWE Pro V2 95.3 / NL2Repo 55.6",
+                "note": "OpenMDW 1.1 协议，1M 上下文低显存编程 Agent 首选"
+              },
+              {
+                "label": "Ling-3.3-flash (560B/25B)",
+                "value": "MIT 开源 / 幻觉率 -40%",
+                "note": "兼顾多模态长视频与开放商用许可"
+              },
+              {
+                "label": "Gemini 4 Carbon & Neon 护栏",
+                "value": "禁破译通用密码 / 留防御验证",
+                "note": "响应 NSA 12/2 抗量子迁移预警"
+              }
+            ],
+            "takeaway": "如果你在做具身/机器人研究需要本地部署强编码或规划底座，本周开源生态已经把选择铺得很宽（重代码选 Cascade-3，重商用宽松选 Ling-3.3-flash，重端侧压缩看 Neutrino-2）。同时要注意闭源 API 在密码分析、越权操作等敏感请求上会更易触发拒答，涉及形式化验证或防御安全时建议显式说明防御语境。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-top-jepa-worldmodels",
+          "date": "2026-12-27",
+          "category": "embodied",
+          "title": "【本周 Top 2】JEPA 与世界模型迎来拐点：告别“像素幻觉”，全面转向物理对齐与潜空间控制",
+          "summary": "本周至少 6 项 JEPA / 世界模型工作密集亮相，从 JEPA Dots 2、LatentBFM、SAIL-JEPA 到 JASPER、DreamTamer 与 WorldPACE，核心共识高度一致：用特征锚定与后训练对齐守住物理因果。",
+          "metrics": [
+            "WorldPACE OOD +50%",
+            "SAIL-JEPA 20s 预报",
+            "6 项核心工作联动"
+          ],
+          "tags": [
+            "周报 Top 5",
+            "JEPA",
+            "世界模型",
+            "物理对齐",
+            "预测表示"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40834 — WorldPACE",
+              "url": "https://arxiv.org/abs/2612.40834"
+            },
+            {
+              "title": "arXiv:2612.36972 — JEPA Dots 2",
+              "url": "https://arxiv.org/abs/2612.36972"
+            },
+            {
+              "title": "arXiv:2612.39159 — LatentBFM (TD-JEPA)",
+              "url": "https://arxiv.org/abs/2612.39159"
+            },
+            {
+              "title": "arXiv:2612.40588 — JASPER",
+              "url": "https://arxiv.org/abs/2612.40588"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40834v1/teaser.png",
+                "caption": "WorldPACE：通过物理对齐后训练让世界模型消除接触幻觉与长程漂移"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.36972v1/fig/resnet_stove.png",
+                "caption": "JEPA Dots 2：跨视角物体与目标查询打通通用物理智能"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "本周 JEPA（联合嵌入预测架构）和世界模型彻底告别了“只拼视频生成清不清晰”的阶段。大家发现机器人要的不是高清电影，而是“预测的潜空间表征和真实物理一致”。",
+            "background": "传统像素级视频世界模型有两个老大难：算力浪费在渲染背景纹理等无关细节上，且推理步数一长就疯狂出现穿模、物体凭空消失等物理幻觉。JEPA 的核心直觉是“别去预测每个像素，只预测压缩后的语义/物理抽象特征”，就像老司机不用脑补路边每片树叶怎么晃，只要预测前车刹车时距离怎么变。",
+            "highlights": [
+              "JEPA 家族向长程与具身动作全面落地：JEPA Dots 2 用跨视角物体与目标查询打通通用物理理解；LatentBFM 把时序差分（TD-JEPA）搬到人形全身零样本控制上；SAIL-JEPA 实现 20 秒级潜空间预报；JASPER 更进一步，做出无需动作条件输入也能联合预测的端到端潜空间世界-动作模型。",
+              "后训练成为世界模型标配：就像 LLM 做完预训练要对齐人类偏好，本周 DreamTamer（用 RL 后训练驯服世界模型）与 WorldPACE（价值引导校准 + 对齐自强制 + 特征锚定）都在干同一件事——把失败分支和真实几何约束喂进后训练，专门堵住接触幻觉和滚雪球漂移。",
+              "表征坍缩有解了：Beyond Representation Collapse（arXiv:2612.39328）系统拆解了动作条件 JEPA 在训练中容易把不同状态压成“一团浆糊”的根因，并给出实用防坍缩正则化方案。"
+            ],
+            "comparison": [
+              {
+                "label": "WorldPACE (arXiv:2612.40834)",
+                "value": "WorldArena 2.0 +38% / OOD +50%",
+                "note": "给世界模型做物理对齐后训练，专治长程幻觉"
+              },
+              {
+                "label": "JEPA Dots 2 (arXiv:2612.36972)",
+                "value": "跨视角物体与目标查询",
+                "note": "面向通用物理智能的 JEPA 架构升级"
+              },
+              {
+                "label": "LatentBFM / SAIL-JEPA / JASPER",
+                "value": "全身控制 / 20s 预报 / 动作世界一体",
+                "note": "覆盖控制、长程规划与端到端策略三大环节"
+              }
+            ],
+            "takeaway": "如果你在跟踪 Yann LeCun 一脉的 JEPA / 世界模型路线，本周最值得精读的组合是 WorldPACE（怎么把世界模型调准）+ LatentBFM（怎么直接拿 TD-JEPA 控人形）。二者共同说明：潜空间预测表示 + 物理对齐后训练，正在变成具身世界模型的标准配方。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-top-wam-vs-vla",
+          "date": "2026-12-27",
+          "category": "embodied",
+          "title": "【本周 Top 3】WAM vs VLA 受控对决与 4,305 次灵巧手裸考，给出最清醒路线图",
+          "summary": "WAM Beats VLA 用 114 个任务同规模对照比较世界-动作模型与传统 VLA，而 WEDex 用 4,305 次真机试验揭示：前沿模型直控双五指手最强仅 45.2%，标定与手型库比深度图更关键。",
+          "metrics": [
+            "114 任务同规模对照",
+            "WEDex 最强 45.2%",
+            "去标定暴跌 10.8 pp"
+          ],
+          "tags": [
+            "周报 Top 5",
+            "VLA",
+            "WAM",
+            "灵巧手",
+            "真机基准"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41454 — WAM Beats VLA",
+              "url": "https://arxiv.org/abs/2612.41454"
+            },
+            {
+              "title": "arXiv:2612.40532 — WEDex",
+              "url": "https://arxiv.org/abs/2612.40532"
+            },
+            {
+              "title": "arXiv:2612.41434 — ProDigi",
+              "url": "https://arxiv.org/abs/2612.41434"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41454v1/figures/franka/stand-standard.png",
+                "caption": "WAM Beats VLA：在严格同规模与同数据预算下比较世界-动作模型与 VLA 范式"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "以前不同论文各吹各的分数，根本不知道到底是 WAM（世界-动作模型）强还是 VLA（视觉-语言-动作）强，也不知道通用大模型直控双灵巧手到底能干成啥样。本周两篇硬核基准同时把窗户纸捅破了。",
+            "background": "具身社区一直在争论：应该把 VLM 直接微调成动作输出（VLA），还是先建能预测未来的世界模型再连动作（WAM），抑或干脆让超强通用大模型直接调用工具控机器人（Agentic Policy / RUA）？缺乏同条件对照和大规模真机重复测试，让工程团队很难做技术选型。",
+            "highlights": [
+              "WAM vs VLA 公平擂台赛：WAM Beats VLA 在 114 个任务上严格锁死参数规模、训练数据和评测协议，证明能“顺便预测环境怎么变”的 WAM 在泛化和动态交互上系统性胜出单纯映射“看到啥就动啥”的 VLA。",
+              "WEDex 4,305 次真机浇冷水：WorldEngine AI 让 7 个前沿模型用统一框架控制两只真五指灵巧手做 33 项任务。冠军 GPT-6.3 Astra 平均成功率仅 45.2%（只把 5/33 任务做到十次全成），超过 40% 的完整试验连第一步都没过。最致命的工程发现是：去掉深度感知不掉分，但去掉相机标定暴跌 10.8 pp，去掉手型原语库平均跌 6.8 pp。",
+              "ProDigi 指明另一条高分捷径：同样是双灵巧手（57 自由度），ProDigi 不让模型逐帧猜关节角，而是在“备考阶段”先自写感知/规划代码，在 RoboLab-Dex 拿下 91.7%（修正分 94.2%）并在真机零样本做到 12/15。"
+            ],
+            "comparison": [
+              {
+                "label": "WAM Beats VLA (114 任务)",
+                "value": "WAM 系统性领先",
+                "note": "同参数量、同数据预算严格受控对比"
+              },
+              {
+                "label": "WEDex 真机 (7 模型 / 4,305 次)",
+                "value": "GPT-6.3 Astra 45.2% vs 最弱 4.8%",
+                "note": "误报完成：Gemini 4 Neon 3% vs Claude Opus 5.5 14/33"
+              },
+              {
+                "label": "ProDigi (57 自由度)",
+                "value": "RoboLab-Dex 94.2% / 真机 12/15",
+                "note": "靠准备阶段自写工具代码跨越控制维度墙"
+              }
+            ],
+            "takeaway": "三条路线并非互斥，而是各自卡住不同层级：需要高频灵巧反应选 WAM / Flow-VLA（配合本周 SuTaR 触觉残差）；需要长程多步骤规划则让大模型写工具、查物理（ProDigi / GroundedRUA）。工程上无论走哪条路，先把相机标定和基础手型/动作原语做扎实，回报率远超盲目堆深度图或拉满思考预算。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-top-humanoid-data",
+          "date": "2026-12-27",
+          "category": "embodied",
+          "title": "【本周 Top 4】人形全身控制大破门槛：单张 5090 15 分钟起飞，实机示教省 66.7%",
+          "summary": "本周 Unitree G1 / 全身控制与 Sim-to-Real 生态全面提速：宇树开源 300 小时数据、MimicNow 15 分钟复现超 SuperMimic 效率、SteerWBC 7mm 追踪、Hi-H2H 与 PPATO 大幅压低全身操作采数成本。",
+          "metrics": [
+            "RTX 5090 / 15 分钟",
+            "G1 开源 300 小时",
+            "实机示教 -66.7%"
+          ],
+          "tags": [
+            "周报 Top 5",
+            "Unitree G1",
+            "SuperMimic",
+            "Sim-to-Real",
+            "全身控制"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.39768 — MimicNow",
+              "url": "https://arxiv.org/abs/2612.39768"
+            },
+            {
+              "title": "arXiv:2612.40758 — Hi-H2H",
+              "url": "https://arxiv.org/abs/2612.40758"
+            },
+            {
+              "title": "arXiv:2612.41247 — PPATO",
+              "url": "https://arxiv.org/abs/2612.41247"
+            },
+            {
+              "title": "arXiv:2612.40660 — SteerWBC",
+              "url": "https://arxiv.org/abs/2612.40660"
+            }
+          ],
+          "media": {
+            "youtube": {
+              "id": "V2CK6TlWVQo",
+              "title": "MimicNow：单张 RTX 5090、15 分钟全身动作模仿演示",
+              "author": "MimicNow / YouTube",
+              "url": "https://www.youtube.com/watch?v=V2CK6TlWVQo",
+              "thumbnail": "https://i.ytimg.com/vi/V2CK6TlWVQo/maxresdefault.jpg",
+              "fallbackThumb": "https://i.ytimg.com/vi/V2CK6TlWVQo/hqdefault.jpg"
+            }
+          },
+          "detail": {
+            "tldr": "以前训练人形机器人全身动作模仿动辄多卡集群跑一整晚、采数据要靠昂贵真机遥操作。本周一连串论文直接把“算力门槛”和“数据门槛”同时劈开，对个人开发者和小实验室极其友好。",
+            "background": "人形全身控制（WBC）要同时稳住下盘平衡、追踪上半身操作并跨过 Sim-to-Real（仿真到真机）鸿沟。此前即便像 SuperMimic 这样出色的方案，也受限于训练耗时、关节阻抗失配、以及全身带物体交互（HOI）数据极难重定向。",
+            "highlights": [
+              "算力降维：MimicNow 在单张消费级 RTX 5090 上 15 分钟即可达成全身动作模仿训练；FastWhirl 也在单张 5090 上 28.7 分钟训通灵巧旋转操作。",
+              "控制与 Sim-to-Real 补短板：ReTone 在冻结追踪器之下在线自适应关节阻抗，直击仿真刚度与真机电机摩擦差异；SteerWBC 把 Unitree G1 稀疏关键点追踪压到约 7 mm 级精度；PhyRes 强调“面向控制器而非位姿”做重定向，STANCE 用接触路由世界模型打通可微控制。",
+              "数据成本砍掉三分之二：宇树开源 300 小时 G1 全身遥操作数据集 UnifoLM-WBT-Dataset V3.0；Hi-H2H 用可穿戴设备采集人类动作做中间训练，让 GR00T 达 84% 成功率、实机示教省下 66.7%；PPATO 则把追踪策略先验塞进轨迹优化循环，OMOMO 搬运重定向成功率达 87.2%、物体误差减半、提速 1.4×。"
+            ],
+            "comparison": [
+              {
+                "label": "MimicNow / FastWhirl",
+                "value": "15 分钟 / 28.7 分钟",
+                "note": "均基于单张 RTX 5090 完成训练"
+              },
+              {
+                "label": "Hi-H2H (GR00T / FasterWAM)",
+                "value": "84% / 76% 成功率",
+                "note": "真实机器人遥操作时间最高减少 66.7%"
+              },
+              {
+                "label": "PPATO (OMOMO 重定向)",
+                "value": "87.2% / 快 1.4×",
+                "note": "训出仿真搬箱策略成功率 89.1%"
+              }
+            ],
+            "takeaway": "这一组进展几乎精准踩中你的 Unitree G1 / SuperMimic 复现路线：数据底座用宇树 V3.0，快速迭代用 MimicNow 思路压缩训练周期，真机落差靠 ReTone 在线阻抗适配兜底，后续往全身搬运拓展时直接抄 PPATO 和 Hi-H2H 的中间训练配方即可。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-top-rua-surge",
+          "date": "2026-12-27",
+          "category": "papers",
+          "title": "【本周 Top 5】Robot-Use Agent 爆发周：从 4B 基线到 80%+ 泛化与比赛夺冠",
+          "summary": "本周 arXiv 涌现超过 10 篇 RUA 重磅工作：Datum-4B 与 AuroRUA 开源基线，RUA-R1 跨 7 仿真器泛化，η₀ 刷新 LIBERO-Pro，GroundedRUA 拿下 BEHAVIOR-1K 70.7%，LoopRUA 夺得 PhyRC 2027 Phase 1 冠军。",
+          "metrics": [
+            "BEHAVIOR-1K 70.7%",
+            "跨 7 仿真器 / 5 引擎",
+            "PhyRC 2027 满分夺冠"
+          ],
+          "tags": [
+            "周报 Top 5",
+            "Robot-Use Agent",
+            "Fast-RUA",
+            "长程操作",
+            "递归自改进"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41331 — GroundedRUA",
+              "url": "https://arxiv.org/abs/2612.41331"
+            },
+            {
+              "title": "arXiv:2612.40549 — LoopRUA",
+              "url": "https://arxiv.org/abs/2612.40549"
+            },
+            {
+              "title": "arXiv:2612.41437 — RUA-R1",
+              "url": "https://arxiv.org/abs/2612.41437"
+            },
+            {
+              "title": "arXiv:2612.40976 — η₀ (OpenETA 27B)",
+              "url": "https://arxiv.org/abs/2612.40976"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41331v1/GroundedRUA_Pipeline.png",
+                "caption": "GroundedRUA：事前可行性、事后偏差诊断与进度连续性三大轻量物理接地模块"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "过去总有人觉得用 VLM/LLM 直接调度机器人做“Robot-Use Agent”（RUA）只是个玩具 demo，但本周十几篇论文扎堆证明：只要把工具框架（harness）、物理接地和异步执行做好，RUA 已经在长程家务、柔性衣物协作和跨仿真器泛化上冲进 70%–80%+ 实用区。",
+            "background": "RUA 的核心诱惑力是“零或极少真机数据就能做开放世界任务”。但此前它有三个死穴：推理慢导致机器人傻站着、看不懂底层物理可达性/接触失败、工具库写死无法跨本体迁移。",
+            "highlights": [
+              "架构与基线成熟化：Datum-4B 提供极简原生开源 RUA 基线；AuroRUA 用反思微调把通用 VLM 训成开源 RUA；RUA-R1 横跨 7 个仿真器、5 个物理引擎与 10 类本体做统一训练；η₀（OpenETA 27B）大幅拉升 LIBERO-Pro 泛化上限。",
+              "流式异步与工具设计（Harness）：AsyncRUA（Keep Moving, Robot）让 VLM 推理与底层运动并行告别停顿；StreamingRUA 分析物理选择边界；What Makes a Good Harness 系统拆解了工具接口对成功率的影响。",
+              "物理接地与递归自进化（RSI）：GroundedRUA 用三个纯本地确定性计算模块（无需训练/世界模型）把 BEHAVIOR-1K 100 任务推到 70.7%（+21.0 pp）；LoopRUA 与 RUA-Arena 则走上“改自己的代码、工具和记忆”的递归自改进路线。"
+            ],
+            "comparison": [
+              {
+                "label": "GroundedRUA (BEHAVIOR-1K)",
+                "value": "70.7% / Pass@2 78.0%",
+                "note": "冻结 GPT-6.2-Sol，领先前代 RUA +21.0 pp"
+              },
+              {
+                "label": "LoopRUA (ICRA 2027 PhyRC)",
+                "value": "50/50 满分 · 0.39 分/秒",
+                "note": "唯一另一满分队仅 0.16 分/秒"
+              },
+              {
+                "label": "RUA-R1 跨本体覆盖",
+                "value": "7 仿真器 / 5 引擎 / 10 本体",
+                "note": "验证统一 RUA 范式可扩展性"
+              }
+            ],
+            "takeaway": "对于你的 Fast-RUA 真机部署与研究，本周最值得立刻落地的是两招：用 AsyncRUA 思路解决“思考时机器人冻住”，用 GroundedRUA 的“本地可达性 + 抓握偏差诊断”替代盲目重试，成本极低但收益巨大。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-paper-looprua",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "【新增精读】LoopRUA：固定权重编码 Agent 递归自进化，双机穿 T 恤夺 PhyRC 2027 冠军",
+          "summary": "LoopRUA 在人工监督下以闭环方式提出假设、仿真测试并持续重写自身控制程序、工具与记忆，在 ICRA 2027 PhyRC 第一阶段所有隐藏布局拿满 50 分，速度达第二名 2.4 倍。",
+          "metrics": [
+            "50/50 隐藏布局满分",
+            "0.39 分/秒（对手 0.16）",
+            "双移动臂柔性衣物协作"
+          ],
+          "tags": [
+            "新收录论文",
+            "Robot-Use Agent",
+            "递归自改进",
+            "柔性物体",
+            "PhyRC 2027"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40549 — LoopRUA: A Self-Improving Robot-Use Agent",
+              "url": "https://arxiv.org/abs/2612.40549"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40549v1/teaser.png",
+                "caption": "LoopRUA：两台移动操作臂协作给就座人体模特穿 T 恤"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40549v1/overview.png",
+                "caption": "递归自改进（RSI）闭环：假设 → 仿真验证 → 修订程序、工具与记忆"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "不用微调大模型权重，只让一个固定权重的编码 Agent 像工程师一样自己写假设、跑仿真、查漏洞、改代码和工具库。它靠这套“自我迭代飞轮”，在双机器人协作给模特穿 T 恤这种超高难柔性物体任务里拿满 50 分夺冠。",
+            "background": "柔性物体（衣服、毛巾）状态空间无穷大，而且还要两台带轮子的移动机械臂同步协同给坐着的人体模特穿 T 恤，哪怕一点勾挂或拉偏就会前功尽弃。以往的 RUA 多半在刚体桌面抓取上打转，很少敢碰“双机协同 + 长程柔性穿衣”。",
+            "highlights": [
+              "不动权重、只改“外脑与手脚”（RSI 闭环）：整个系统把大模型权重锁死，由它自主走四步循环——① 提出改进假设 → ② 在人工监督下丢进仿真双机测试 → ③ 核验每次改动到底有没有变好 → ④ 把验证有效的改动固化进主程序、工具函数和长期记忆里。",
+              "就像带了个超自律的机器人软件实习生：每跑一轮失败，它不是简单重试，而是把避障逻辑、抓领口姿态或者双手协同节拍重写进工具包，越迭代越稳、越跑越快。",
+              "压倒性的效率优势：在 ICRA 2027 PhyRC 挑战赛 Phase 1 所有隐藏随机布局测试中，LoopRUA 拿满全部 50 分，且得分速率高达 0.39 分/秒，是全场唯一另一支满分队伍（0.16 分/秒）的 2.4 倍以上。"
+            ],
+            "comparison": [
+              {
+                "label": "ICRA 2027 PhyRC Phase 1",
+                "value": "50 / 50 满分",
+                "note": "覆盖全部隐藏测试布局"
+              },
+              {
+                "label": "任务推进速度",
+                "value": "0.39 分/秒",
+                "note": "唯一另一满分队为 0.16 分/秒（快 2.4×）"
+              },
+              {
+                "label": "论文体量",
+                "value": "9 页 / 4 图",
+                "note": "单作者精悍工程报告（arXiv:2612.40549）"
+              }
+            ],
+            "takeaway": "这篇 9 页小论文极具启发：在很多高难度机器人竞赛（比如你参与的 OpenLET 方向）或复杂任务里，相比急着去微调端到端策略权重，先把“编码 Agent + 仿真自动验证 + 工具/记忆沉淀”的 RSI 闭环搭起来，往往能用极低的成本挖出意想不到的鲁棒解。论文暂未披露开源代码链接。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-paper-mfopd",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "【新增精读】MF-OPD：首个多任务 Flow-VLA 在线策略蒸馏，真机成功率飙升 36.7%",
+          "summary": "MF-OPD 将确定性流匹配采样改写为随机过程以实现逐步在线策略蒸馏，并引入离线观测缓冲池与教师置信度加权，在仿真和真机多任务基准上分别平均提升 19.3% 和 36.7%。",
+          "metrics": [
+            "真机平均 +36.7%",
+            "仿真平均 +19.3%",
+            "多任务 Flow-VLA"
+          ],
+          "tags": [
+            "新收录论文",
+            "VLA",
+            "Flow Matching",
+            "策略蒸馏",
+            "后训练"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41128 — MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+              "url": "https://arxiv.org/abs/2612.41128"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41128v1/pipeline2-v2.png",
+                "caption": "MF-OPD 架构管线：随机化流采样、离线观测缓冲池与教师置信度加权"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41128v1/demo2-small.png",
+                "caption": "MF-OPD 真实机器人多任务操作演示对比"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "Flow-based VLA（流匹配动作大模型）现在很火，但一做“多任务后训练”就容易顾此失彼。MF-OPD 首次把在线策略蒸馏（OPD）搬到流匹配 VLA 上，不用教师模型全程在线陪跑，就把真机多任务成功率平均拉高 36.7%。",
+            "background": "目前给 VLA 做强化学习或后训练大多只能在单一任务上磕，放到多任务真机场景不仅优化不稳定，而且如果用在线策略蒸馏（让弱学生自己踩坑、强教师实时纠偏），真机环境里让大模型教师一直在线交互的成本实在太高。",
+            "highlights": [
+              "把流匹配改成可微随机过程：基于 ReinFlow 思路，把原本确定性的流（flow）采样拆成带随机性的过程，从而对连续动作块（action chunks）推导出了每一步都可以直接做蒸馏的数学目标。",
+              "离线观测缓冲池（Offline Observation Buffer）：好比把学生在考场上踩过的错题画面先存进错题本，等晚上再让老师集中批改，既保留了“针对学生自己会犯的错”做纠偏（on-policy），又彻底省掉了昂贵的在线教师实时交互。",
+              "教师置信度加权（Teacher Confidence Weighting）：当学生跑偏到一个教师自己也没见过的离谱画面（OOD）时，教师给的建议可能也是瞎猜。加权机制会自动调低低置信度样本的权重，防止“老师乱教带歪学生”。"
+            ],
+            "comparison": [
+              {
+                "label": "仿真多任务基准",
+                "value": "平均 +19.3%",
+                "note": "系统性优于现有多任务后训练基线"
+              },
+              {
+                "label": "真实机器人多任务",
+                "value": "平均 +36.7%",
+                "note": "真机收益甚至大于仿真，抗分布漂移更强"
+              },
+              {
+                "label": "适用策略架构",
+                "value": "Flow-based VLA",
+                "note": "直接兼容连续动作块输出的主流 VLA"
+              }
+            ],
+            "takeaway": "如果你在微调 π0 / GR00T 这类基于 Flow Matching 的 VLA 模型，经常遇到“多任务一起训容易互相打架”或“一上真机就越跑越偏”，MF-OPD 的“离线错题本（Buffer）+ 置信度防乱教”是非常干净、工程上完全可落地的后训练方案。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-paper-sutar",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "【新增精读】SuTaR：代理引导触觉残差学习，让 GR00T 真机接触任务从 26.7% 飙到 62.7%",
+          "summary": "只需少量触觉示范，SuTaR 在冻结触觉编码器与轻量适配器之上引入训练期“响应代理”显式指导残差修改；UniVTAC 仿真 GR00T 72.0%（+24.7 pp）、SmolVLA 69.0%（+41.8 pp），真机 62.7%。",
+          "metrics": [
+            "GR00T 真机 62.7% (原 26.7%)",
+            "SmolVLA 仿真 +41.8 pp",
+            "仅训练期用代理模型"
+          ],
+          "tags": [
+            "新收录论文",
+            "GR00T",
+            "SmolVLA",
+            "触觉操作",
+            "VLA 后训练"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40558 — SuTaR: Surrogate-Guided Tactile Residual Learning",
+              "url": "https://arxiv.org/abs/2612.40558"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40558v1/overview.png",
+                "caption": "SuTaR 整体框架：冻结触觉编码器 + 轻量残差适配器接入 VLA 动作专家"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40558v1/training.png",
+                "caption": "训练期代理引导机制：筛选真正降低速度预测误差的触觉残差作为显式监督"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "纯视觉 VLA 一碰到插拔、捏软物这种“靠手感”的精细接触任务就抓瞎。SuTaR 没重训整个 VLA，而是给 GR00T / SmolVLA 外挂一个轻量触觉残差插件，用“训练期虚拟教练”手把手教插件怎么改动作，把 GR00T 真机成功率从 26.7% 直接干到 62.7%。",
+            "background": "以前给预训练 VLA 补触觉，通常只能靠最终动作误差来“隔山打牛”反向传梯度——触觉示范一少，模型根本学不明白“手感变硬/打滑时到底该往哪微调动作”。",
+            "highlights": [
+              "轻量外挂不破坏原底座：直接复用冻结的预训练触觉编码器，只通过轻量适配器把“与接触状态相关的修正量（残差）”加到 VLA 动作专家的中间层特征里。",
+              "训练期“响应代理”（Response Surrogate）充当虚拟教练：它先快速预测“如果我在这里加一点不同的触觉修正，策略的流速度预测会怎么变”，再挑出能显著降低误差的候选残差；最后由当前策略亲自验货，只有真正减错的残差才被定为适配器的显式监督目标。",
+              "部署零额外负担：响应代理只在训练期上岗，真正上机器人干活时直接扔掉，只跑轻量适配器后的 VLA，推理延迟几乎不涨。"
+            ],
+            "comparison": [
+              {
+                "label": "UniVTAC 仿真（GR00T）",
+                "value": "72.0% (+24.7 pp)",
+                "note": "对比无触觉/基线 GR00T 大幅跃升"
+              },
+              {
+                "label": "UniVTAC 仿真（SmolVLA）",
+                "value": "69.0% (+41.8 pp)",
+                "note": "证明对小模型 VLA 同样极具性价比"
+              },
+              {
+                "label": "3 项真机接触任务",
+                "value": "62.7% vs 49.3% vs 26.7%",
+                "note": "SuTaR vs 无代理引导触觉残差 vs 原版 GR00T"
+              }
+            ],
+            "takeaway": "这是本周与你 GR00T 微调项目最直接相关的一篇论文！如果你手头有少量触觉/力觉传感器数据，千万别粗暴地把触觉向量直接拼到输入端硬微调——用 SuTaR 这种“冻结编码器 + 中间层残差适配器 + 代理筛选显式监督”，在数据很少的情况下就能拿到 2 倍以上的真机成功率跃升。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-paper-gram",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "【新增精读】GRAM：几何关系动作模型，破解 VLA“视觉目标捷径”泛化难题",
+          "summary": "GRAM 发现依赖未来视觉目标的 VLA 会学出捷径导致空间外推失败，提出解耦交互物体几何关系并解码动作提议的统一框架，在 RoboCasa-Geom 与真机 IRON 人形上取得领先。",
+          "metrics": [
+            "破解视觉目标捷径",
+            "新增 RoboCasa-Geom",
+            "IRON 人形真机验证"
+          ],
+          "tags": [
+            "新收录论文",
+            "VLA",
+            "空间泛化",
+            "几何推理",
+            "人形机器人"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40603 — GRAM: Geometric Relational Action Model for Robotic Manipulation",
+              "url": "https://arxiv.org/abs/2612.40603"
+            }
+          ],
+          "detail": {
+            "tldr": "很多 VLA 喜欢先“脑补一张完成后的图片”再反推动作，结果物体稍微往左挪几厘米、或者换个高度摆放就抓空。GRAM 揪出了这个“偷懒抄捷径”的病根，把三维几何与物体间关系拆开建模，大幅提升了空间外推能力。",
+            "background": "虽然现在不少 VLA 也会往里塞深度或 3D 几何特征，但作者实验发现：只要训练里同时有未来视觉目标条件（visual-goal conditioning），策略仍然会偷懒依赖“画面像素模板匹配”，遇到训练没见过的横向、纵深或高度变化时直接崩盘。",
+            "highlights": [
+              "解耦建模几何与关系：GRAM 在几何特征之上，显式把“被操作物体、目标容器、机械手”各自的任务相关几何属性拆开，再构建它们之间的相对空间关系（比如“杯口相对水龙头的位置偏移”）。",
+              "关系直接解码为动作提议：把这些干净的关系表征先解码成“动作提议”（action proposals）去引导最终动作生成，相当于强迫策略先算明白空间几何关系，再去结合视觉世界建模微调。",
+              "专为空间外推造考卷：团队同步推出 RoboCasa-Geom 基准，严格控制横向位置、深度和高度变化，系统考插值、外推、组合泛化与关系泛化四个维度。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboCasa GR1 Tabletop",
+                "value": "领先基线",
+                "note": "在标准与 OOD 变体上均取得领先表现"
+              },
+              {
+                "label": "RoboCasa-Geom 泛化",
+                "value": "四维空间外推领先",
+                "note": "涵盖位置插值/外推、组合与关系泛化"
+              },
+              {
+                "label": "真实机器人验证",
+                "value": "IRON 人形机器人",
+                "note": "真机验证复杂空间推理与操作迁移"
+              }
+            ],
+            "takeaway": "如果你在微调桌面/人形操作策略时遇到“物体摆老地方百发百中、挪 10 cm 就完全找不到北”，大概率就是视觉捷径作祟。GRAM 给了很好的诊断框架：加几何特征本身不够，必须用显式的“物体-目标相对关系”把策略从像素记忆里拽出来。"
+          }
+        },
+        {
+          "id": "2026-12-28-w01-industry-roundup",
+          "date": "2026-12-27",
+          "category": "robotics",
+          "title": "【产业大事】数据飞轮提速与商业化“去泡沫”：Figure 400 台闭环、H1 制造业仅占 13%",
+          "summary": "本周 Figure AI 揭晓 400 台 F.03 每 5 分钟 OTA 的 The Loop 设施，X-Humanoid 启动北京“轮式造双足”试产，BionIT Labs 融资 $7.2M；同时川崎 CEO 警示量产线泡沫，Counterpoint 披露 H1 出货结构。",
+          "metrics": [
+            "Figure 400 台 5min OTA",
+            "H1 出货 >2.2 万台",
+            "智能制造仅 13%"
+          ],
+          "tags": [
+            "产业动态",
+            "Figure AI",
+            "X-Humanoid",
+            "川崎重工",
+            "Counterpoint"
+          ],
+          "sources": [
+            {
+              "title": "TMC Insight: Kawasaki CEO & Counterpoint H1 2026 Shipments",
+              "url": "https://insight.tmcnet.com/insight/humanoid-robots-face-a-factory-reality-check-kawasaki-ceo-says-b8c1f7"
+            },
+            {
+              "title": "The Cool Down: X-Humanoid Beijing pilot line",
+              "url": "https://www.thecooldown.com/green-tech/beijing-humanoid-robot-assembly-pilot-production/"
+            }
+          ],
+          "media": {
+            "youtube": {
+              "id": "_e-rHzrdC9c",
+              "title": "Figure AI 400 台 F.03 真机闭环设施「The Loop」",
+              "author": "Figure AI / YouTube",
+              "url": "https://www.youtube.com/watch?v=_e-rHzrdC9c",
+              "thumbnail": "https://i.ytimg.com/vi/_e-rHzrdC9c/sddefault.jpg",
+              "fallbackThumb": "https://i.ytimg.com/vi/_e-rHzrdC9c/hqdefault.jpg"
+            }
+          },
+          "detail": {
+            "tldr": "本周人形机器人产业一边在疯狂基建真机数据闭环（Figure 的 400 台大厂、北京天轶装配天工 3.0），一边也在听取老牌巨头的清醒忠告：上半年卖出去的 2.2 万台里，真正在工厂里搞制造的只有 13%。",
+            "background": "2026 年底人形机器人行业进入了“讲故事不如看账本、看跳舞不如看故障率”的分水岭。无论是欧美还是中日韩厂商，竞争焦点正从单一 Demo 转向大规模采数设施、专用芯片/模组降本与真实投资回报率（ROI）。",
+            "highlights": [
+              "数据与制造设施升级：Figure AI 揭晓「The Loop」设施，400 台 F.03 人形机器人每 5 分钟完成一次闭环 OTA 更新；北京国创中心（X-Humanoid）试点用轮式天轶协助装配双足天工 3.0（插芯片、打螺丝、装电池），并拟向全球高校部署约 1,000 台。",
+              "供应链与融资活跃：意大利仿生手 BionIT Labs 完成约 720 万美元 A 轮融资；日本 Atom 与瑞萨电子联手共研人形专用芯片并进洁净室测试；Honda 在 Humanoids Summit 展出 12 kg 捏力四指灵巧手；英诺赛科推出 GaN 关节模组；韩国 KNR Systems 亮相 2 吨重型工业人形，CMES 与土耳其 Altinay 也在加码研发。",
+              "商业化现实核查：川崎重工 CEO 桥本康彦直言重复流水线里专用机械臂优势碾压人形；Counterpoint 数据显示 2026 上半年全球出货超 22,000 台（智元 AGIBOT 约 9,700 台居首，Top 5 占 86%），但 >60% 流向文娱表演、采数与科研，智能制造仅 13%，仓储物流仅 5%。"
+            ],
+            "comparison": [
+              {
+                "label": "2026 H1 全球人形出货",
+                "value": ">22,000 台 (+~300%)",
+                "note": "文娱/科研/采数 >60%，制造 13%，仓储 5%"
+              },
+              {
+                "label": "BMW Figure 02 试点",
+                "value": ">3 万辆 X3 / 1,250 小时",
+                "note": "验证能干活，前臂为头号故障点，未披露成本优势"
+              },
+              {
+                "label": "2030 市场预测 / 洗牌",
+                "value": "$25.1B / 近 30 家倒闭",
+                "note": "自 2025 年起近 30 家中国机器人创企出清"
+              }
+            ],
+            "takeaway": "短期（2027 年）最有把握跑出真实 ROI 的，反而是“轮式双臂进厂干装配/物流”以及“非标检修/科研教学”。双足通用人形要想真正在工厂大规模铺开，接下来一年必须把硬件寿命（如手腕/前臂热管理）和任务切换柔性真正证明出来。"
+          }
+        }
+      ]
+    }
+  ],
   "daily": [
     {
       "issueNo": "11",
