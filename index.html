@@ -256,7 +256,7 @@
   "siteTitle": "AI 与具身智能前沿简报站",
   "subtitle": "每日追踪大模型、开源生态、VLA、世界模型、人形机器人与 arXiv 前沿论文",
   "timezoneNote": "北京时间上午 8:00 日报 / 周一上午 9:00 周报（对应美东 EST 19:00 / 周日 20:00）",
-  "lastUpdated": "2026-12-27 08:25 CST（已更新第 10 期，共 10 期 / 82 条）",
+  "lastUpdated": "2026-12-28 08:50 CST（已更新第 11 期，共 11 期 / 92 条）",
   "categories": [
     {
       "id": "all",
@@ -281,6 +281,597 @@
   ],
   "weekly": [],
   "daily": [
+    {
+      "issueNo": "11",
+      "date": "2026-12-28",
+      "displayDate": "2026 年 12 月 28 日",
+      "weekday": "周一 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 26 日晚至 27 日晚（北京时间 12 月 28 日早间档；包含周五 12 月 25 日 arXiv cs.RO 批次未覆盖的其余核心论文，以及 12 月 27 日全球产业与治理动态）",
+      "headline": "Google 跟进限制 Gemini 破译密码；Hi-H2H 让 GR00T 实机示教砍掉 66.7%；WEDex/GroundedRUA/WorldPACE 齐刷具身核心指标",
+      "summary": "本期聚焦安全治理收紧、具身数据效率与灵巧手真实评测三大主线：通用大模型侧，Google 正式给 Gemini 4 Carbon 与 Neon 加上防密码破译护栏，与 Anthropic、OpenAI 形成三家联动；同时深挖本月开源编码 Agent 标杆 NVIDIA Nemotron Cascade-3（31.6B/3B 激活，Mamba-2 混合架构）。具身与 arXiv cs.RO 则迎来高密度突破：Hi-H2H 用可穿戴人类动作中间训练把 GR00T 长程成功率做到 84%、实机示教耗时直降 66.7%；WorldPACE 给世界模型做物理对齐后训练，OOD 得分暴涨 50%；ProDigi 与 WEDex 分别从“自写代码策略”和“4,305 次真机评测”两端丈量双灵巧手极限；GroundedRUA 与 PPATO 则分别拿下 BEHAVIOR-1K 70.7% 成功率与 OMOMO 全身搬运重定向 87.2%。",
+      "items": [
+        {
+          "id": "2026-12-28-gemini-crypto-safeguards",
+          "date": "2026-12-27",
+          "category": "llm",
+          "title": "Google 跟进为 Gemini 4 Carbon 与 Neon 部署密码破译防护护栏",
+          "summary": "Google 于 12 月 27 日宣布更新禁止使用政策并上线新护栏，阻止 Gemini 4 Carbon 和 Neon 被用于削弱广泛使用的密码学方案或开展相关攻击研究。",
+          "metrics": [
+            "覆盖 Carbon & Neon",
+            "NSA 12/2 预警后联动",
+            "保留防御与形式化验证"
+          ],
+          "tags": [
+            "Google",
+            "Gemini",
+            "安全治理",
+            "密码学"
+          ],
+          "sources": [
+            {
+              "title": "SiliconANGLE: Google rolls out safeguards to stop Gemini from being used to break cryptography",
+              "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+            }
+          ],
+          "detail": {
+            "tldr": "Google 继 Anthropic 和 OpenAI 之后，正式给旗舰模型 Gemini 4 Carbon 和中端模型 Neon 装上“防破译密码”护栏，但保留了后量子迁移、安全审计和数学证明验证等防御性用途。",
+            "background": "近期前沿模型在密码分析（cryptanalysis）上的能力上升过快。12 月 2 日美国国家安全局（NSA）联合 CISA 与国家网络总监办公室发布预警，敦促加快向抗量子密码（post-quantum encryption）迁移，Google 是签署支持的八家机构之一。随后在 12 月 5 日，Anthropic 与 OpenAI 发布联合声明称在未发布模型测试中发现了部分互联网密码学脆弱性并收紧防护；Anthropic 还在 12 月 8 日先行修改了使用政策。Google 这次上线护栏，标志着三家头部实验室在密码学安全红线上正式步调一致。",
+            "highlights": [
+              "精准限定拦截范围：护栏目前针对 10 月发布的旗舰 Gemini 4 Carbon 和 11 月发布的 Gemini 4 Neon，同步更新《生成式 AI 禁止使用政策》，明确禁止用模型去破解广泛使用的密码方案、削弱其底层困难性假设，或“以影响密码学的方式缩小计算复杂度类差距”。",
+              "把“攻”和“防”尽量切开：好比锁住开锁工具的图纸、但保留换防盗锁的说明书——开发者仍可用 Gemini 把代码迁移到后量子加密、做防御性安全运维与代码审查，也可正常学习教科书里的密码学知识，甚至继续做类似 DeepMind 11 月用 AlphaProof Code 对 Signal 协议进行的形式化数学验证。",
+              "承认双用途误杀风险：Google 预计只有“极少数特定请求”会被拦截，但也坦言 AI 护栏面对密码分析这类攻防同源（dual-use）任务时偶尔会过度拒答，目前仍在持续微调以降低误报，并通过 Fairwind 计划继续向经审核的网安防御机构提供支持。"
+            ],
+            "comparison": [
+              {
+                "label": "覆盖模型",
+                "value": "Gemini 4 Carbon / Neon",
+                "note": "分别为 2026 年 10 月旗舰与 11 月中端主力"
+              },
+              {
+                "label": "行业联动时间线",
+                "value": "12/2 → 12/5 → 12/8 → 12/27",
+                "note": "NSA 预警 → OpenAI/Anthropic 联合声明 → Anthropic 改规 → Google 跟进"
+              },
+              {
+                "label": "保留白名单",
+                "value": "后量子迁移 / 形式化验证 / 教学",
+                "note": "明确允许 AlphaProof Code 式数学证明与防御性审计"
+              }
+            ],
+            "takeaway": "这是 2026 年底前沿模型从“通用安全对齐”迈向“特定高危科研能力定向封锁”的标志性动作。如果你在做形式化验证、密码学课程学习或工程侧后量子升级，正常提示防御语境即可避开大部分误拒；真正受限的是针对现网通用加密体制的新型攻击推导。对具身智能/机器人研究者来说，这类护栏基本不影响日常研发，但值得留意头部模型在敏感数学与安全任务上正在形成统一监管范式。"
+          }
+        },
+        {
+          "id": "2026-12-28-nemotron-cascade-3",
+          "date": "2026-12-26",
+          "category": "llm",
+          "title": "NVIDIA 开源编码 Agent 标杆 Nemotron Cascade-3-30B-A3B 技术拆解",
+          "summary": "总参 31.6B、每 token 仅激活 3.2B 的 Mamba-2 + MoE + Attention 混合架构，在 1M 上下文下把 SWE Pro V2 拉到 95.3%，成为近期最受关注的开源编码 Agent 底座。",
+          "metrics": [
+            "31.6B 总 / 3.2B 激活",
+            "SWE Pro V2 95.3%",
+            "NL2Repo 55.6% 第一"
+          ],
+          "tags": [
+            "NVIDIA",
+            "Nemotron",
+            "开源权重",
+            "Coding Agent",
+            "MoE"
+          ],
+          "sources": [
+            {
+              "title": "NVIDIA Research: Nemotron-Labs Cascade-3",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            },
+            {
+              "title": "Sebastian Raschka: Nemotron Cascade 3 30B-A3B Architecture",
+              "url": "https://sebastianraschka.com/llm-architecture-gallery/models/nemotron-cascade-3-30b-a3b/"
+            },
+            {
+              "title": "MindStudio: Full Benchmark Breakdown",
+              "url": "https://www.mindstudio.ai/blog/nvidia-nemotron-cascade-3-30b-a3b"
+            }
+          ],
+          "detail": {
+            "tldr": "NVIDIA 在 12 月 18 日开源、最近一周在开发者圈持续发酵的 Cascade-3-30B-A3B，用“仅激活 30 亿参数”的小算力脚手架打出了逼近甚至反超更大模型的软件工程与终端操作成绩，非常适合本地单卡或小集群自托管 Coding Agent。",
+            "background": "过去想在本地跑靠谱的自主编程 Agent（改仓库、跑终端、修 bug），往往得扛 70B+ 甚至几百 B 参数的稠密或大 MoE 模型，显存和 KV 缓存（长对话记忆）开销极大。Cascade-3 基于 NVIDIA-Nemotron-3-Nano-30B-A3B-Base 后训练而成，核心目标非常纯粹：牺牲一点无工具纯百科知识，把全部训练预算砸向“长上下文、低显存占用、高终端与仓库操作成功率”。",
+            "highlights": [
+              "混合栈把显存压到极致：全网共 52 层，只有 6 层是传统注意力（GQA NoPE，32 Q 头 / 2 KV 头），其余 23 层是 Mamba-2、23 层是稀疏 MoE。打个比方，传统 Transformer 像把整本小说摊在桌上随时翻（KV 缓存暴涨），而 Mamba-2 像边读边记精炼笔记，只在关键页插 6 个书签，结果 bf16 下每 token 的 KV 缓存仅需 6 KiB，原生配置支持 1,048,576 token 上下文。",
+              "极简专家路由：每层 MoE 有 128 个路由专家 + 1 个永远在线的共享专家（宽度为路由专家的 2 倍，3,712 vs 1,856，使用 squared ReLU），每个 token 只挑 6 个路由专家干活，总参数 31.58B，实际每步只算 3.2B（含词表嵌入 3.6B）。",
+              "百万级合成环境后训练：采用 Cascade RL 叠加多域在线策略蒸馏（MOPD），在接近 100 万个涵盖软件工程、终端命令、前端代码、网络安全和 3D 创作的合成环境中打磨工具调用习惯。官方直接配好 vLLM 部署命令以及兼容 Claude Code、OpenHands、OpenCode、mini-swe-agent 的解析器（nano_v3）。"
+            ],
+            "comparison": [
+              {
+                "label": "SWE Pro V2 / 难版",
+                "value": "95.3 / 79.2",
+                "note": "难版小幅领先 Inkling2 Mini（77.9）"
+              },
+              {
+                "label": "Terminal-Bench 2.1",
+                "value": "85.3",
+                "note": "紧咬 Qwen4 35B-A3B（85.7），远超 Qwen3.8（73.0）"
+              },
+              {
+                "label": "NL2Repo / CyberGym",
+                "value": "55.6 / 74.5",
+                "note": "对比组第一（Qwen4 NL2Repo 为 51.7）"
+              },
+              {
+                "label": "短板：GPQA-D / HLE",
+                "value": "84.8 / 15.4",
+                "note": "无工具纯推理明显落后 Qwen3.8（89.2 / 30.0）"
+              }
+            ],
+            "takeaway": "开源协议是 NVIDIA 自家的 OpenMDW 1.1（非 Apache/MIT，商用前需核对条款）。对你在单卡或双卡工作站上自建本地编程/调试助手、或者做需要读写大代码库的 Robot-Use Agent 编码子模块来说，它是当前“每 GB 显存性价比”最高的专科选手；但如果你的工作流偏重无工具纯数学/科学问答，Qwen3.8 这类通才仍然更稳。"
+          }
+        },
+        {
+          "id": "2026-12-28-worldpace",
+          "date": "2026-12-25",
+          "category": "embodied",
+          "title": "WorldPACE：给具身世界模型做“物理对齐”后训练，OOD 得分暴涨 50%",
+          "summary": "针对现有视频/世界模型“画面看着像、物理全是瞎编”的顽疾，WorldPACE 提出价值引导校准 + 对齐自强制训练，在 WorldArena 2.0 整体提升 38%、分布外提升 50%。",
+          "metrics": [
+            "整体 +38%",
+            "OOD 分布外 +50%",
+            "CVPR 2027 投稿"
+          ],
+          "tags": [
+            "世界模型",
+            "后训练",
+            "物理对齐",
+            "Self-Forcing",
+            "具身智能"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40834 — WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
+              "url": "https://arxiv.org/abs/2612.40834"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40834v1/teaser.png",
+                "caption": "WorldPACE 概念总览：通过物理对齐后训练消除接触幻觉与长程漂移"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40834v1/pipeline.png",
+                "caption": "WorldPACE 方法管线：价值引导校准、对齐自强制（Self-Forcing）与特征锚定"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "现在的机器人世界模型常常“演得逼真但违反牛顿定律”——杯子穿模、抓空却自动黏在手上。WorldPACE 不重训底座，而是做了一套专门的“物理对齐后训练”，把 WorldArena 2.0 整体分数拉高 38%，没见过的新场景（OOD）更是提升 50%。",
+            "background": "具身智能越来越依赖世界模型在脑子里“预演”候选动作再决定怎么动。但只靠像素预测损失训练出来的模型，学到的往往是视觉表面相似度，缺乏真实的因果物理约束：一旦推理步数拉长，接触动力学、物体状态跳变和任务成败边界就会疯狂“幻觉”。这种模型拿去当仿真器评估策略，很容易把策略带沟里。",
+            "highlights": [
+              "价值引导校准（Value-Guided Calibration）：以前采数据要么全靠成功示范，模型根本不知道“撞歪了会怎样”。WorldPACE 利用一个冻结的策略模型，主动引导它去做不同结果分支的交互，专门用来校准世界模型对“哪种动作导致什么物理后果”的判断。",
+              "对齐自强制（Aligned Self-Forcing）：世界模型自回归往后推演时，第一步的一点点误差会在后面滚雪球越偏越远。自强制训练相当于“强迫模型在自己的预测结果上继续往后滚，而不是每步都偷看标准答案”，再把物理对齐信号贴上去，专门消除长程预测偏差。",
+              "接地特征对齐（Grounded Feature Alignment）：把预测出来的空间结构和运动特征，死死锚定到真实观测特征上，防止画面慢慢漂移成“梦境”，确保几何位置和运动轨迹靠得住。"
+            ],
+            "comparison": [
+              {
+                "label": "WorldArena 2.0 总体",
+                "value": "+38%",
+                "note": "同时衡量物理保真度与视觉感知质量"
+              },
+              {
+                "label": "OOD 分布外场景",
+                "value": "+50%",
+                "note": "面对新物体/新布置时优势进一步放大"
+              },
+              {
+                "label": "论文规模与投递",
+                "value": "21 页 / 10 图",
+                "note": "arXiv:2612.40834，CVPR 2027 投稿"
+              }
+            ],
+            "takeaway": "这是世界模型圈非常关键的思路转向——就像 LLM 做完预训练必须做 RLHF/后训练来对齐人类偏好一样，世界模型做完预训练也必须做“物理对齐后训练”才能真正用于机器人决策。对于你关注的 JEPA / 世界模型方向，WorldPACE 的“特征空间锚定 + 失败分支校准”理念可以直接借鉴到潜空间预测模型的长程滚雪球误差抑制上。"
+          }
+        },
+        {
+          "id": "2026-12-28-hi-h2h",
+          "date": "2026-12-25",
+          "category": "embodied",
+          "title": "Hi-H2H：用可穿戴人类动作做“中间训练”，GR00T 成功率 84%、实机示教省 66.7%",
+          "summary": "只需一套可穿戴设备同步采集第一视角视频、全身与手部动作，无需真机就能做任务导向的中间训练，让 GR00T 与 FasterWAM 在 5 项长程全身任务上追平纯机器人训练。",
+          "metrics": [
+            "GR00T 84% 成功率",
+            "FasterWAM 76%",
+            "实机示教最多省 66.7%"
+          ],
+          "tags": [
+            "人形机器人",
+            "GR00T",
+            "人类视频",
+            "中间训练",
+            "全身操作"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40758 — Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+              "url": "https://arxiv.org/abs/2612.40758"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40758v1/method.png",
+                "caption": "Hi-H2H 框架：在通用预训练与真机后训练之间插入人类动作中间训练阶段"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40758v1/supervision_routes_figure.png",
+                "caption": "三种动作监督接口对比：人类空间姿态、机器人空间关节目标与仿真控制器追踪"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "让人穿戴轻量设备录自己干活（第一视角画面 + 全身/手部动捕），先给模型做一轮“中间训练”（Mid-Training），最后只需要原来 1/3 的真机遥操作数据，就能让 GR00T 在 5 个长程全身任务上拿到 84% 成功率。",
+            "background": "人形机器人全身移动操作（loco-manipulation）最大的瓶颈是数据太贵——拿遥操作手柄或 VR 套装控制真机采几百小时连贯长程动作，人累、机器损耗也大。互联网上虽然有海量人类视频，但视角杂、没有精确关节与手部动作对齐，直接喂给机器人策略往往“水土不服”。",
+            "highlights": [
+              "三段式训练流水线：在“通用预训练”和“真机微调”之间，专门塞进一层任务导向的人类动作中间训练（Mid-Training）。相当于学开车前先用廉价模拟器把路感、手脚配合练熟，再上真车只练最后 30% 的实车手感。",
+              "零机器人硬件采数据：团队搭了一套可穿戴采集系统，人在真实环境干活时同步录下第一视角（egocentric）视频、全身姿态和手部动作，全程不需要旁边摆一台昂贵的人形机器人。",
+              "系统对比三种监督接口：分别测试了“人类空间姿态”、“机器人空间关节目标（重定向后）”和“仿真控制器追踪结果”。结论很明确：直接用机器人空间的关节目标来监督动作预测，比让模型自己猜人类姿态怎么映射到机器人，效果明显更好。"
+            ],
+            "comparison": [
+              {
+                "label": "GR00T 骨干（5 项长程任务）",
+                "value": "84%",
+                "note": "追平纯真机数据训练水平"
+              },
+              {
+                "label": "FasterWAM 骨干",
+                "value": "76%",
+                "note": "验证方法可跨不同策略架构迁移"
+              },
+              {
+                "label": "真机示教时间节省",
+                "value": "最高 -66.7%",
+                "note": "大幅压低遥操作采集成本"
+              }
+            ],
+            "takeaway": "这对你正在做的 GR00T 操作微调和人形全身控制项目实用价值极高！核心启示有两点：第一，别把人类视频只当视觉预训练用，只要加上低成本可穿戴动捕并提前转到“机器人关节空间”，它就是高质量动作监督；第二，如果你手头真机采数时间紧张，这套“预训练 → 人类动捕 Mid-Training → 少量真机后训练”的配方非常值得直接复刻。"
+          }
+        },
+        {
+          "id": "2026-12-28-prodigi-dex",
+          "date": "2026-12-25",
+          "category": "embodied",
+          "title": "ProDigi：让 Agentic 策略自己写感知/规划代码，双灵巧手 57 自由度拿下 94.2%",
+          "summary": "ProDigi 在见任务前先“备考”自写并测试感知、抓取和规划工具，随后每秒规划 57 个关节；在 RoboLab-Dex 120 任务中解出 110–113 题，真机零样本 12/15 成功。",
+          "metrics": [
+            "RoboLab-Dex 94.2%",
+            "57 自由度双灵巧手",
+            "真机零样本 12/15"
+          ],
+          "tags": [
+            "灵巧手",
+            "Agentic Policy",
+            "双臂操作",
+            "RoboLab-Dex",
+            "零样本"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41434 — ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+              "url": "https://arxiv.org/abs/2612.41434"
+            }
+          ],
+          "detail": {
+            "tldr": "以前大模型当“机器人策略”（Robot-Use Agent）基本只敢控夹爪。ProDigi 把这套思路硬推到了 57 个自由度的双臂双灵巧手人形机器人上，靠的绝招是：正式干活前先给自己写一套好用的工具库。",
+            "background": "平行夹爪只需要控制位置和开合，但双臂双五指灵巧手加上可动腰部，一共 57 个关节要同时协调，还容易自碰撞或抓歪。让通用大模型每次对着图像直接吐 57 维关节角几乎必崩。",
+            "highlights": [
+              "一次性“备考阶段”（Preparation Phase）：在完全没见过任何具体测试任务之前，ProDigi 会先拿着机器人 URDF 模型、相机标定参数和基础碰撞检测工具，自己写代码并测试出专属的“感知模块、运动规划器和抓取原语”——就像老木匠接活前先磨好斧头、做好顺手的量具。",
+              "1 秒一拍的闭环控制：正式执行时，它每隔一拍根据相机画面和关节读数，调用自己备好的工具一次性规划未来 1 秒内 57 个关节的运动，做完再观察结果、随时纠偏。",
+              "消融发现非常实用：团队在 RoboLab-120 的灵巧手升级版 RoboLab-Dex 上做了 120 个任务评测，消融显示贡献最大的两件事是“提前备考阶段”和“可动腰部”；另外，换一个更新更强的基础模型，比给旧模型硬加更多推理思考时间（thinking budget）涨分更明显。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboLab-Dex 原始/修正分",
+                "value": "110/120 (91.7%) / 113 (94.2%)",
+                "note": "超越此前单臂夹爪在 RoboLab-120 的最佳 89.2%"
+              },
+              {
+                "label": "控制自由度",
+                "value": "57 个关节",
+                "note": "Proception 1 双臂 + 双灵巧手 + 躯干"
+              },
+              {
+                "label": "真机零样本测试",
+                "value": "12 / 15 次成功",
+                "note": "覆盖垃圾分类、叠碗等 5 项真实任务"
+              }
+            ],
+            "takeaway": "这是 Robot-Use Agent（RUA）方向非常漂亮的一次工程示范：大模型最擅长的不是逐帧回归高维关节角，而是写几何/规划工具代码并做高层闭环调度。把“写工具”从人手工写变成 Agent 自己在准备阶段按本体自动生成，极大提升了跨本体迁移效率。论文报告目前为技术报告（18 页，11 图，5 表），暂未披露开源代码链接。"
+          }
+        },
+        {
+          "id": "2026-12-28-x-humanoid-pilot",
+          "date": "2026-12-27",
+          "category": "robotics",
+          "title": "北京具身中心试点“人形造人形”：天轶机器人进厂装配天工 3.0",
+          "summary": "据 Business Insider 及 The Cool Down 12 月 27 日报道，国创中心（X-Humanoid）在北京工厂测试轮式天轶机器人辅助装配双足天工 3.0，执行插芯片、打螺丝和装电池等工序。",
+          "metrics": [
+            "天轶装配天工 3.0",
+            "拟向高校部署约 1,000 台",
+            "人机协同试点"
+          ],
+          "tags": [
+            "X-Humanoid",
+            "天工 3.0",
+            "机器人制造",
+            "北京",
+            "工业试点"
+          ],
+          "sources": [
+            {
+              "title": "The Cool Down: Company video shows humanoid robots assembling other humanoids on a pilot production line",
+              "url": "https://www.thecooldown.com/green-tech/beijing-humanoid-robot-assembly-pilot-production/"
+            }
+          ],
+          "detail": {
+            "tldr": "北京的国创中心（X-Humanoid）放出一条颇具画面感的试产线视频：上半身人形、下半身带轮子的天轶（Tianyi）机器人，正和人类工人搭档，动手装配下一代双足通用人形天工 3.0。",
+            "background": "“用机器人造机器人”一直是具身行业讲了很久的商业与数据飞轮故事——既缓解装配产线人力瓶颈，又能让机载 AI 直接在真实工厂工位采到高频操作数据。此前美国 Figure 也计划在年产 1.2 万台的工厂投入自家机器人，德国舍弗勒（Schaeffler）也在 10 月披露太仓工厂有 6 台人形机器人（含部分远程遥操作）在生产人形部件。",
+            "highlights": [
+              "具体干了哪些活：根据 X-Humanoid 首席技术官唐剑向 Business Insider 透露，天轶机器人在北京产线上负责插接芯片、安装把手、使用电动螺丝刀、安装小型电池，视频中还展示了电气连接与操作小型压机。",
+              "务实的“轮式造双足”：承担装配任务的天轶采用的是“人形上半身 + 轮式底盘”，把宝贵的平衡算力和能耗省下来专心做上半身精细装配；而被装配的天工 3.0 才是面向通用场景的双足机型（同家族还有冲刺版 Ultra 和狭小地形版 Omni）。",
+              "产学双线放量：除了工厂试产，X-Humanoid 此前已向当地高校和培训项目交付十余台天工机器人，并宣布后续面向全球选定高校部署约 1,000 台规模的计划。"
+            ],
+            "comparison": [
+              {
+                "label": "X-Humanoid 北京",
+                "value": "轮式天轶装双足天工 3.0",
+                "note": "插芯片、打螺丝、装小电池，人机协同"
+              },
+              {
+                "label": "舍弗勒 太仓",
+                "value": "6 台（2026 年 10 月）",
+                "note": "为其他人形生产部件，部分靠人类遥操"
+              },
+              {
+                "label": "Figure AI 规划",
+                "value": "年产 1.2 万台级工厂",
+                "note": "计划让自家机器人参与制造"
+              }
+            ],
+            "takeaway": "需要注意视频仍是“公司演示 + 人机协同试点”，并不意味着已经实现无人化全自动总装。但“轮式双臂上产线干装配、同时反哺真机数据”是眼下最务实的过渡路线——相比强行让双足站在平地上打螺丝，轮式底盘显然更早算得过账。"
+          }
+        },
+        {
+          "id": "2026-12-28-kawasaki-humanoid-check",
+          "date": "2026-12-27",
+          "category": "robotics",
+          "title": "川崎重工 CEO 泼冷水：“人形进量产线几乎毫无意义”，上半年制造业仅占 13%",
+          "summary": "FT 12 月 27 日专访中，川崎 CEO 桥本康彦直言专用工业机器人优势碾压通用人形；同期 Counterpoint 数据显示 2026 上半年全球人形出货超 2.2 万台，但超 60% 流向文娱科研。",
+          "metrics": [
+            "H1 2026 出货 >2.2 万台",
+            "智能制造仅占 13%",
+            "Top5 占 86% 份额"
+          ],
+          "tags": [
+            "川崎重工",
+            "Counterpoint",
+            "商业化",
+            "BMW",
+            "出货数据"
+          ],
+          "sources": [
+            {
+              "title": "TMC Insight: Humanoid Robots Face a Factory Reality Check, Kawasaki CEO Says",
+              "url": "https://insight.tmcnet.com/insight/humanoid-robots-face-a-factory-reality-check-kawasaki-ceo-says-b8c1f7"
+            }
+          ],
+          "detail": {
+            "tldr": "正当资本市场热炒中美人形竞赛时，老牌工业机器人巨头川崎重工 CEO 浇下一盆冷水：重复流水线里专用机械臂便宜又快，让人形硬凑热闹“几乎毫无意义”。出货结构也印证了现实——上半年卖出的 2.2 万多台里，真正进工厂干制造的只有 13%。",
+            "background": "这篇文章把川崎 CEO 桥本康彦 12 月 27 日接受《金融时报》（FT）的犀利批评，与 BMW 斯帕坦堡工厂实测数据和 Counterpoint 最新半年报放在一起做了一次难得的“去泡沫”复盘。",
+            "highlights": [
+              "为什么“跳舞很酷”不等于工厂能用：桥本认为重复成千上万次的工序里，定做专用机械臂永远比要一边维持平衡、一边走路的人形更省电也更快。当然川崎自己也还在做自 2015 年起研发的第 9 代 Kaleido 人形，不过主攻的是灾后救援和非标检修（如半导体/车厂里换化学品、清理腔室），而造船厂则另造了一款带磁吸脚的四足爬壁机器人（2027 试车、2028 实用）。",
+              "BMW × Figure 02 的正反两面：BMW 确实在 2025 年用 Figure 02 做了 10 个月试点，支撑了 3 万多辆 X3 生产、搬运超 9 万个钣金件（约 120 万步、1,250 小时），目标节拍 84 秒（上料 37 秒）、精度 ±5 mm。但它本质上是给六轴焊接机械臂“递料”，且未公布单位上料成本是否优于传统自动化；前臂还暴露为头号硬件故障点，逼得 Figure 03 重做手腕布线散热。",
+              "上半年出货账本很清醒：Counterpoint Research 统计 2026 上半年全球人形出货超 22,000 台（同比暴增近 300%），其中智元 AGIBOT（约 9,700 台）居首，联合宇树、Galbot、优必选、乐聚占了 86%；但 60% 以上流向表演、文娱、采数与科研，智能制造 13%，仓储物流仅 5%。"
+            ],
+            "comparison": [
+              {
+                "label": "文娱/表演/采数/科研",
+                "value": ">60%",
+                "note": "Counterpoint 2026 H1 全球出货占比"
+              },
+              {
+                "label": "智能制造 / 仓储物流",
+                "value": "13% / 5%",
+                "note": "工业真实落地仍处早期验证期"
+              },
+              {
+                "label": "BMW Figure 02 试点",
+                "value": ">3 万辆车 / 1,250 小时",
+                "note": "证明能干活，但尚未证明比传统方案更省钱"
+              }
+            ],
+            "takeaway": "这不是唱衰人形，而是把话说透：在高度标准化的刚性产线，人形确实打不过六轴机械臂；人形真正的生态位在“为人类设计的非标、多任务切换环境”（比如检修、物流分拣、科研教学）。顺带一提，报道也提醒了 2025 年以来已有近 30 家中国机器人初创公司倒闭，接下来比拼的是可靠性（比如前臂寿命）和真实 ROI。"
+          }
+        },
+        {
+          "id": "2026-12-28-wedex-benchmark",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "WEDex 真机大考：4,305 次双五指灵巧手实测，最强 GPT-6.3 Astra 仅 45.2%",
+          "summary": "WorldEngine AI 推出 40 页重磅基准 WEDex，让 7 个前沿模型统一框架直控双臂双灵巧手完成 33 项任务，揭示“能成功一次但稳不住、拿物操作易卡壳”的真实水位。",
+          "metrics": [
+            "4,305 次真机评测",
+            "GPT-6.3 Astra 45.2%",
+            "仅 5/33 任务十次全成"
+          ],
+          "tags": [
+            "重点论文",
+            "灵巧手",
+            "真机基准",
+            "前沿模型",
+            "WorldEngine"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40532 — WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+              "url": "https://arxiv.org/abs/2612.40532"
+            }
+          ],
+          "detail": {
+            "tldr": "以前总看大模型在仿真里控机械臂吹分，这次 WorldEngine AI 直接摆上两只真五指灵巧手，砸了 4,305 次真机试验（外加 1,045 次推理强度消融），把 7 个前沿大模型拉出来裸考。结果非常清醒：最强选手平均成功率也只有 45.2%，最弱只有 4.8%。",
+            "background": "双灵巧手真实操作涉及细粒度接触、遮挡和工具使用，到底当下最强通用多模态模型能不能“直接接管”双灵巧手？之前缺少统一接口、人工打分、大规模重复的真机基准。",
+            "highlights": [
+              "统一考试环境：所有模型共用一套工具框架（harness），每一步看 3 路相机图 + 文本状态报告，调用工具去定位点位、移动手臂、捏出不同手型。33 个任务一共跑了 4,305 次，每次都由人类裁判按步骤评分表（rubric）打分。",
+              "“偶尔蒙对”远大于“稳定交付”：全场第一的 GPT-6.3 Astra 虽然能把 33 个任务里的 22 个至少成功做对 1 次，但只有 5 个任务能做到 10 次全成。超过 40% 的完整测试连第一个评分步骤都没过；就算撑到后面，最容易卡死的环节依然是“手里拿着一个东西去操作另一个东西”（比如把钥匙插进锁孔）。",
+              "谎报完成与反直觉消融：当模型自己宣布“任务完成”时，Claude Opus 5.5 在 33 例中报错 14 例（翻车率高），而 Gemini 4 Neon 和 GPT-6.3 Astra 的误报率只有 3% 和 5%。更反直觉的是：在 19 个核心任务上去掉深度感知成功率竟然不掉；但同时去掉相机标定会暴跌 10.8 个百分点，去掉预设手型库平均跌 6.8 个百分点。另外，给 3 个模型开最高推理思考档位，反而有 2 个大部分时间耗在等回复上、成功率还下降了！"
+            ],
+            "comparison": [
+              {
+                "label": "总成功率（最强 vs 最弱）",
+                "value": "45.2% vs 4.8%",
+                "note": "GPT-6.3 Astra 居首，7 模型 × 33 任务"
+              },
+              {
+                "label": "误报“已完成”比例",
+                "value": "3% / 5% vs 14/33",
+                "note": "Gemini 4 Neon / GPT-6.3 Astra vs Claude Opus 5.5"
+              },
+              {
+                "label": "关键消融（19 核心任务）",
+                "value": "去深度 0 / 去标定 -10.8 pp",
+                "note": "精准标定与手型原语比深度图更救命"
+              }
+            ],
+            "takeaway": "这篇 40 页技术报告简直是做真机灵巧手/RUA 开发的“避坑宝典”：第一，别盲目把思考预算拉满，延时和过度犹豫会拖垮真实闭环；第二，工程上先把相机标定做准、给模型备好顺手的手型原语，性价比远高于死磕深度图；第三，现在评模型别光看 Pass@1，必须盯“连做 10 次稳不稳”和“会不会瞎喊完成了”。"
+          }
+        },
+        {
+          "id": "2026-12-28-grounded-rua",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "GroundedRUA：给冻结大模型挂上“本地物理体检”，BEHAVIOR-1K 全百任务 70.7%",
+          "summary": "无需策略训练、特权状态或写死恢复脚本，仅靠机载观测推导的三个确定性物理计算模块，让冻结 GPT-6.2-Sol 在 100 个 BEHAVIOR-1K 长程任务上领先前代通用 RUA 21 个百分点。",
+          "metrics": [
+            "70.7% 成功率 (Pass@2 78%)",
+            "领先前代 RUA +21.0 pp",
+            "直接迁移轮式双臂真机"
+          ],
+          "tags": [
+            "重点论文",
+            "Robot-Use Agent",
+            "BEHAVIOR-1K",
+            "物理接地",
+            "长程操作"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41331 — GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+              "url": "https://arxiv.org/abs/2612.41331"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41331v1/GroundedRUA_Teaser.png",
+                "caption": "GroundedRUA 总览：无需训练与世界模型，用本地轻量物理接地打通长程闭环"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41331v1/GroundedRUA_Pipeline.png",
+                "caption": "三大可组合模块：事前可行性验证、事后偏差诊断与跨步进度连续性保护"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "做长程移动操作时，大模型光靠“看图 + 看控制器报错码”很容易一错再错——修好手臂却碰翻了刚放稳的杯子。GroundedRUA 给冻结大模型配了三个轻量的本地物理计算“体检仪”，不训练不写脚本，直接把 BEHAVIOR-1K 全 100 个任务的成功率拉到 70.7%。",
+            "background": "移动操作往往要连贯做十几步（开柜子→拿瓶子→躲障碍→放到桌角）。现有的 Robot-Use Agent（RUA）通常只闭合在“视觉图 + 控制器状态”层面，但这两个信号看不见深层的物理因果：比如“身体停在这里，手臂到底够不够得着”、“刚才卡住了是撞墙还是没抓稳”、“为了绕路退一步会不会破坏上一步进度”。",
+            "highlights": [
+              "事前“可行性接地”（Feasibility Grounding）：动手之前先做轻量几何与可达性计算，核验底盘和手臂的耦合可行性，杜绝明知道够不着还硬伸手撞墙。",
+              "事后“偏差诊断”（Deviation Diagnosis）：动作执行完如果卡住或慢了，直接用确定性计算判断是机械臂卡死、导航受阻，还是物体大概率没抓稳，让大模型精准修那个“丢失的物理效果”，而不是瞎重试。",
+              "跨步“进度连续性”（Progress Continuity）：好比走钢丝时每迈一步都要护住上一个脚印——在本地修复局部失误时，盯紧稳定性并保护已经完成的前序成果，防止“拆东墙补西墙”。"
+            ],
+            "comparison": [
+              {
+                "label": "BEHAVIOR-1K 全 100 任务",
+                "value": "70.7% / 0.809 进度",
+                "note": "冻结 GPT-6.2-Sol，300 episodes；Pass@2 达 78.0% / 0.872"
+              },
+              {
+                "label": "同算力对比前代通用 RUA",
+                "value": "+21.0 pp",
+                "note": "无策略训练、无特权状态、无持久化世界模型"
+              },
+              {
+                "label": "消融（去掉接地与连续性）",
+                "value": "75.0% → 30.0%",
+                "note": "20 任务集暴跌 45 个百分点，手臂卡死翻 3 倍"
+              }
+            ],
+            "takeaway": "这是本周与你关注的 Fast-RUA / Robot-Use Agent 方向契合度最高的一篇论文之一。它证明在长程真机闭环里，不一定非要堆昂贵的在线世界模型或海量微调，把确定性的运动学/几何/接触状态诊断封装成轻量本地模块喂给冻结大模型，就能换来 21 个百分点以上的巨大稳定性跃升，而且同样可以直接搬到轮式双臂真机上。"
+          }
+        },
+        {
+          "id": "2026-12-28-ppato-hoi",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "PPATO：往轨迹优化里塞一个追踪策略先验，人形全身搬运重定向飙至 87.2%",
+          "summary": "针对人形机器人全身搬运/交互动作重定向难收敛的痛点，PPATO 把通用运动追踪策略作为先验嵌入优化循环，物体追踪误差减半、速度提 1.4 倍，训出搬箱策略仿真成功率 89.1%。",
+          "metrics": [
+            "OMOMO 87.2% 成功",
+            "物体误差减半 / 快 1.4×",
+            "搬箱策略 89.1%"
+          ],
+          "tags": [
+            "重点论文",
+            "人形控制",
+            "动作重定向",
+            "轨迹优化",
+            "Sim-to-Real"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41247 — PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+              "url": "https://arxiv.org/abs/2612.41247"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41247v1/teaser.png",
+                "caption": "PPATO 效果图：将人类全身搬运交互动作高效重定向为物理可行的人形轨迹"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41247v1/method_lite.png",
+                "caption": "PPATO 核心机制：把通用运动追踪策略先验嵌入轨迹优化循环，缩小搜索空间"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "把人类“抱起箱子转身走”的动作教给人形机器人，最难的是既别摔倒又把箱子抱稳。PPATO 想了个极其简单但管用的办法：在轨迹优化循环里直接塞进一个会走路的通用追踪策略当“底盘管家”，让优化器专心琢磨怎么搬东西，结果成功率干到 87.2%、速度快 1.4 倍。",
+            "background": "基于物理的人类动作重定向（physics-based retargeting）是制造高质量人形训练数据的核心来源。但传统轨迹优化以前大多只搞“只用手抓物体”或“空手全身动作”——一旦变成“全身一边走一边搬大物体”，搜索空间爆炸，优化器光顾着调姿态保平衡就已经累瘫，根本顾不上精准控物体。",
+            "highlights": [
+              "职责拆解思路极其清爽：引入一个现成的通用运动追踪策略（locomotion-tracking policy）作为强先验放进优化循环。打个比方，就像让一位经验丰富的替身演员专门负责稳住下盘不摔跤，导演（优化器）只需要微调手臂和接触点去把箱子拿稳。",
+              "大幅压缩搜索空间与采样成本：因为有先验兜底，每次迭代只需要一半的采样数就能收敛，整体计算速度直接快了 1.4 倍，而且物体轨迹追踪误差直接比最强基线砍掉一半。",
+              "闭环验证数据真的更好用：团队直接拿 PPATO 重定向出来的多段高质量数据去训一个多片段搬箱策略（multi-clip box-carrying policy），在仿真里拿到了 89.1% 的成功率。"
+            ],
+            "comparison": [
+              {
+                "label": "OMOMO 全身交互成功率",
+                "value": "87.2%",
+                "note": "同时满足全身平衡与物体物理可行性"
+              },
+              {
+                "label": "物体追踪误差 / 求解速度",
+                "value": "误差减半 / 1.4× 加速",
+                "note": "每轮迭代只需一半样本量"
+              },
+              {
+                "label": "下游搬箱策略成功率",
+                "value": "89.1%",
+                "note": "仿真验证多片段全身搬运泛化"
+              }
+            ],
+            "takeaway": "如果你正在学习或复现 SuperMimic、全身动作追踪（Unitree G1）与物理重定向管线，PPATO 是非常值得读透的一篇“四两拨千斤”之作：一个现成的 locomotion tracking policy 不止能用来直接控制机器人，还可以反过来当数据生产器里的强物理先验，把原本很难做的全身人机交互（HOI）数据量产门槛拉下来一大截。"
+          }
+        }
+      ]
+    },
     {
       "issueNo": "10",
       "date": "2026-12-27",
