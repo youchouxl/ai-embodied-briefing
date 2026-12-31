@@ -2,7 +2,7 @@
   "siteTitle": "AI 与具身智能前沿简报站",
   "subtitle": "每日追踪大模型、开源生态、VLA、世界模型、人形机器人与 arXiv 前沿论文",
   "timezoneNote": "北京时间上午 8:00 日报 / 周一上午 9:00 周报（对应美东 EST 19:00 / 周日 20:00）",
-  "lastUpdated": "2026-12-28 09:50 CST（已更新日报 11 期 / 周报 1 期，共 102 条）",
+  "lastUpdated": "2026-12-31 08:40 CST（美东 12-30 19:40）",
   "categories": [
     {
       "id": "all",
@@ -708,6 +708,1979 @@
     }
   ],
   "daily": [
+    {
+      "issueNo": "14",
+      "date": "2026-12-31",
+      "displayDate": "2026 年 12 月 31 日",
+      "weekday": "周四 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 29 日晚至 30 日晚（北京时间 12 月 31 日早间档；聚焦 12 月 30 日全球大模型/安全、1X Neo 发货、2026 物理 AI 融资年终盘点、NVIDIA Robota-PD 及高价值 arXiv 论文精选）",
+      "headline": "1X 发出首批 Neo 家用人形并彻底砍掉遥操作；NVIDIA 发布 Robota-PD 砍掉 2.7× 思考耗时；Agent2Body 让软件 CLI 智能体零样本碾压 VLA",
+      "summary": "2026 年收官日前夕重磅扎堆：具身产业侧，1X 正式发出首批 Neo 家用人形（先交湾区亲友内测），并宣布彻底移除远程遥操作“专家模式”，全押板载 Nvidia Thor 4 Hz 世界模型；AI Insider 发布 2026 全球物理 AI 融资年终盘点（Top 15 合计约 133 亿美元，6 家跨过 10 亿美元门槛）。模型与安全侧，阿里发布闭源托管的 Qwen-Image-3.5 主打 100+ 轮连续一致编辑（成本仅为竞品 1/5）；Google 披露圣诞节遭黑客窃取 Gemini 4（Hydrogen/Carbon）部分公开模型代码。具身与论文侧，NVIDIA 推出 Robota-PD（特权蒸馏 RL 把机器人 VLM 思考 token 砍掉 2.5–2.7×）；Agent2Body 把 Codex/OpenCode 等软件 CLI 智能体接进人形全身控制器，LocoManiLab 未见任务 68.3% 碾压 XR-1 的 33.3%；DexTacMimic（触觉世界模型）、FARVLA（力对齐 Real2Sim2Real）、Uni-MemRSI 与 LazyRUA 同步刷新关键指标。",
+      "items": [
+        {
+          "id": "2026-12-31-qwen-image-3-5",
+          "date": "2026-12-30",
+          "category": "llm",
+          "title": "阿里发布 Qwen-Image-3.5：主打 100+ 轮连续一致编辑，单图编辑 Arena 并列第 3、成本仅竞品 1/5",
+          "summary": "支持最多 10 张参考图融合、原生 RGBA 透明通道与多语种文字渲染；Arena 单图编辑 1,481 分，1K 输出单价 $0.012（含输入总计 $0.020），仅闭源托管于云端。",
+          "metrics": [
+            "单图编辑 1,481（并列 #3）",
+            "中位编辑成本 $0.01（竞品 1/5）",
+            "支持 100+ 轮连续编辑 / 10 参考图"
+          ],
+          "tags": [
+            "Qwen-Image-3.5",
+            "阿里通义",
+            "图像编辑",
+            "闭源API",
+            "多模态"
+          ],
+          "sources": [
+            {
+              "title": "MarkTechPost: Alibaba Qwen Releases Qwen-Image-3.5 for 100+ Round Image Editing",
+              "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+            },
+            {
+              "title": "TNW: Alibaba says its new AI can edit an image 100 times without spoiling it",
+              "url": "https://thenextweb.com/news/alibaba-qwen-image-ai-editing-model"
+            }
+          ],
+          "detail": {
+            "tldr": "阿里 Qwen 团队于 12 月 30 日发布了专为“长链反复改图”设计的图像模型 Qwen-Image-3.5。就像给美工配了一支极守规矩的画笔：你让它“只改左上角印章颜色”，连续改 100 多轮其它像素也基本不崩坏，而且 Arena 盲测价格只有 Google Nano Banana 3 和 OpenAI GPT Image 2.6 的约五分之一。",
+            "background": "过去用 AI 改图有个通病：改一两轮还行，改到第五轮人物脸就变了、文字就糊了、光影全跑偏，行业里叫“累积漂移（drift）”。另外不少闭源图像模型要么不支持原生透明背景（得另外抠图），要么多轮调用账单飙升。",
+            "highlights": [
+              "两个新增专属 API 参数：`consistent_edit`（默认关闭，开启后尽量锁死非编辑区像素，适合连续迭代，官方文档要求传 RGB 图）和 `force_rgba`（强制输出 4 通道透明背景 PNG）。**注意这两个参数互斥**，不能同时开启。",
+              "多图融合与默认 Agent 模式：单次请求最多喂入 **10 张参考图**；生成和编辑均默认启用 Agent 模式（支持联网检索场景细节来补全提示词），文字渲染覆盖阿拉伯语、印地语、日韩语等数十种语言。",
+              "连续编辑计费实测：API 不保存历史状态，每次要回传上一轮输出 URL（24 小时过期）。官方标价 1K 输出 `$0.012` + 输入 `$0.008` = 实际每次编辑 **$0.020**；连续改 **100 轮** 在 1K 下总计 **$2.00**（2K 下 **$3.20**）。"
+            ],
+            "comparison": [
+              {
+                "label": "Arena 单图编辑",
+                "value": "1,481（并列 #3）",
+                "note": "追平 GPT Image 2.6 Medium (1,481)，超 Nano Banana 3 (1,470) 与 Qwen-Image-2.1 (1,363)"
+              },
+              {
+                "label": "Arena 多图编辑",
+                "value": "1,476（第 4）",
+                "note": "略低于 GPT Image 2.6 (1,493) 与 Nano Banana 3 (1,490)"
+              },
+              {
+                "label": "Arena 文生图",
+                "value": "1,338（第 8 / 91）",
+                "note": "明显偏弱于纯编辑强项，距榜首差 91 分；文字渲染子项最高 1,544"
+              },
+              {
+                "label": "中位成本与开源状态",
+                "value": "$0.01 vs $0.05 / 闭源托管",
+                "note": "仅限 QwenCloud 与阿里云百炼调用，无本地权重下载"
+              }
+            ],
+            "takeaway": "这是继 11 月 Qwen4-Max 之后，阿里 Qwen 家族又一款选择“只走云端、不放权重”的主力产品。它的定位很清晰：**别拿它硬拼纯文生图美学上限，而是拿它做高性价比、高精度、多轮不崩的修图与合成流水线**。对具身智能做场景贴图、数据增强或合成编辑时，它的低价与像素一致性也非常顺手。"
+          }
+        },
+        {
+          "id": "2026-12-31-google-gemini4-hack",
+          "date": "2026-12-30",
+          "category": "llm",
+          "title": "Google 披露圣诞节遭黑客入侵：攻击者窃取公开版 Gemini 4（Hydrogen/Carbon）部分软件代码",
+          "summary": "攻击者利用员工凭证闯入内部私有 AI 测试平台，历时两天拷贝了公开版 Gemini 4 系列相关代码；Google 确认无模型篡改、无用户及训练数据泄露，已联合执法部门调查。",
+          "metrics": [
+            "事件窗口：12 月 24–25 日",
+            "波及 Gemini 4 Hydrogen/Carbon",
+            "无训练/用户数据泄露"
+          ],
+          "tags": [
+            "Google",
+            "Gemini 4",
+            "AI安全",
+            "网络安全",
+            "黑客事件"
+          ],
+          "sources": [
+            {
+              "title": "OPB / NPR: Hacker steals Google's powerful AI code, feds search for attacker",
+              "url": "https://www.opb.org/article/2026/12/30/hacker-steals-google-s-powerful-ai-code-feds-search-for-attacker/"
+            }
+          ],
+          "detail": {
+            "tldr": "Google 安全工程副总裁 Heather Adkins 与安全主管 Chris Betz 公开确认：圣诞夜至圣诞节两天内，一名未知黑客凭泄露的“员工凭证”潜入 Google 私有 AI 测试平台，拷走了支撑公开版 **Gemini 4（Hydrogen 与 Carbon）** 的部分软件代码，联邦执法机构已介入调查。",
+            "background": "2026 年下半年以来，AI 实验室频频成为国家级黑客与高级威胁团伙的头号目标。就在几天前，业界刚爆出多起借助 AI 发动的大规模金融与关键基础设施网络攻击，而头部模型的代码与权重安全已上升为国会关注的焦点。",
+            "highlights": [
+              "入侵范围被明确限定：Google 强调没有发现任何模型篡改、内部人员勾结，也没有未授权访问客户数据、用户数据或训练数据的迹象。",
+              "未波及下一代闭门模型：公告明确表示无证据显示攻击者接触到了其他模型，尤其是“尚未发布的下一代产品”。",
+              "拒绝透露被窃代码细节：官方仅说明涉及“支撑 Google 顶级 AI 模型的软件”，未公开是推理框架、评测harness还是部署脚手架。FBI 对调查进展不予置评。"
+            ],
+            "comparison": [
+              {
+                "label": "入侵时间与入口",
+                "value": "2026-12-24 至 12-25 / 员工凭证",
+                "note": "进入的是私有 AI 测试平台"
+              },
+              {
+                "label": "受影响模型",
+                "value": "Gemini 4 Hydrogen & Carbon",
+                "note": "均为已公开上线、具备自主执行任务能力的模型"
+              },
+              {
+                "label": "未受影响范围",
+                "value": "未发布下一代模型 / 用户与训练数据",
+                "note": "无篡改与内鬼迹象"
+              }
+            ],
+            "takeaway": "结合前一日刚敲定的 **2027 年 2 月 9 日五大 AI CEO 国会听证会**，这起事件几乎肯定会成为议员质询 Google 与整个行业安全防线的重磅靶子。对企业和研究团队而言，测试环境与模型服务平台的凭证轮换、最小权限隔离和零信任审计已是刚需。"
+          }
+        },
+        {
+          "id": "2026-12-31-redamon-open-pentest",
+          "date": "2026-12-30",
+          "category": "llm",
+          "title": "开源 AI 渗透测试框架 RedAmon 走红：MIT 许可、Docker 本地部署，自动找洞+验证+写补丁",
+          "summary": "不同于只吐告警清单的传统扫描器，RedAmon 由可插拔 AI 智能体（支持本地模型）驱动，完整跑通发现弱点、尝试利用与生成修复代码的闭环。",
+          "metrics": [
+            "MIT 开源许可",
+            "支持本地私有模型",
+            "发现→利用→修复全闭环"
+          ],
+          "tags": [
+            "RedAmon",
+            "AI安全",
+            "渗透测试",
+            "开源工具",
+            "智能体"
+          ],
+          "sources": [
+            {
+              "title": "Help Net Security: Hottest cybersecurity open-source tools of the month: December 2026",
+              "url": "https://www.helpnetsecurity.com/2026/12/30/hottest-cybersecurity-open-source-tools-of-the-month-december-2026/"
+            },
+            {
+              "title": "TIME: AI Predictions for 2027: Regulation, Cybersecurity, and Warfare",
+              "url": "https://time.com/article/2026/12/30/ai-predictions-2027/"
+            }
+          ],
+          "detail": {
+            "tldr": "安全媒体 Help Net Security 评选 2026 年 12 月最火网络安全开源工具，MIT 许可的 **RedAmon** 尤为抢眼。它不是又一个甩给你几千条误报警告的静态扫描器，而是让 AI 智能体在 Docker 里自己找漏洞、真动手试着利用确认真伪，最后直接给出对应的代码修复补丁。",
+            "background": "企业安全团队每天最头疼的不是“没扫描工具”，而是“告警太多、真假难辨、改起来太慢”。如果直接把源码和网络拓扑喂给云端闭源大模型，又容易撞上数据合规红线。",
+            "highlights": [
+              "三步闭环自动化：探测弱点 → 尝试实证利用（过滤假阳性） → 生成具体修复代码建议，大幅缩短漏洞从发现到闭环的时间。",
+              "本地模型友好 + 容器化隔离：整个框架打包在 Docker 中运行于自有基础设施之上，底座 AI 模型可自由切换，敏感内网可以直接挂本地开源权重。"
+            ],
+            "comparison": [
+              {
+                "label": "传统漏洞扫描器",
+                "value": "只列问题清单",
+                "note": "误报率高，需安全工程师人工验证并手写修复"
+              },
+              {
+                "label": "RedAmon",
+                "value": "探测 + 利用验证 + 补丁建议",
+                "note": "MIT 免费开源，支持全本地私有化部署"
+              }
+            ],
+            "takeaway": "配合同期 TIME 对 2027 年 AI 安全与网络攻防的年度展望可以看到，“AI 自主渗透与自主防御”正快速从实验室走向一线安全运维。如果你自己维护 GitHub 项目或实验室服务器，可以把 RedAmon 当作本地安全自检工具（切记仅用于自有或明确授权的目标）。"
+          }
+        },
+        {
+          "id": "2026-12-31-nvidia-robota-pd",
+          "date": "2026-12-30",
+          "category": "embodied",
+          "title": "NVIDIA 发布 Robota-PD：特权蒸馏强化学习让机器人 VLM 思考 token 骤降 2.5–2.7×，成本砍掉 2/3",
+          "summary": "学生 VLM 不抄教师文本，只通过奖励与优势函数接收“高算力/真值特权教师”的反馈信号；LIBERO 四套低推理预算成功率 13.3% → 46.3%，Lite 版用 1/3 GPU 小时追平 PEAR。",
+          "metrics": [
+            "思考 token 减少 2.5–2.7×",
+            "LIBERO 低预算 13.3% → 46.3%",
+            "Lite 版 4k+ vs 13k+ H100 小时"
+          ],
+          "tags": [
+            "NVIDIA",
+            "Robota-PD",
+            "机器人VLM",
+            "强化学习蒸馏",
+            "LIBERO"
+          ],
+          "sources": [
+            {
+              "title": "AI Weekly: NVIDIA's Robota-PD cuts robot-VLM thinking 2.5–2.7× on LIBERO",
+              "url": "https://aiweekly.co/alerts/nvidias-robota-pd-cuts-robot-vlm-thinking-tokens-27x-via-privileged-rl"
+            }
+          ],
+          "detail": {
+            "tldr": "NVIDIA 联合团队（含 Linxi \"Jim\" Fan、Song Han 与通讯作者 Han Cai）发布了 **Robota-PD**。它解决了一个非常痛的工程问题：机器人用视觉语言大模型（VLM）做决策时，想太多太慢、想太少又乱抓。通过一种叫“特权强化学习蒸馏”的方法，仅训练 40 步就把每轮思考 token 砍掉 **2.5–2.7 倍**，同时把 LIBERO 低算力成功率从 **13.3% 拉爆到 46.3%**。",
+            "background": "传统蒸馏喜欢让学生模型逐字抄教师模型的思维链（SFT/logit 模仿），但这有两个大毛病：一是在线 RL 遇到没见过的错误时学生不会自己纠错；二是教师模型有时本身也会卡住，抄它的文字反而把学生天花板锁死了。",
+            "highlights": [
+              "不抄作业、只听裁判打分的特权蒸馏（Privileged RL Distillation）：冻结的教师和可训练学生来自同一 VLM 家族、面对同一场景状态。教师握有“特权”（更高推理预算或仿真器真值），但**绝不把文字或 logits 喂给学生**，而是只通过奖励和优势函数指导学生——用论文原话说，学生每一份梯度都来自自己的探索 rollout。",
+              "双向奖惩机制打破教师天花板：当“教师成功、学生失败”时，`Trajectory reward` 引导学生贴近教师的物体运动轨迹；当“学生反而成功、教师失败”时，`beyond-teacher Boost` 会放大这次正向更新，让冻结教师不会变成能力上限。",
+              "双变体兼顾快与省：`Robota-PD-Fast` 主打大幅砍掉思考长度；`Robota-PD-Lite` 搭配显式多视角感知 Harness，仅靠 RGB 输入就在 LIBERO 上以约 **1/3 的 H100 小时**追平了重度 RL 训练的 PEAR 智能体。"
+            ],
+            "comparison": [
+              {
+                "label": "Robota-PD-Fast / LIBERO 四套",
+                "value": "13.3% → 46.3%",
+                "note": "低推理预算下每轮思考 token 减少 2.5–2.7×（仅 40 步训练）"
+              },
+              {
+                "label": "Robota-PD-Fast / 零样本 RoboDojo",
+                "value": "17.7% → 29.3%",
+                "note": "跨基准零样本泛化同步大涨"
+              },
+              {
+                "label": "Robota-PD-Lite / LIBERO 三套",
+                "value": "72.7%（4k+ H100h）",
+                "note": "对比 PEAR 的 73.6%（需 13k+ H100h）；四套 71.3%（6k+h）vs PEAR 74.4%（20k+h）"
+              },
+              {
+                "label": "真实 BOP YCB-Video 3D 定位误差",
+                "value": "2.85 cm vs 3.30 cm",
+                "note": "真实图像 3D 定位比纯 LIBERO 版 PEAR 更准"
+              }
+            ],
+            "takeaway": "这是面向“端侧实时机器人大脑”极其实用的一招：**用纯 RL 优势信号而非抄思维链来做特权蒸馏**，既省下 2/3 训练算力，又让推理思考量降到原来的三分之一左右，直接呼应了 1X Neo 等真机产品对低延迟板载决策的迫切需求。唯一注意点是论文摘要暂未与闭源前沿 Agent 对比。"
+          }
+        },
+        {
+          "id": "2026-12-31-dextacmimic",
+          "date": "2026-12-27",
+          "category": "embodied",
+          "title": "DexTacMimic：分层触觉世界模型让双灵巧手“先摸出快要滑了再改动作”，遮挡与低摩擦大涨 16pp",
+          "summary": "融合手掌与指尖法向/切向力的视触觉策略 + 分层触觉世界模型（追踪抓取稳定性与子目标进度），LiftTray 低摩擦任务比纯视觉暴涨 16 个百分点。",
+          "metrics": [
+            "LiftTray 低摩擦 +16pp",
+            "合成遮挡 64.7% vs 59.7%",
+            "6 项 DexMimicGen 任务领先"
+          ],
+          "tags": [
+            "DexTacMimic",
+            "触觉世界模型",
+            "灵巧手",
+            "双臂操作",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.43260 — DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling",
+              "url": "https://arxiv.org/abs/2612.43260"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.43260v1/teaser.png",
+                "caption": "DexTacMimic：利用触觉世界模型处理长程双灵巧手遮挡与滑移问题"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.43260v1/method.png",
+                "caption": "视触觉动作策略与分层触觉世界模型架构"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "双手灵巧操作时，手指往往把物体挡得严严实实——纯靠摄像头等看见东西滑落，其实早就抓空了。DexTacMimic（arXiv:2612.43260，含颜水成、吴祖煊等团队）给机器人装上**“触觉世界模型”**：靠指尖和手掌的法向/切向力在滑移刚刚萌芽时就修正抓姿，并把接触记忆一路传给下一阶段，低摩擦端托盘任务比纯视觉策略直接高出 **16 个百分点**。",
+            "background": "纯视觉模仿学习策略在长程双灵巧手任务上有两大硬伤：一是物体被手掌遮住后看不见到底握稳没；二是如果东西滑掉了，它没意识到失败还会傻乎乎继续执行下一步。",
+            "highlights": [
+              "视触觉实时纠偏策略（Visuotactile Action Policy）：每一步控制都读入手掌和指尖的**法向力（压得多紧）与切向力（有没有往外滑）**，动态微调手腕与手指指令。",
+              "分层触觉世界模型（Hierarchical Touch World Model）：底层预测动作执行后触觉读数、本体状态和视觉特征会怎么变；上层则汇总接触历史，判断“现在抓得稳不稳、任务做到哪一步了”，并预测下一个子目标。好比闭着眼睛摸口袋也能知道钥匙有没有攥在手里。"
+            ],
+            "comparison": [
+              {
+                "label": "LiftTray（低摩擦条件）",
+                "value": "+16 percentage points",
+                "note": "对比纯视觉版本，滑移早期检测带来决定性优势"
+              },
+              {
+                "label": "6 项 DexMimicGen 平均",
+                "value": "55.0% vs 51.9%",
+                "note": "涵盖正常、低摩擦与视觉遮挡三种工况，胜过循环行为克隆基线"
+              },
+              {
+                "label": "训练加入合成遮挡",
+                "value": "64.7% vs 59.7%",
+                "note": "相对数据增强基线仍拉开 5 个百分点差距"
+              }
+            ],
+            "takeaway": "这是“世界模型 + 触觉”结合得非常漂亮的一篇工作，特别适合关注双灵巧手、长程多阶段接触操作以及“遮挡下如何不盲目推进子任务”的读者参考。它说明预测未来的触觉状态，比单纯预测 RGB 像素更直击抓取成败本质。"
+          }
+        },
+        {
+          "id": "2026-12-31-farvla",
+          "date": "2026-12-27",
+          "category": "embodied",
+          "title": "FARVLA：力对齐 Real2Sim2Real + 门控残差 RL，纯在仿真里精调力感知 VLA、真机达 72.0%",
+          "summary": "回放真实示范并用域专属编码器对齐仿真与真机的力反馈趋势，冻结主干 VLA 后在仿真里训练带连续权重的门控残差策略，4 主任务真机超越最强基线 TA-VLA 6.0pp。",
+          "metrics": [
+            "仿真 86.0%（超 TA-VLA +22.5pp）",
+            "真机 72.0%（超 TA-VLA +6.0pp）",
+            "7 任务 350 次真机 70.6%"
+          ],
+          "tags": [
+            "FARVLA",
+            "力感知VLA",
+            "Real2Sim2Real",
+            "残差RL",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.43532 — FARVLA: A Force-Aligned Real2Sim2Real Pipeline with Residual Reinforcement Learning for Force-Aware VLA Models",
+              "url": "https://arxiv.org/abs/2612.43532"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.43532v1/FARVLA_Introduction.png",
+                "caption": "FARVLA：对齐仿真的力反馈趋势并在仿真里训练门控残差 RL"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.43532v1/x1.png",
+                "caption": "FARVLA Real2Sim2Real 力对齐与教师-学生残差训练流程"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "插拔、擦拭、装配这类“需要用巧劲”的接触密集任务，想靠真机跑强化学习太贵太毁机器；想挪到仿真里练，仿真的力传感器信号又跟真机差得十万八千里。FARVLA（arXiv:2612.43532，中国科大张燕咏等团队）先对齐“力变化的趋势”而不是硬抠绝对数值，再冻结主干 VLA，纯在仿真里训一个小巧的“门控残差补丁”，直接把真机成功率干到了 **72.0%**。",
+            "background": "传统力感知 VLA 只能在示教数据上做模仿学习，遇到卡住、偏斜时缺乏在线纠错能力；一旦把策略搬进物理引擎做 RL，仿真接触刚度、阻尼与真机力传感器噪声之间的鸿沟（Force Sim-to-Real Gap）会导致学出来的策略一上真机就发疯。",
+            "highlights": [
+              "配对回放 + 力趋势对齐：把真实世界的示范动作在仿真里回放一遍，分别训练域专属编码器去预测未来的真实力，强迫仿真力和真机力在“变化趋势”上对齐——就像两个人说话口音不同（绝对力值有偏差），但把“何时加重语气、何时停顿”翻译到了同一个频段。",
+              "冻结 VLA + 门控残差 RL（Gated Residual Policy）：先用双域示范微调好力条件 VLA 并**彻底冻住参数**；然后由掌握仿真特权信息的教师指导一个轻量残差网络，同时输出 **位姿修正量** 和一个 **0~1 连续门控权重**——顺畅时让 VLA 自己走，快卡住时再加大残差介入权重。"
+            ],
+            "comparison": [
+              {
+                "label": "4 项主任务仿真成功率",
+                "value": "86.0%（+22.5pp vs TA-VLA）",
+                "note": "纯在仿真中完成残差 RL 强化"
+              },
+              {
+                "label": "4 项主任务真机成功率",
+                "value": "72.0%（+6.0pp vs TA-VLA）",
+                "note": "无额外真机 RL 试错交互"
+              },
+              {
+                "label": "扩展 7 项任务总计（各 350 次）",
+                "value": "仿真 84.3% / 真机 70.6%",
+                "note": "295/350 与 247/350，稳定性扎实"
+              }
+            ],
+            "takeaway": "对于所有不想拿昂贵机械臂去撞真机跑 RL 的团队，**“冻结主干 VLA + 力趋势对齐 Real2Sim2Real + 带门控的轻量残差补丁”** 是一套极其工程友好、可直接复用的范式。相比重训整套 VLA，冻结主干既省算力又能保证不会遗忘已学会的语言泛化能力。"
+          }
+        },
+        {
+          "id": "2026-12-31-1x-neo-ships",
+          "date": "2026-12-29",
+          "category": "robotics",
+          "title": "1X 正式发出首批 Neo 家用人形机器人并彻底砍掉远程遥操作，全押板载 Nvidia Thor 4 Hz 世界模型",
+          "summary": "首批交付湾区员工亲友开启软内测；CEO 宣布“破釜沉舟”移除引发隐私担忧的 Expert Mode 遥操作；定价 $20,000 或 $499/月，2027 目标出货 5 万台。",
+          "metrics": [
+            "首批交付 + 2027 目标 5 万台",
+            "砍掉 Expert Mode 遥操作",
+            "板载 Thor 4 Hz 世界模型"
+          ],
+          "tags": [
+            "1X",
+            "NEO",
+            "家用人形",
+            "世界模型",
+            "Nvidia Thor"
+          ],
+          "sources": [
+            {
+              "title": "1X Official: 2026 Update — Letter From Bernt",
+              "url": "https://www.1x.tech/discover/1x-2026-update"
+            },
+            {
+              "title": "AI Weekly / Forbes: 1X Ships First Neo Humanoids, Drops Teleoperation Entirely",
+              "url": "https://aiweekly.co/alerts/1x-ships-first-neo-humanoids-drops-teleoperation-entirely"
+            },
+            {
+              "title": "TNW: 1X ships its first home robots, but only to friends and family",
+              "url": "https://thenextweb.com/news/1x-neo-home-robot-first-deliveries-friends-family"
+            }
+          ],
+          "detail": {
+            "tldr": "在 2026 年最后关头（12 月 29 日），人形机器人公司 **1X** 兑现了年底发货承诺，将首批 **NEO** 家用人形送入湾区员工亲友家中。更爆炸的决定是：CEO Bernt Børnich 宣布**彻底砍掉此前主打的“Expert Mode”远程人工遥操作**，不再由员工戴着 VR 替机器人干活，而是完全押注塞在 NEO 脑袋里的 Nvidia Thor **4 Hz 板载世界模型**自主闭环。",
+            "background": "此前 1X 的 Expert Mode 曾引发巨大隐私争议——没人愿意让一个陌生客服透过自家机器人的眼睛往家里看。同时，业界也一直在激烈争论：消费级人形到底该靠“人机混控先卖出去”，还是死磕纯端到端自主世界模型？",
+            "highlights": [
+              "烧掉退路的端到端豪赌：NEO 现在必须独自完成建图、理解人与物体、导航、听懂口头指令并尝试执行任务。其大脑是一颗位于头部的 **Nvidia Thor** 计算单元，以 **4 Hz 闭环重规划**同步运行精简版 `1X World Model` 与导航栈。",
+              "垂直整合制造与 25-DoF 灵巧手：1X 今年在加州 Hayward 和 San Carlos 启用两大工厂（新增 16.5 万平方英尺），自研腱绳驱动（reliability 提升 10×）、电机与电池；最新量产版 **25 自由度灵巧手**支持全压力/滑移触觉感知，全年快速迭代了 **8 版**机身结构（最新一版从开工到下地行走仅 23 天）。",
+              "务实的交付节奏与冷静边界：首批交付仅限湾区“亲友内测团”（无独立媒体评测）；开发者排在 2027 年，普通预订用户（去年开放预订 5 天超 **10,000 人**，定价 **$20,000** 买断或 **$499/月** 订阅，\\$200 订金可随时全额退）则排在第三梯队。1X 也坦承成功率目前仍因任务与家庭环境而异。"
+            ],
+            "comparison": [
+              {
+                "label": "控制范式切换",
+                "value": "移除遥操作 → 纯板载世界模型",
+                "note": "Nvidia Thor 机载推理，4 Hz 闭环重规划"
+              },
+              {
+                "label": "定价与预订量",
+                "value": "$20,000 / $499 月订",
+                "note": "开放预订 5 天内超 10,000 份，2027 目标 50,000 台"
+              },
+              {
+                "label": "硬件核心迭代",
+                "value": "8 版机身 / 25-DoF 触觉手",
+                "note": "腱绳驱动自研自产，可靠性宣称提升 10 倍"
+              }
+            ],
+            "takeaway": "这是全球家用人形赛道从“有人工安全网的 Demo”迈向“靠板载世界模型硬扛真实家庭”的分水岭。真正的试金石将在 2027 年初付费消费者晒出的第一批未经剪辑实拍视频——届时 4 Hz 世界模型到底够不够用、没有人工救场时失败模式有多尴尬，很快就会水落石出。"
+          }
+        },
+        {
+          "id": "2026-12-31-physical-ai-funding-2026",
+          "date": "2026-12-30",
+          "category": "robotics",
+          "title": "2026 全球物理 AI 融资年终盘点：Top 15 狂揽约 $133 亿，6 家跨过 10 亿美元大关",
+          "summary": "AI Insider 盘点（不含自动驾驶与国防）：Atoms $1.7B、Zipline $1.5B、Skild AI $1.4B、Neura $1.4B、AMI Labs $1.03B、World Labs $1B 领跑；小鹏机器人 $9 亿、Robbyant 约 $8.96 亿领衔中国。",
+          "metrics": [
+            "Top 15 合计 ~$133 亿",
+            "6 家单轮破 $10 亿",
+            "9 家本体 / 6 家大脑与世界模型"
+          ],
+          "tags": [
+            "物理AI",
+            "融资盘点",
+            "Skild AI",
+            "AMI Labs",
+            "World Labs"
+          ],
+          "sources": [
+            {
+              "title": "AI Insider: Physical AI Funding Year in Review 2026",
+              "url": "https://theaiinsider.tech/2026/12/30/physical-ai-funding-year-in-review-2026/"
+            },
+            {
+              "title": "Gasgoo: General Models Approach Physical AI, Embodied AI Community Charts Divergent Paths",
+              "url": "https://autonews.gasgoo.com/articles/news/general-models-approach-physical-ai-embodied-ai-community-charts-divergent-paths-2138278623161200641"
+            }
+          ],
+          "detail": {
+            "tldr": "2026 年是物理 AI（Physical AI）真正迎来资本大爆发的一年。根据 AI Insider 12 月 30 日年终统计（已剔除自动驾驶和国防军工），全球规模最大的 15 笔公开融资单轮从 4 亿到 17 亿美元不等，**总额高达约 133 亿美元**，其中足足 **6 家迈入“单轮十亿俱乐部”**。",
+            "background": "相比过去几年资本零散押注工业机械臂，2026 年的钱明显向两极高度集中：一端是能做跨本体通用大脑与世界模型的顶级团队，另一端是真正有供应链、有明确场景或大规模订单管线的人形/特种机器人厂商。",
+            "highlights": [
+              "六大“十亿级”领头羊：前 Uber CEO Travis Kalanick 的 **Atoms（$1.7B）**、无人机配送 **Zipline（$1.5B，估值 $21.5B）**、机器人基座模型 **Skild AI（$1.4B，估值超 $14B）**、德国认知/人形机器人 **Neura Robotics（$1.4B）**、Yann LeCun 的世界模型公司 **AMI Labs（$1.03B / €890M）**、李飞飞的空间智能 **World Labs（$1B，随后 11 月被 AMD 以 $8.2B 全股完成收购）**。",
+              "中美两强齐奔跑：中国赛道由 **小鹏机器人（超 $900M，估值超 $6.3B，Iron 人形预计 2027 年 1 月量产）** 与蚂蚁孵化的 **Robbyant（约 $896M / 60 亿元人民币）** 领衔；另据报道银河通用融资约 $3.62 亿、智元机器人也完成数十亿元级融资。",
+              "“通用大脑”挤压本体定价权？同期盖世汽车援引行业数据提醒：2026 上半年国内具身融资 **50.8%** 流向“大脑派”，纯本体仅拿 **12.8%**（甚至低于核心零部件的 14.4%）；随着 GPT-6.3 Astra 与 GPT-Ada 等通用大模型直接试水控真机，机器人厂商正分化出“全栈死磕”“差异化深耕场景”“深度绑定大模型巨头”三条求生路径。"
+            ],
+            "comparison": [
+              {
+                "label": "Top 15 融资结构",
+                "value": "9 家机器人本体 / 6 家模型与世界模型",
+                "note": "合计约 $133 亿（不含 Waymo/Anduril 等独立赛道）"
+              },
+              {
+                "label": "全球标杆估值",
+                "value": "PI $20.6B（未证实） / Skild >$14B / World Labs $8.2B（被 AMD 收购）",
+                "note": "顶级模型与空间智能估值已直逼一线 LLM 独角兽"
+              },
+              {
+                "label": "国内融资流向",
+                "value": "大脑 50.8% / 零部件 14.4% / 本体 12.8%",
+                "note": "资本明显倾向于为通用智能能力买单"
+              }
+            ],
+            "takeaway": "这张年终成绩单把 2026 年的产业格局画得一清二楚：**资金最慷慨地流向“世界模型 / 通用大脑”，但能活到 2027 年兑现商业化的关键，是把模型真正塞进可靠硬件并在付费场景里跑出闭环**。"
+          }
+        },
+        {
+          "id": "2026-12-31-agent2body-zeroshot",
+          "date": "2026-12-27",
+          "category": "papers",
+          "title": "Agent2Body：把 Codex/OpenCode 等软件 CLI 智能体接进人形全身，零样本未见任务 68.3% 碾压 XR-1",
+          "summary": "无需任何机器人微调或任务专属代码，CLI 大模型智能体通过短命令 + 按需取图 + 动作回执操控完整人形完成走、蹲、双手家务；LocoManiLab 234 任务解出 163 项（XR-1 为 129）。",
+          "metrics": [
+            "LocoManiLab 163/234 vs XR-1 129",
+            "未见任务 68.3% vs 33.3%",
+            "49/76 击败全部 4 个 VLA"
+          ],
+          "tags": [
+            "Agent2Body",
+            "CLI智能体",
+            "人形全身控制",
+            "零样本",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.43096 — Giving LLM Agents a Body: Zero-Shot Whole-Body Operation of Humanoid Robots",
+              "url": "https://arxiv.org/abs/2612.43096"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.43096v1/teaser.png",
+                "caption": "Agent2Body：让软件 CLI 智能体零样本操控人形全身完成家务任务"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.43096v1/framework.png",
+                "caption": "Agent2Body 平台架构：短命令、按需感知与执行回执"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "既然 **Codex、OpenCode** 这类命令行软件智能体已经能像老程序员一样自己读文件、跑测试、修 Bug，那如果给它接一具真实人形身体会怎样？**Agent2Body**（arXiv:2612.43096）搭了一座极简桥梁：不用任何机器人训练数据、不写任务专属代码，直接让 `GPT-6.3 Astra` 在 Codex CLI 里敲短命令控人形走、蹲、双手干家务，在 LocoManiLab 基准上把最强 VLA 模型 XR-1 打得找不着北。",
+            "background": "端到端 VLA 在训练见过的任务里表现很炫，但一旦换到没见过的新物体或新家务组合，成功率往往雪崩。与此同时，通用软件 Agent 已经进化出极强的多步规划、错误排查和自我反思能力，只是缺一套“顺手的物理终端接口”。",
+            "highlights": [
+              "把机器人变成 CLI 工具的三件套：Agent2Body 在大模型和底层全身控制器（WBC）之间只提供三样极简接口——① 移动全身的**短命令**；② 按需获取的**图像和距离观测**；③ 每次动作后的**结构化回执（Receipt）**，写明走了多远、还差多少、手指摸到了什么。",
+              "惊人的自我纠错率：在成功完成的 163 个任务里，有足足 **113 个**包含至少一次智能体自己发现不对劲并主动纠正的操作——就像程序员看到终端报错立刻改命令重跑一样自然。",
+              "通用与本地权重通吃：验证了 3 种语言模型和 2 种 Agent 程序，**包括完全跑在本地硬件上的开源权重模型**，不是只有闭源巨无霸才能玩。"
+            ],
+            "comparison": [
+              {
+                "label": "LocoManiLab 总成绩（234 任务）",
+                "value": "163 vs 129（XR-1）",
+                "note": "GPT-6.3 Astra @ Codex CLI 零样本击败最强微调 VLA"
+              },
+              {
+                "label": "已见任务 → 未见任务掉点",
+                "value": "70.0% → 68.3%（Agent）",
+                "note": "同期 XR-1 从 86.0% 雪崩至 33.3%"
+              },
+              {
+                "label": "4 个 VLA 全军覆没的 76 项未见任务",
+                "value": "攻克 49 / 76",
+                "note": "展现碾压级组合泛化与长程排障能力"
+              }
+            ],
+            "takeaway": "这是本周 **“通用模型 + 机器人 WBC 接口”** 最震撼的实证之一，直接呼应了 Gasgoo 报道里人形行业对“通用大脑降维打击”的焦虑。它同时指明了**做人形底层全身控制（如 Unitree G1 / SuperMimic）的人反而更吃香**：谁把 WBC 和带物理回执的 API 做得稳、准、清晰，谁就能直接白嫖每一代更强 LLM Agent 的红利！"
+          }
+        },
+        {
+          "id": "2026-12-31-uni-memrsi",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "Uni-MemRSI：靠可泛化记忆实现 RUA 非参数递归自改进，RoboDojo 成功率 93.15%",
+          "summary": "把“可复用的操作工具逻辑”与“随场景变化的坐标参数”彻底解耦，并单独存失败诊断；不改规划器权重就能在重复任务中越跑越快越稳。",
+          "metrics": [
+            "RoboDojo 平均分 94.35",
+            "成功率 93.15%",
+            "零参数更新持续加速"
+          ],
+          "tags": [
+            "Uni-MemRSI",
+            "Robot-Use Agent",
+            "记忆机制",
+            "递归自改进",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.41662 — Uni-MemRSI: Recursive Self-Improvement through Generalizable Memory for Robot-Use Agents",
+              "url": "https://arxiv.org/abs/2612.41662"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.41662v1/Uni-MemRSI_teaser.png",
+                "caption": "Uni-MemRSI：解耦工具逻辑与场景参数绑定以实现跨布局记忆复用"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.41662v1/RUA_pipeline.png",
+                "caption": "Uni-MemRSI 非参数递归自改进执行管线"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "Robot-Use Agent 上次明明把“倒水”写对了，但下次杯子往左挪了 10 厘米，死记坐标的脚本立刻就废了。**Uni-MemRSI**（arXiv:2612.41662）想了个特别聪明的办法：**把“怎么做（参数化工具与检查逻辑）”和“在哪做（当前多视角几何绑定的坐标）”彻底拆开存**，同时单开一个小本本记失败诊断，不改一行模型权重就在 RoboDojo 跑出了 **94.35 平均分 / 93.15% 成功率**。",
+            "background": "RUA 的经验复用一直卡在“过拟合旧场景”：把成功轨迹整段存进记忆库，新布局里一抄就撞；不存记忆的话，每次面对同类任务又得从零反复试错，既慢又费 token。",
+            "highlights": [
+              "回合内：Astra 规划器在持久化 Python 会话里组合并修改参数化工具，借助多视角几何实时绑定当前坐标；可选的主动立体视觉接口还能靠手腕 RGB 相机重建局部 3D 几何，应对遮挡下的抓取与净空检查。",
+              "跨回合记忆与防退化：保留最新成功的工作流及工具集，并把失败原因单独建档；下次规划器只需把参数重新绑定到新场景并吸收修正建议，同时保证**后续失败不会覆盖掉之前已验证成功的好工具**。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboDojo 四项能力均分",
+                "value": "94.35",
+                "note": "四类能力等权平均，无需微调规划器权重"
+              },
+              {
+                "label": "RoboDojo 平均成功率",
+                "value": "93.15%",
+                "note": "任务级记忆同时显著缩短重复任务运行耗时"
+              }
+            ],
+            "takeaway": "和昨天的 `RUA-RSI`（自建仿真彩排）形成绝佳互补：`RUA-RSI` 解决的是**“首次见新场景怎么提前排雷”**，`Uni-MemRSI` 解决的是**“做过的同类任务怎么把代码资产越攒越厚、越跑越快”**。这两套组合在一起，非常贴近你关注的 Fast-RUA 真机工程化方向。"
+          }
+        },
+        {
+          "id": "2026-12-31-lazyrua",
+          "date": "2026-12-26",
+          "category": "papers",
+          "title": "LazyRUA：让 Fast-RUA 学会“能动就不重规划”，400 组 LIBERO 对照调用直降 26.3%",
+          "summary": "用轻量控制器 + 反事实监督判断新观测是否真的改变了高层意图，只修改运动参数时本地重生成程序而不再唤醒大规划器；保留 355/359 成功率，活跃耗时降 11.0%。",
+          "metrics": [
+            "规划器调用 -26.3%",
+            "活跃耗时 -11.0%",
+            "保留 355/359 成功率"
+          ],
+          "tags": [
+            "LazyRUA",
+            "Fast-RUA",
+            "选择性重规划",
+            "LIBERO",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.42814 — LazyRUA: Why Plan Again When You Can Act?",
+              "url": "https://arxiv.org/abs/2612.42814"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.42814v1/Figure1.png",
+                "caption": "LazyRUA：选择性重规划减少无谓的高层 VLM 调用"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.42814v1/Figure5.png",
+                "caption": "LazyRUA 与 Fast-RUA 在调用预算及成功率上的对比"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "Robot-Use Agent 跑得慢，一大半时间都花在“每动一下就回头问一次大模型规划器下一步干嘛”。**LazyRUA**（arXiv:2612.42814）一句话点破本质：**新画面往往只是微调了物体位置，高层意图根本没变，为啥非要重规划？** 用一个轻量小控制器本地消化结果并更新程序，直接帮 Fast-RUA 砍掉 **26.3%** 的规划器调用，而成功率几乎纹丝不动（**355/359**）。",
+            "background": "在 Fast-RUA 的执行闭环里，每次调用工具拿到新观测后都触发一次沉重的 VLM 高层规划，导致大量重复计算，既拖慢真机节拍又烧掉昂贵 API 预算。",
+            "highlights": [
+              "轻量控制器 + 紧凑规划表征：每次工具返回结果，小控制器先更新这份浓缩的状态表征，并基于最新测量值在本地拼装新程序。",
+              "反事实监督学“什么时候才真该喊大脑”：训练时构造配对的反事实样本，教小控制器识别“哪种执行结果会真正改变规划器的高层操作选择”。只有当本地生成的程序通不过执行检查时，才真正唤醒昂贵的大 VLM 规划器。"
+            ],
+            "comparison": [
+              {
+                "label": "400 组配对 LIBERO 成功保留",
+                "value": "355 / 359（Fast-RUA）",
+                "note": "几乎零精度损耗"
+              },
+              {
+                "label": "规划器调用次数 / 活跃耗时",
+                "value": "-26.3% / -11.0%",
+                "note": "达成 50% 完成率所需调用预算从 7 次降至 4 次"
+              }
+            ],
+            "takeaway": "这是直接建立在 **Fast-RUA** 之上的轻量化加速补丁！思路极干净——**把“改坐标参数的反射动作”留在本地小环，把“换战术意图的重决策”留给大 VLM**。如果你正在做 Fast-RUA 真机部署，LazyRUA 的触发门控机制非常值得直接借鉴来压延迟、省 API 费。"
+          }
+        }
+      ]
+    },
+    {
+      "issueNo": "13",
+      "date": "2026-12-30",
+      "displayDate": "2026 年 12 月 30 日",
+      "weekday": "周三 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 28 日晚至 29 日晚（北京时间 12 月 30 日早间档；聚焦 12 月 29 日全球大模型、国产算力与政策动态、具身融资/仿生人形发布，以及周二 12 月 29 日 arXiv cs.RO 307 篇新邮件精选）",
+      "headline": "蚂蚁灵波 Robbyant 斩获 60 亿元 A 轮；智元发布 103 自由度超仿生 NORA；Rank-JEPA、Gamma-Zero、π0.5-60Hz 与 RUA-RSI 齐刷前沿指标",
+      "summary": "本期含金量极高：产业与模型侧，蚂蚁灵波 Robbyant 完成约 60 亿元人民币（约 8.4 亿美元）A 轮融资推进 LingBot-VLA 2.0 试点，智元机器人（AGIBOT）发布 103 自由度超仿生 AI 偶像 NORA（2027 商用）；蚂蚁 inclusionAI 开源全双工语音模型 LLaDA3.0-Live（AA 对话动态 94.3 开源第一），高校团队开源双脑语音智能体 Chronicle-Gander；DeepSeek V4.1-Flash 确认联合使用英伟达与华为昇腾 950DT 训练；五位 AI 掌门人将于 2027 年 2 月 9 日赴美国国会作证。具身与论文侧迎来大爆发：Rank-JEPA 解决 JEPA 世界模型“预测更准反而选错抓取”的反转难题，Gamma-Zero 用 1.1 万小时人类第一视角数据训出三层人形世界动作模型，WUJI 把 π0.5 压到单卡 RTX 5090 实时 60 Hz 抛接 99.7% 成功率，RUA-RSI 让 Robot-Use Agent 自建仿真递归自改进并在 Franka 真机 10/10 满分通过，AtomBFM 在 Unitree G1 上验证可组合“控制原子”，BEHAVIOR Humanoid 开源 50 任务 160.5 小时全身操作基准。",
+      "items": [
+        {
+          "id": "2026-12-30-llada3-live",
+          "date": "2026-12-28",
+          "category": "llm",
+          "title": "蚂蚁 inclusionAI 开源全双工语音模型 LLaDA3.0-Live：边听边说、1 秒内接话，开源榜第一",
+          "summary": "7.9B MoE（每 token 仅激活 1.3B）支持中英全双工对话与异步任务委派，AA 对话动态 94.3 分（开源第一），打断停声 0.60 秒、接话 0.99 秒。",
+          "metrics": [
+            "AA 对话动态 94.3（开源 #1）",
+            "打断停声 0.60s / 重启 0.99s",
+            "激活仅 1.3B + 自投机 2.63×"
+          ],
+          "tags": [
+            "LLaDA3.0-Live",
+            "inclusionAI",
+            "全双工语音",
+            "开源",
+            "块扩散"
+          ],
+          "sources": [
+            {
+              "title": "InclusionAI Blog: Introducing LLaDA3.0-Live",
+              "url": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"
+            },
+            {
+              "title": "Hugging Face: inclusionAI/LLaDA3.0-Live",
+              "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+            }
+          ],
+          "detail": {
+            "tldr": "蚂蚁集团 inclusionAI 团队开源了中英双语全双工语音对话模型 LLaDA3.0-Live。它就像一个能“边听边说”的接线员：你随口插一句“嗯嗯”它知道继续讲，你喊一声“等一下，改成去北京”它 0.6 秒就闭嘴、0.99 秒切到新话题，还能把查票、改表格这种慢任务丢给后台 Agent 异步跑。",
+            "background": "传统语音助手大多是“对讲机模式”：必须等你完全闭嘴才开始识别、思考、播报，而且用户一旦打断，客户端队列里缓存的语音还会继续念完，体验非常笨拙。更难的是把“附和声（嗯嗯）”和“打断指令（等等）”区分开，同时在后台查工具或操电脑时还能随时接受用户的口头纠错。",
+            "highlights": [
+              "Thinker + Talker 双流全双工架构：每 400 ms 流式编码器把新音频变成 5 个 embedding 喂给 Thinker（7.9B MoE，每 token 仅激活 1.3B），实时判断该听、沉默、附和还是开口；Talker 把文字切成 80 ms 音频帧播放。一旦 Thinker 让出话筒，服务端立刻停合成、客户端直接丢弃队列里的残留语音。",
+              "块扩散自投机解码（Self-Speculative Decoding）：Thinker 用同一套权重先靠块扩散一次性草拟多个词，再用自回归路径并行一次核验。打个比方，就像自己先凭直觉快速打草稿再一眼扫完改错，平均每步前向能吐出 **2.63 个 token**（基线 1.00），顺序步数减少约 **62%**。",
+              "异步后台委派 + 实时语音纠错：查天气、搜行程或驱动桌面 Agent（演示中接了 Agent-Venus-35BA3B）都走独立旁路，不堵语音流。比如屏幕表单身高栏误填 85，用户直接说“不对，身高改 180、体重 85”，系统暂停鼠标并下发修订指令，无需重新描述页面。",
+              "强化学习打磨说话时机：训练中保留了停顿、说半截重来、重叠抢话和旁边人插嘴等脏数据，并用 RL 同时奖励“答得对不对”和“接话时机准不准”。"
+            ],
+            "comparison": [
+              {
+                "label": "AA 对话动态指数",
+                "value": "94.3 / 100",
+                "note": "开源第 1，超 GPT-Realtime (93.9)，仅次于闭源 GPT-Live (97.3) 与 Gemini 3.8-Live (96.1)"
+              },
+              {
+                "label": "打断停声 / 再回复延迟",
+                "value": "0.60s / 0.99s",
+                "note": "正常轮次接话 0.73s，是对比模型中唯一三项均值全部低于 1 秒的系统"
+              },
+              {
+                "label": "FDB v3 任务委派 Pass@1",
+                "value": "53.0%",
+                "note": "搭配 Qwen3.5-9B / DeepSeek4.1-Flash / Ling3.2-Flash 三种后端均持平，工具选择 F1 92.6%–93.8%"
+              },
+              {
+                "label": "参数与单卡演示门槛",
+                "value": "7.9B MoE / 1.3B 激活",
+                "note": "官方提供单卡语音 Demo 与 Agent-Venus 桌面联调指引"
+              }
+            ],
+            "takeaway": "开源权重与代码已上线，参数轻量（激活 1.3B）。局限在于工具参数准确率仍在 59.0%–60.5%（可能选对订票工具但填错日期），且方言控制成功率仅 58.4%。对做具身智能或机器人语音交互的团队，这套“边动边听、随口打断改任务”的双流异步范式非常适合直接移植到机器人本体前脑。"
+          }
+        },
+        {
+          "id": "2026-12-30-chronicle-gander",
+          "date": "2026-12-29",
+          "category": "llm",
+          "title": "高校联合开源 Chronicle 双脑语音智能体与 WavAgentBench：单任务端到端暴涨 16.2 个百分点",
+          "summary": "南京大学、厦门大学与浙江大学提出前脑全双工 + 后脑异步通用模型的 Chronicle 框架，并用混合 SFT 与沙盒在线 RL 训练出 Chronicle-Gander。",
+          "metrics": [
+            "WavAgentBench 38.5% → 54.7%",
+            "工具选择 F1 75.9% → 92.7%",
+            "跨后端波动 9.1 → 0.3"
+          ],
+          "tags": [
+            "Chronicle",
+            "语音智能体",
+            "双脑架构",
+            "WavAgentBench",
+            "开源"
+          ],
+          "sources": [
+            {
+              "title": "Emergent: Chronicle voice agent lifts open-weight Gander",
+              "url": "https://emergent.sh/news/chronicle-voice-agent-lifts-open-weight-gander"
+            }
+          ],
+          "detail": {
+            "tldr": "来自南京大学、厦门大学与浙江大学的团队开源了 Chronicle 双脑语音智能体框架、权重、数据以及实时沙盒基准 WavAgentBench。把开源模型 Gander 接进这套框架后，单任务端到端语音执行成功率从 38.5% 飙升至 54.7%，基本追平了闭源的 GPT-Realtime-2.1（54.3%）。",
+            "background": "语音交互一旦要干实事（订日程、改文档、调 API），就会遇到两难：实时语音小模型反应快但脑子不够用、容易漏参数；大推理模型脑子强但延迟太高，用户干等冷场。而且换一个后端推理模型，语音前脑经常“配合不上”，成功率剧烈波动。",
+            "highlights": [
+              "前脑快、后脑稳的双脑分工：类似人体的脊髓反射 + 大脑皮层——前脑负责低延迟全双工聊天、听懂打断和安抚用户，后脑作为异步通用推理模型在后台把复杂任务啃完，再把结果回传给前脑自然口播。",
+              "混合 SFT + 沙盒在线 RL：没有只靠静态对话微调，而是直接把模型放进可交互沙盒环境里跑在线强化学习，练它如何拆任务、什么时候该插话确认、工具报错时怎么补救。",
+              "极致的后端无关性：以前换不同底座模型配合前脑，成功率能差出 9.1 个百分点；经 Chronicle 训练后，跨框架波动被压到了 **0.3 个百分点**，换个更强的后脑就能稳定吃满红利。"
+            ],
+            "comparison": [
+              {
+                "label": "WavAgentBench 单任务端到端",
+                "value": "38.5% → 54.7% (+16.2pp)",
+                "note": "对比 GPT-Realtime-2.1 (54.3%)、DeepSeek-V4.1-Flash (60.4%)；1,007 个实测沙盒实例"
+              },
+              {
+                "label": "VoiceBench 宏平均",
+                "value": "68.9% → 72.7%",
+                "note": "基础语音理解与对话质量同步提升"
+              },
+              {
+                "label": "Full-Duplex-Bench v3 工具 F1",
+                "value": "75.9% → 92.7%",
+                "note": "显著减少选错工具或漏调工具"
+              },
+              {
+                "label": "多任务端到端 / 后脑上限",
+                "value": "12.1% / 78.0%",
+                "note": "并发多任务仍是明显短板，距离直接调后脑文本上限还有空间"
+              }
+            ],
+            "takeaway": "完整框架、WavAgentBench 基准、训练数据与权重全部开源，非常适合拿来做语音驱动的桌面/机器人 Agent。它清晰地指出了下一步瓶颈：单任务已接近实用，但多任务并发（12.1%）和前后端信息保真仍需攻克。"
+          }
+        },
+        {
+          "id": "2026-12-30-deepseek-ascend-950dt",
+          "date": "2026-12-29",
+          "category": "llm",
+          "title": "DeepSeek 确认 V4.1-Flash 联合使用英伟达与华为昇腾 950DT 训练，国产算力迈入前沿训练局",
+          "summary": "日经报道指出 DeepSeek 在更新日志中披露 V4.1-Flash 联合训练于 Nvidia 与 Ascend 950DT；昇腾 2026 出货超 100 万颗，2027 目标超 200 万颗。",
+          "metrics": [
+            "昇腾 950DT 参与前沿训练",
+            "2026 昇腾出货 >100 万颗",
+            "2027 目标 >200 万颗"
+          ],
+          "tags": [
+            "DeepSeek",
+            "华为昇腾",
+            "Ascend 950DT",
+            "算力生态",
+            "Kimi"
+          ],
+          "sources": [
+            {
+              "title": "AI Weekly / Nikkei: DeepSeek Trains V4.1-Flash on Huawei Ascend 950DT Alongside Nvidia GPUs",
+              "url": "https://aiweekly.co/alerts/nikkei-deepseek-trains-v41-flash-on-huawei-ascend-950dt-alongside-nvidia-gpus"
+            }
+          ],
+          "detail": {
+            "tldr": "过去国产 AI 芯片大多只出现在推理部署清单里，但 DeepSeek 在更新日志中正式写明：12 月 14 日发布的 V4.1-Flash 是“联合使用英伟达与华为昇腾 950DT 芯片训练”的。加上 Moonshot Kimi 和 MiniMax 的同步适配，国产算力正从推理备胎走向前沿模型训练主力。",
+            "background": "大模型训练对芯片互联带宽、算子库成熟度和长程集群稳定性要求极高，英伟达 CUDA 生态长期占据绝对统治地位。自 2026 年 9 月起，DeepSeek 就开始与华为联合开发昇腾平台的编程工具与底层计算库，为跨平台混训铺路。",
+            "highlights": [
+              "中国头部实验室首次公开“混训”前沿模型：DeepSeek 并未披露 Ascend 950DT 与英伟达 GPU 各自的算力占比或分工细节，但能在正式发布的旗舰快模型中公开挂名，意味着昇腾 950DT 的通信与算子栈已经扛住了真实训练负载。",
+              "行业全面多芯化：Moonshot AI（Kimi）已完成昇腾推理适配；MiniMax 正同步针对华为昇腾与阿里自研芯片优化其 M4 模型。",
+              "出货量级起飞：华为轮值董事长徐直军透露，2026 年昇腾 AI 芯片出货量已突破 **100 万颗**，2027 年目标翻倍至 **200 万颗以上**。另据 Implicator.ai 报道，DeepSeek 计划在内蒙古新数据中心部署至少 16 万颗 Ascend 950DT，准备在昇腾上独立预训练下一代模型。"
+            ],
+            "comparison": [
+              {
+                "label": "DeepSeek V4.1-Flash",
+                "value": "Nvidia + Ascend 950DT 联合训练",
+                "note": "未披露具体比例，但标志着国产卡进入训练清单"
+              },
+              {
+                "label": "Moonshot Kimi / MiniMax M4",
+                "value": "适配昇腾推理 / 双平台优化",
+                "note": "MiniMax 同时优化华为与阿里芯片"
+              },
+              {
+                "label": "昇腾年度出货规模",
+                "value": "2026 >100 万 / 2027 目标 >200 万",
+                "note": "规模效应开始反哺软件栈与工具链"
+              }
+            ],
+            "takeaway": "这是国产算力生态的标志性拐点。后续最值得盯紧的检查点是 DeepSeek 下一代模型的 Model Card：如果上面直接写明纯昇腾预训练而不再挂名英伟达，国内大模型训练算力格局就将彻底改写。对高校和企业实验室而言，多关注 Ascend/CANN 算子兼容性与异构混训工具链会越来越实用。"
+          }
+        },
+        {
+          "id": "2026-12-30-congress-5-ai-ceos",
+          "date": "2026-12-29",
+          "category": "llm",
+          "title": "五位全球 AI 掌门人将于 2027 年 2 月 9 日罕见同台赴美国国会作证",
+          "summary": "众议院能源与商业委员会宣布传召 Dario Amodei、Sundar Pichai、Mark Zuckerberg、Sam Altman 与 Elon Musk 同日出席 AI 听证会。",
+          "metrics": [
+            "2027-02-09 同台听证",
+            "5 大巨头 CEO 齐聚",
+            "众议院能源与商业委员会"
+          ],
+          "tags": [
+            "AI 监管",
+            "美国国会",
+            "OpenAI",
+            "Anthropic",
+            "Google"
+          ],
+          "sources": [
+            {
+              "title": "CBS News: Five top AI CEOs to testify before Congress in February",
+              "url": "https://www.cbsnews.com/news/ai-ceos-to-testify-before-congress-in-february/"
+            }
+          ],
+          "detail": {
+            "tldr": "美国众议院能源与商业委员会（即将上任的主席 Frank Pallone）敲定，将于 2027 年 2 月 9 日举行一场重磅听证会，把目前全球 AI 竞争最核心的五位掌门人——Anthropic、Google、Meta、OpenAI 和 SpaceX 的负责人——叫到同一张桌子上接受质询。",
+            "background": "2026 年底，全球 AI 行业在算力出口限制、数据版权、能源消耗、智能体自主权以及安全责任划分上摩擦不断，而国会此前对具体行业规则一直摇摆不定。这次听证会正值新一届国会开局，被视为 2027 年联邦级 AI 立法定调的风向标。",
+            "highlights": [
+              "出席名单空前齐整：**Dario Amodei**（Anthropic）、**Sundar Pichai**（Google）、**Mark Zuckerberg**（Meta）、**Sam Altman**（OpenAI）与 **Elon Musk**（SpaceX）全部在列，几乎囊括了美国闭源前沿、开源生态与算力基建的半壁江山。",
+              "政策与产业双重博弈：前一日刚刚发生白宫宣布不签署已全票通过的 AI 芯片出口限制法案，国会紧接着在 2 月祭出五巨头同台听证，意味着围绕芯片出口、安全评估门槛与开源责任的角力才刚刚进入深水区。"
+            ],
+            "comparison": [
+              {
+                "label": "听证时间",
+                "value": "2027 年 2 月 9 日",
+                "note": "美东华盛顿国会山"
+              },
+              {
+                "label": "主办委员会",
+                "value": "众议院能源与商业委员会",
+                "note": "即将上任主席 Frank Pallone (D-NJ)"
+              },
+              {
+                "label": "出席名单",
+                "value": "Amodei / Pichai / Zuckerberg / Altman / Musk",
+                "note": "罕见的五大巨头同台质询"
+              }
+            ],
+            "takeaway": "虽然不会直接影响明天写代码或发论文，但这次听证会的问答风向将直接决定 2027 年美国在开源权重监管、算力许可与具身/通用 AI 安全合规方面的基调。"
+          }
+        },
+        {
+          "id": "2026-12-30-rank-jepa",
+          "date": "2026-12-26",
+          "category": "embodied",
+          "title": "Rank-JEPA：用潜在预测差值做相对动作排序，破解 JEPA 世界模型“越准越选错”的反转怪象",
+          "summary": "针对 H-JEPA 等预测模型在两次抓取都预测得更准时反而把偏好翻给失败动作的问题，Rank-JEPA 改用相对策略提议的潜空间差值来打分排序，Cube Hard 30 步成功率达 90.0%。",
+          "metrics": [
+            "反转抓取对排序 77.8% vs 67.3%",
+            "Cube Hard 30步 90.0% vs 64.7%",
+            "LIBERO-Object +3.93pp"
+          ],
+          "tags": [
+            "Rank-JEPA",
+            "JEPA",
+            "世界模型",
+            "动作排序",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.42507 — Rank-JEPA: Relative Action Scoring with Latent Prediction Differences",
+              "url": "https://arxiv.org/abs/2612.42507"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.42507v1/reversal.png",
+                "caption": "Rank-JEPA 论文图：H-JEPA 预测精度提升反而反转动作偏好的现象"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.42507v1/transfer.png",
+                "caption": "跨任务与 LIBERO 基准上的动作重排序迁移效果"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "做 JEPA 世界模型规划时常遇到一个很反直觉的 bug：模型对“抓到了”和“抓空了”两条轨迹都预测得越来越准，但它最后挑出来的动作反而从对的变成了错的。Rank-JEPA（arXiv:2612.42507）提出别直接拿预测状态和目标死算绝对距离，而是看“候选动作相对于策略提议到底往哪变了”，一举把易反转场景的排序准确率拉高了 10.5 个百分点。",
+            "background": "在联合嵌入预测架构（JEPA）里，规划器通常枚举几个候选动作，用世界模型预测各自未来落在潜空间的位置，再按“离目标潜向量谁更近”（Goal Distance）挑最好的。但潜空间的几何距离并不完全等价于任务成败：预测模型整体误差下降时，目标距离的微小偏差可能把两条本来分得开的抓取轨迹的排名直接颠倒过来，这就是作者观察到的 **preference reversal（偏好反转）**。",
+            "highlights": [
+              "核心直觉——从“绝对考分”改看“相对增量”：打个比方，两道菜的厨师都不知道满分长啥样，直接打绝对分容易被摆盘误导；但让同一锅底料出发，比较“多放一勺盐比基准做法变好了还是变差了”，判断就稳得多。Rank-JEPA 从同一个起始状态出发做 rollout，专门计算**动作指令变化**与**预测潜状态变化**相对于提议策略（proposal policy）基准的差值。",
+              "直接挂在现有 JEPA/策略上面当“裁判”：它不需要推倒重训整个庞大世界模型，而是作为轻量的相对重排序器（reranker），专门在关键分叉口纠正目标距离打分的盲区。",
+              "早期收敛显著更快：在 Cube Hard 这种高难度操作任务里，30 步内 Rank-JEPA 完成率就冲到 **90.0%**，把提议策略（84.0%）和传统目标距离（64.7%）甩在身后。"
+            ],
+            "comparison": [
+              {
+                "label": "易反转抓取对初始图排序",
+                "value": "77.8% vs 67.3%",
+                "note": "使用完全相同的预测结果，仅改打分机制就比 goal distance 高 +10.5pp"
+              },
+              {
+                "label": "Cube Hard（第 30 步）",
+                "value": "90.0%",
+                "note": "提议策略 84.0%，传统目标距离 64.7%"
+              },
+              {
+                "label": "Cube Hard（第 50 步）",
+                "value": "90.7%",
+                "note": "提议策略反超至 95.3%，目标距离仍只有 74.7%"
+              },
+              {
+                "label": "40 个 LIBERO 任务重排序",
+                "value": "+0.88pp 平均 / LIBERO-Object +3.93pp",
+                "note": "说明相对潜空间打分对物体定位抓取尤其有效"
+              }
+            ],
+            "takeaway": "这是 JEPA 预测表示路线里非常扎实的机制性诊断：它提醒所有用 V-JEPA / H-JEPA 做规划（MPC/CEM/重排序）的人，**预测误差变小 ≠ 动作排序变好**。论文还诚实汇报了 Cube Hard 到第 50 步时纯提议策略（95.3%）反超 Rank-JEPA（90.7%），说明世界模型裁判最适合用来加速前期关键决策和过滤离谱动作，而不是全程强行接管策略。"
+          }
+        },
+        {
+          "id": "2026-12-30-gamma-zero",
+          "date": "2026-12-28",
+          "category": "embodied",
+          "title": "Gamma-Zero (γ₀)：1.1 万小时第一视角数据训练的三层由粗到细人形全身移动操作世界动作模型",
+          "summary": "提出 System 2（视频+交互意图）→ System 1（全身运动生成）→ System 0（高频全身控制器）三级架构，并在单一去噪过程中用非对称注意力桥接人类手物先验与人形全身控制。",
+          "metrics": [
+            ">11,000 小时人类第一视角数据",
+            "System 2/1/0 三级耦合",
+            "LocoManiLab & 真机超越基线"
+          ],
+          "tags": [
+            "Gamma-Zero",
+            "世界动作模型",
+            "人形机器人",
+            "Loco-Manipulation",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.44265 — Gamma-Zero (γ₀): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+              "url": "https://arxiv.org/abs/2612.44265"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.44265v1/Figure1_gamma_art.png",
+                "caption": "Gamma-Zero (γ₀) 三层由粗到细世界动作模型总体架构示意图"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "人形机器人做“边走边拿东西”（全身移动操作）最大的瓶颈是全身示教数据太贵太少。Gamma-Zero（γ₀, arXiv:2612.44265）抓住了一个聪明规律：同一个“手拿杯子”的动作，可以用各种不同站姿和步态去配合完成。于是它用超过 **11,000 小时**的廉价人类第一视角视频学交互意图，再逐级翻译成协调的人形全身动作和底层电机指令。",
+            "background": "如果端到端直接拿真实人形全身遥操作数据去训大模型，采集成本高到根本无法规模化；而如果把走路和手部操作完全割裂成两个独立模块，遇到需要弯腰、跨步、顺势推门这类连续全身配合任务时又很容易顾此失彼。",
+            "highlights": [
+              "System 2 / 1 / 0 三层由粗到细分工：就像足球教练先画战术跑位（System 2：联合预测未来第一视角视频和手物交互轨迹）→ 运动员大脑编排全身协调姿态（System 1：生成对应的人形全身运动参考）→ 小脑肌群高频保持平衡（System 0：通过高频全身控制器 WBC 输出底层电机命令）。",
+              "交互介导的非对称注意力（Interaction-Mediated Asymmetric Attention）：在**同一个去噪过程**里，特意不让 System 1 直接乱看原始视觉画面，而是强迫它只通过 System 2 不断演化的“交互状态”去拿视觉上下文。这样就像隔了一层“语义滤镜”，既防止视觉背景噪声干扰全身平衡，又把大规模人类视频里学到的手物交互先验无损迁移给了机器人本体。",
+              "兼容异构标注数据：超过 11,000 小时第一视角演示的动作标注完整度各不相同，这套三层解耦让团队能把带全身标注、只带手部标注和纯视频数据全部吃进去一起预训练。"
+            ],
+            "comparison": [
+              {
+                "label": "预训练数据规模",
+                "value": ">11,000 小时第一视角视频",
+                "note": "含不同粒度动作标注，大幅缓解全身真机数据荒"
+              },
+              {
+                "label": "架构抽象层级",
+                "value": "System 2 → System 1 → System 0",
+                "note": "视频/交互意图 → 全身运动生成 → 高频 WBC 执行"
+              },
+              {
+                "label": "仿真与真机评测",
+                "value": "LocoManiLab / HumanoidArena / 真机",
+                "note": "在连续多步边走边操作任务上超越所有对比基线"
+              }
+            ],
+            "takeaway": "这个思路和 Unitree G1 / SuperMimic 路线高度契合：底层用一个扎实的高频全身运动追踪/WBC 当 System 0，上层不必再硬背关节力矩，而是专注输出物理合理的交互意图与全身运动参考。后续可关注其代码与模型权重是否开源，以及 System 0 对外部参考轨迹的抖动容忍度。"
+          }
+        },
+        {
+          "id": "2026-12-30-pi05-60hz",
+          "date": "2026-12-26",
+          "category": "embodied",
+          "title": "WUJI 把开源 VLA π₀.₅ 压进单卡 RTX 5090 实现 60 Hz 实时重规划：动态抛接 23,414 次成功率 99.7%",
+          "summary": "仅靠 SFT 和推理栈极致优化，把 π₀.₅ 端到端推理延迟压到 P50 9.64 ms，配合 25.2 ms 低延迟机械臂控制器，在 20 自由度 WUJI Hand 2 灵巧手上跑通高速动态抛接。",
+          "metrics": [
+            "π₀.₅ 达到 60 Hz 重规划",
+            "推理 P50 9.64 ms（单卡 5090）",
+            "23,414 次抛接 99.7% 成功"
+          ],
+          "tags": [
+            "π0.5",
+            "60Hz",
+            "WUJI",
+            "灵巧手",
+            "推理优化",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.42549 — Bringing π₀.₅ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation",
+              "url": "https://arxiv.org/abs/2612.42549"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.42549v1/figs/part3/throw_frame_1.jpg",
+                "caption": "WUJI Hand 2 灵巧手运行 60 Hz π₀.₅ 动态抛接实验帧 1"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.42549v1/figs/part3/throw_frame_2.jpg",
+                "caption": "WUJI Hand 2 灵巧手运行 60 Hz π₀.₅ 动态抛接实验帧 2"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "很多人觉得像 π₀.₅ 这样的开源 VLA 大模型只能慢悠悠做叠衣服、抓桌面方块，碰上抛接球这种毫秒级动态任务根本反应不过来。WUJI Technology 证明不需要在线 RL、也不用分布式集群：在**单张消费级 RTX 5090** 上把 π₀.₅ 压到 **60 Hz（P50 9.64 ms）**，配 20 自由度灵巧手纯靠 SFT 就在 **23,414 次动态抛接**里拿下了 **99.7%** 的惊人成功率。",
+            "background": "具身智能的“反应慢”通常不是模型太笨，而是工程链路拖后腿：相机采图、VLA 推理、动作通信和底层伺服各自为战，加起来延迟动辄上百毫秒，等球落下来手还没抬到位。",
+            "highlights": [
+              "单卡 P50 9.64 ms 推理栈：对预训练 π₀.₅ 的模型结构与推理栈做深度系统优化，在不依赖分布式服务器的情况下压进 10 ms 门槛，留出足够裕量给 60 Hz（16.67 ms 周期）实时闭环。",
+              "全局单一固定时钟调度：把传感器、模型推理和控制器全部绑在同一个节拍器上，每个控制周期准时发一次新推理请求，彻底消除异步队列导致的抖动与陈旧观测（stale observation）。",
+              "低延迟执行器控制器：针对数据采集和动作执行专门写了低延迟机械臂控制器，端到端追踪延迟压到 **P50 25.2 ms**，让快模型规划出来的高速轨迹真正能被硬件跟上。"
+            ],
+            "comparison": [
+              {
+                "label": "端到端推理延迟",
+                "value": "P50 9.64 ms",
+                "note": "单张消费级 RTX 5090，无在线训练 / 无多卡分布式"
+              },
+              {
+                "label": "重规划控制频率",
+                "value": "60 Hz",
+                "note": "每个控制周期（~16.7ms）同步触发一次新推理"
+              },
+              {
+                "label": "机械臂追踪延迟",
+                "value": "P50 25.2 ms",
+                "note": "兼顾高带宽遥操作采集与策略执行"
+              },
+              {
+                "label": "动态抛接真机测试",
+                "value": "99.7%（23,414 次）",
+                "note": "双臂工作站 + 20-DoF WUJI Hand 2，纯 SFT 训练"
+              }
+            ],
+            "takeaway": "这对做真机 VLA/Fast-RUA 部署的团队是一剂强心针：很多时候“模型不够快”不是算法的天花板，而是系统时钟同步 + 推理管线 + 底层跟踪带宽的工程账。单卡 5090 跑 60 Hz 的门槛非常接地气，值得重点对照排查自己真机链路里的隐藏延迟。"
+          }
+        },
+        {
+          "id": "2026-12-30-robbyant-840m",
+          "date": "2026-12-29",
+          "category": "robotics",
+          "title": "蚂蚁灵波 Robbyant 完成 60 亿元人民币（约 $8.4 亿）A 轮融资，加码 LingBot-VLA 2.0 具身大模型",
+          "summary": "超过 20 家产业与财务投资方参投，推动 6 万小时预训练的 LingBot-VLA 2.0 及全向轮式机器人 R2 在药房等场景的试点落地。",
+          "metrics": [
+            "A 轮 60 亿元（~$8.4 亿）",
+            "LingBot-VLA 2.0 6 万小时",
+            "20+ 投资方参投"
+          ],
+          "tags": [
+            "Robbyant",
+            "蚂蚁灵波",
+            "LingBot-VLA",
+            "具身融资",
+            "商业化"
+          ],
+          "sources": [
+            {
+              "title": "TMCnet: $840 Million Series A Backs Robbyant's Push Into Robot AI",
+              "url": "https://insight.tmcnet.com/insight/840-million-series-a-backs-robbyants-push-into-robot-ai-b1629d"
+            }
+          ],
+          "detail": {
+            "tldr": "由蚂蚁集团于 2024 年 12 月孵化的具身智能公司 Robbyant（蚂蚁灵波科技）宣布完成 **60 亿元人民币（约合 8.4 亿美元）A 轮融资**，成为年底全球具身智能赛道最重磅的单笔融资之一。资金将重点投向机器人基座模型研发与跨本体商业化试点。",
+            "background": "相比单纯卖机器人硬件本体，2026 年资本越来越青睐能做出跨本体通用“机器人大脑”（VLA）并找到真实闭环场景的玩家。Robbyant 今年在开源和行业合作上动作频频，迅速完成了从 1.0 到 2.0 的数据飞轮扩张。",
+            "highlights": [
+              "豪华投资阵容：超过 20 家产业及财务机构入局，包括中国电信 AI 基金、深创投、君联资本、春华资本、凯辉基金及母公司蚂蚁集团（具体估值未披露）。",
+              "LingBot-VLA 数据量半年翻 3 倍：2026 年 1 月发布的 `LingBot-VLA` 使用约 20,000 小时真机数据、适配 9 种双臂构型；7 月升级的 **`LingBot-VLA 2.0`** 已扩展到约 **60,000 小时**预训练数据（50,000 小时机器人 + 10,000 小时人类演示视频），覆盖 20 种异构本体（含不同头部、腰部、移动底盘与灵巧手）。",
+              "生态与落地保持务实冷静：Robbyant 全向轮式机器人 `R2`（单臂负载 6 kg、双换电电池续航约 4 小时）已在上海国大药房落地试点；乐聚机器人也基于 `LingBot-VLA 2.0` 打造了 `KUAVO-VLA-1.0`。CEO 朱兴在内部信中保持清醒，直言目前工业应用仍处于“小规模试点的早期阶段”。"
+            ],
+            "comparison": [
+              {
+                "label": "融资金额",
+                "value": "60 亿元人民币（~$8.4 亿）",
+                "note": "A 轮，20+ 战略与财务机构参投"
+              },
+              {
+                "label": "LingBot-VLA 演进",
+                "value": "2 万h/9构型 → 6 万h/20构型",
+                "note": "半年内数据扩容 3 倍，并纳入 1 万h 人类视频"
+              },
+              {
+                "label": "行业大盘参考",
+                "value": "约 7,000 台（IFR 2025 估算）",
+                "note": "全球研发/娱乐以外全尺寸（>140cm）人形出货估算"
+              }
+            ],
+            "takeaway": "资本把真金白银押注在“跨本体 VLA + 数据飞轮 + 场景试点”，同时连头部公司 CEO 都在降温提醒“仍在小规模试点早期”。这种一边狂砸数据与研发、一边务实推进场景闭环的节奏，比盲目吹量产时间表更值得行业关注。"
+          }
+        },
+        {
+          "id": "2026-12-30-agibot-nora",
+          "date": "2026-12-29",
+          "category": "robotics",
+          "title": "智元机器人发布超仿生人形 AI 偶像 NORA：103 自由度、WITA-Omni 全双工交互，2027 年商用",
+          "summary": "身高 1.74m、重 49kg，头部 29 自由度配合 30+ 面部微表情，搭载 8,000N 峰值推力 MyoDrive 直线执行器与 21-DoF 直驱灵巧手，能弹钢琴、跳 30+ 舞蹈。",
+          "metrics": [
+            "103 自由度 / 49 kg 体重",
+            "MyoDrive 峰值推力 8,000 N",
+            "30+ 微表情 / 响应 <200 ms"
+          ],
+          "tags": [
+            "AGIBOT",
+            "智元机器人",
+            "NORA",
+            "超仿生人形",
+            "WITA-Omni"
+          ],
+          "sources": [
+            {
+              "title": "AGIBOT Newsroom: AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid",
+              "url": "https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx"
+            }
+          ],
+          "detail": {
+            "tldr": "继 2026 年 9 月第 20,000 台机器人下线后，智元机器人（AGIBOT）在上海发布了一款主攻情绪交互与演艺伴随的超仿生人形 AI 偶像 **NORA**。它把全身自由度拉到了 **103 个**，既能做出细腻眼神追踪和微表情，又能靠高达 8,000N 推力的“人工肌肉”跳芭蕾、练武术、弹钢琴，计划 **2027 年推向商用**。",
+            "background": "大多数工业人形为了成本和鲁棒性牺牲了面部与柔顺外观，站在人面前难免显得冰冷机械。想真正切入文娱演出、展厅导览和情绪陪伴等消费级交互场景，机器人必须同时迈过“长得像人且安全柔顺”和“反应快、有记忆、能自然接话”两道槛。",
+            "highlights": [
+              "仿生硬件极致堆料：采用 `BioForm` 架构（钛镁合金骨骼 + 3D 微点阵人工肌肉 + 柔性织物皮肤），全身身高 1.74 m、体重控制在 **49 kg**；头部就塞进 **29 个自由度** 和 40 多组面部肌群，支持 30+ 微表情，响应延迟低于 **200 ms**、眼动追踪误差 ≤3°。",
+              "动力与灵巧手同步跃升：搭配 `SlimJoint` 紧凑关节与 **`MyoDrive` 直线执行器**（峰值推力达 **8,000 N**，约自身体重 16 倍，速度 550 mm/s），配合统一全身控制器 `AGILE` 和 `GO-3 Preview` **21 自由度直驱灵巧手**，能完成 40+ 手势、弹钢琴、芭蕾/武术及 30+ 种舞蹈。",
+              "`WITA-Omni` 全双工多模态大脑：支持个性化长期记忆，全身布置 20 麦克风阵列实现 720° 拾音（中文唤醒率 99.33%、声源定位 97.31%），融合激光雷达与 6 颗相机实现 720° 视觉感知（最远测 15 米、最低可识 5 毫米障碍物）。"
+            ],
+            "comparison": [
+              {
+                "label": "体型与自由度",
+                "value": "1.74 m / 49 kg / 103 DoF",
+                "note": "仅头部即占 29 DoF，含 40+ 面部肌群"
+              },
+              {
+                "label": "核心执行器",
+                "value": "MyoDrive 8,000 N（550 mm/s）",
+                "note": "约合 16 倍自重峰值推力，支撑高动态舞姿"
+              },
+              {
+                "label": "感知与交互",
+                "value": "20 麦 720° + LiDAR/6 相机",
+                "note": "微表情响应 <200 ms，眼动误差 ≤3°"
+              },
+              {
+                "label": "量产节奏",
+                "value": "预计 2027 年商用",
+                "note": "智元已于 2026 年 9 月达成第 2 万台机器人下线"
+              }
+            ],
+            "takeaway": "NORA 不是要进工厂拧螺丝的机型，而是把“高动态仿生本体 + 全双工拟人交互”拉到新标杆的展示与文娱先锋。值得关注的是它 49 kg 的轻量化控制以及 21-DoF 直驱灵巧手在后续通用操作机型上的技术下放。"
+          }
+        },
+        {
+          "id": "2026-12-30-rua-rsi",
+          "date": "2026-12-26",
+          "category": "papers",
+          "title": "RUA-RSI：让 Robot-Use Agent“先自建仿真彩排、再上真机干活”，Franka 真机 10/10 全胜",
+          "summary": "针对 RUA 零样本面对新场景只有一次试错机会的痛点，让 Agent 从首帧图像建出物理仿真并反复扰动彩排，把经验写成 Playbook/Harness，LIBERO 鲁棒基准上 Claude Opus 5.5 达 83.6%。",
+          "metrics": [
+            "LIBERO 鲁棒 63.3% → 83.6%",
+            "超越微调 π₀.₅ (72.7%)",
+            "Franka 真机 10/10 vs 5 vs 0"
+          ],
+          "tags": [
+            "RUA-RSI",
+            "Robot-Use Agent",
+            "递归自改进",
+            "仿真彩排",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.43061 — RUA-RSI: Robot-Use Agents That Build Worlds to Recursively Improve Themselves",
+              "url": "https://arxiv.org/abs/2612.43061"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.43061v1/teaser.png",
+                "caption": "RUA-RSI：自建物理世界彩排并迭代操作手册（Harness）的闭环示意"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.43061v1/method.png",
+                "caption": "RUA-RSI 递归自我改进框架流程"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "大模型当 Robot-Use Agent（RUA）写代码控机器人，最怕新场景里“一看图、写一次、直接撞”。RUA-RSI（arXiv:2612.43061）教 Agent 像外科医生术前模拟一样：**先用首帧画面建个物理仿真，在扰动副本里反复试错彩排，把坑和修复方案总结成一份操作手册（Harness），再让全新 Agent 照着手册上真机执行**。结果 Franka 真机从一次写死 0/10、在线边试边改 5/10 直接拉到了 **10/10**。",
+            "background": "目前 RUA 主要有两种用法：一种是看几帧图一次性生成完整控制脚本（场景稍有偏差就当场失败）；另一种是在真机上边动边看反馈（但真机试错成本高，往往第一步抓歪就把物体撞飞，后面无力回天）。",
+            "highlights": [
+              "自建世界 + 扰动彩排：Agent 根据初始相机帧重建出物理仿真场景，并主动生成位置、角度等扰动副本，在安全沙盒里先跑通任务、踩光常见坑。",
+              "把经验沉淀成可复用的 Harness：它不只是记住某次轨迹，而是把步骤、检查点和故障修复写进一份结构化的 Playbook/Harness，甚至能从之前任务已经打磨好的 Harness 继续叠加迭代——这就是标题里的 **递归自我改进（RSI）**。",
+              "跨模型、跨本体通吃：在 3 个 Agent 底座模型上都有显著收益，并成功迁移到双臂操作、移动操作以及两台不同的真实机器人上。"
+            ],
+            "comparison": [
+              {
+                "label": "LIBERO 鲁棒基准 (640 场景)",
+                "value": "83.6%",
+                "note": "Claude Opus 5.5：一次写代码 63.3% → 在线 Agent 67.8% → RUA-RSI 79.7% → 继承旧手册 83.6%"
+              },
+              {
+                "label": "对比微调 VLA 基线",
+                "value": "83.6% vs 72.7% (π₀.₅)",
+                "note": "零任务微调的 RUA 经自建仿真彩排反超微调 π₀.₅ +10.9pp"
+              },
+              {
+                "label": "Franka 真机实测",
+                "value": "10 / 10",
+                "note": "在线 Agent 5/10，一次性脚本 0/10"
+              }
+            ],
+            "takeaway": "这是本周 **Robot-Use Agent（RUA）** 方向最亮眼的论文之一（同日还有 `Uni-MemRSI` 和 `LazyRUA`）。它把“世界模型/仿真重建”和“大模型代码 Agent”拧成了一股绳——不需要端到端训练大模型权重，光靠“建世界彩排 + 写可复用 Harness”，就能让 RUA 在零样本新场景里反超微调 VLA。非常值得融入你的 Fast-RUA 与 RUA 专题研究里。"
+          }
+        },
+        {
+          "id": "2026-12-30-atombfm-g1",
+          "date": "2026-12-25",
+          "category": "papers",
+          "title": "AtomBFM：给人形行为基座模型装上可组合“控制原子”，Unitree G1 真机验证无示范扩展新目标",
+          "summary": "借鉴 LLM 预训练 + 后训练范式，将手腕位置、身体朝向等控制量拆成可在线自由组合/修改的控制原子，无需新动作示教即可扩展新控制量。",
+          "metrics": [
+            "Unitree G1 真机验证",
+            "无参考后训练扩展新原子",
+            "多目标在线实时编辑"
+          ],
+          "tags": [
+            "AtomBFM",
+            "Unitree G1",
+            "人形基座模型",
+            "全身控制",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.42238 — AtomBFM: A Humanoid Behavior Foundation Model with Composable and Extensible Control Atoms",
+              "url": "https://arxiv.org/abs/2612.42238"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.42238v1/method-overview-manual-v3.png",
+                "caption": "AtomBFM 预训练（部分指令 + 全身参考）与无参考后训练流程"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.42238v1/extended-atom-geometry-manual-v4.png",
+                "caption": "无需动作示教即可扩展的新控制原子几何示意"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "以前的人形行为基座模型（BFM）擅长“照抄整段动作视频”，但如果你想单独精确指定“左手腕去哪、躯干朝哪、中途临时改目标”，它往往听不太懂。AtomBFM（arXiv:2612.42238）把每个可独立指定的物理量拆成乐高积木一样的 **控制原子（Control Atoms）**，在真实 **Unitree G1** 上实现了多目标自由组合、在线热修改，还能不靠任何新人类示教就学会控制新物理量。",
+            "background": "基于动作追踪（motion tracking）的人形全身控制器虽然动作自然，但接口太“死”：通常得给一整套完整姿态参考。在实际部署时，上层任务往往只关心一两个关键约束（比如双手托稳盘子、头看目标），其余关节应该由模型自己协调补全。",
+            "highlights": [
+              "类 LLM 的“预训练 + 后训练”两阶段：预训练阶段同时喂入“残缺的部分指令 + 全身参考动作奖励”，就像做完形填空一样逼模型学会“只给我手腕目标，我也能顺理成章把腰腿协调好”的全身先验。",
+              "无参考后训练（Reference-Free Post-Training）：第二阶段彻底扔掉人类参考动作，直接从机器人运动学模型构造静态和动态目标，用在线仿真任务奖励把控制精度打磨到位——同一套流程还能直接**零示教扩展全新的控制原子**。",
+              "Unitree G1 真机验证：实测在多目标协同控制、运行中途在线修改原子目标以及扩展新原子控制上，误差均大幅低于现有 BFM 基线。"
+            ],
+            "comparison": [
+              {
+                "label": "核心控制抽象",
+                "value": "可组合 / 可扩展 Control Atoms",
+                "note": "支持从单手伸够到全身追踪的任意子集组合"
+              },
+              {
+                "label": "后训练依赖",
+                "value": "无动作示教（Reference-Free）",
+                "note": "直接靠仿真任务奖励精调并扩展新控制量"
+              },
+              {
+                "label": "真机验证平台",
+                "value": "Unitree G1",
+                "note": "验证了多目标组合、在线改目标与扩展原子"
+              }
+            ],
+            "takeaway": "对于正在研究 **Unitree G1 + SuperMimic / Sim-to-Real** 的团队，AtomBFM 给出了一个极其好用的下游接口思路：与其每次换任务都重采动作视频重训追踪器，不如用两阶段“残缺指令预训练 + 无参考后训练”做一个能像乐高一样拼目标的全身底座。"
+          }
+        },
+        {
+          "id": "2026-12-30-behavior-humanoid",
+          "date": "2026-12-28",
+          "category": "papers",
+          "title": "BEHAVIOR Humanoid 发布：50 项多阶段家庭全身任务、160.5 小时遥操作数据，最强策略仅完成 1/3",
+          "summary": "涵盖 5 大日常场景，用 BHDDL 定义并支持域随机化；实测发现 SOTA 视觉运动策略平均仅完成约三分之一试次，GPT-6.3 Astra + SONIC 智能体也很少成功。",
+          "metrics": [
+            "50 个多阶段全身任务 / 5 场景",
+            "10,000 条示范（~160.5 小时）",
+            "最强策略仅完成 ~1/3 试次"
+          ],
+          "tags": [
+            "BEHAVIOR Humanoid",
+            "基准测试",
+            "全身智能",
+            "SONIC",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.44088 — BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence",
+              "url": "https://arxiv.org/abs/2612.44088"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.44088v1/teaser.png",
+                "caption": "BEHAVIOR Humanoid：覆盖 5 大日常场景的 50 项全身移动操作任务"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.44088v1/task_grid_compact.png",
+                "caption": "任务网格总览（每项 200 条 SONIC 遥操作示范）"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "斯坦福李飞飞 / 吴佳俊 / C. Karen Liu 团队等多方联合推出了大规模人形全身操作仿真基准 **BEHAVIOR Humanoid**（arXiv:2612.44088）。里面有 **50 个多阶段日常任务**和 **160.5 小时**人类遥操作数据，但一摸底发现：当今最强的视觉运动策略（visuomotor policy）平均只能完成 **约 1/3** 的试次，人形长程全身智能离“真能干家务”还远得很。",
+            "background": "过去的大规模机器人仿真基准大多针对桌面机械臂或轮式移动底盘，少数人形基准要么任务太少太简单、要么强行把上下半身拆开控、要么根本不提供人类全身示范数据，导致大家很难公平衡量全身策略到底进步了多少。",
+            "highlights": [
+              "标准化的 BHDDL 定义：横跨 5 个日常家庭/环境场景、共 50 个多阶段全身协调任务（如边走边开抽屉取物搬运），内置可配置的域随机化（物体、纹理、光照变化）。",
+              "扎实的大规模全身示范库：每个任务提供 **200 条**遥操作示范（合计 10,000 条、约 **160.5 小时**），统一采用 SONIC 全身控制器采集，可直接用于多任务训练和微调。",
+              "泼冷水式的真实体检结果：虽然多任务联合训练对所有模型都比单任务强，但目前最强策略遇到“全身协调 + 长程执行”依然只过三分之一；一旦换未见过的物体、纹理或光照就极其脆弱，而基于 `GPT-6.3 Astra + SONIC` 的智能体策略更是几乎很难跑通全程。"
+            ],
+            "comparison": [
+              {
+                "label": "任务与场景规模",
+                "value": "50 个多阶段任务 / 5 大场景",
+                "note": "BHDDL 形式化定义 + 可配置域随机化"
+              },
+              {
+                "label": "示范数据量",
+                "value": "200 条/任务（总计 ~160.5 小时）",
+                "note": "SONIC 全身控制器遥操作采集"
+              },
+              {
+                "label": "SOTA 策略表现",
+                "value": "约 1/3 试次成功",
+                "note": "泛化到新物体/光照及 Sim-to-Real 仍非常脆弱"
+              }
+            ],
+            "takeaway": "这是 2026 年底最适合当“照妖镜”的人形全身基准。它把“能炫技做后空翻”和“能连贯把家里 50 件事干完”之间的巨大鸿沟摆在了台面上：如果你在做全身 VLA、世界模型或 RUA，拿 BEHAVIOR Humanoid 来测多任务泛化与长程稳定性非常有说服力。"
+          }
+        }
+      ]
+    },
+    {
+      "issueNo": "12",
+      "date": "2026-12-29",
+      "displayDate": "2026 年 12 月 29 日",
+      "weekday": "周二 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 27 日晚至 28 日晚（北京时间 12 月 29 日早间档；聚焦 12 月 28 日全球大模型、政策、人形产业量产动态与新核验的 JEPA / VLA / 系统级具身论文）",
+      "headline": "OpenMOSS 开源无人类示教 27B 机器人模型 ETA-RL-27B；优必选第 5,000 台工业人形下线；MV-JEPA、EquiKey 与 EmbodiedPerf 齐刷关键指标",
+      "summary": "本期迎来 12 月 28 日高密度实干进展：大模型与算力侧，Reflection AI 用 FP8/NVFP4 把 501B 开源 Beam 压到 4 张 B300 跑满 1M 上下文（省一半卡、保留 ~99% 分数），Trump 宣布不签署已全票通过的 AI 芯片出口限制法案，OpenAI 预告 GPT-Ada 可编辑 3D 动画新案例。具身与论文侧全面开花：OpenMOSS 开源无人类示范强化学习模型 ETA-RL-27B（Apache 2.0，OOD VLABench 76%）；MV-JEPA 用跨视角预测把错位视角规划成功率从 1.2% 拉到 28.6%；EquiKey 仅靠 1 条示范让真机 VLA 达 73.3%（基线 18.3%）；EmbodiedPerf 在 Jetson Thor 上靠 Policy Backbone 调度把人形抗冲击落地成功率从 28/50 救回 47/50。产业侧，优必选柳州基地第 5,000 台工业人形下线，日本内阁拍板 4.6 万亿日元物理 AI 投资计划并选定 Sakana AI 造世界模型，Emotiv × Donut Robotics 官宣 CES 2027 脑控人形。",
+      "items": [
+        {
+          "id": "2026-12-29-reflection-beam-4b300",
+          "date": "2026-12-28",
+          "category": "llm",
+          "title": "Reflection AI 将 501B 开源 Beam 压进 4 张 Nvidia B300，保留约 99% 得分并提速 2–3×",
+          "summary": "通过 FP8 / NVFP4 量化把权重从 934 GiB 砍到 469 / 274 GiB，在 4 张 B300 上跑满 1M 上下文；配合 DFlash2 草稿模型，单用户生成速度提升 2–3 倍。",
+          "metrics": [
+            "省一半 GPU (8→4×B300)",
+            "NVFP4 吞吐 6×/卡",
+            "保留 98.98%–99.93%"
+          ],
+          "tags": [
+            "Reflection AI",
+            "Beam",
+            "FP8",
+            "NVFP4",
+            "推理加速"
+          ],
+          "sources": [
+            {
+              "title": "The Next Web: Reflection says its Beam model now runs on half the Nvidia GPUs",
+              "url": "https://thenextweb.com/news/reflection-ai-beam-inference-four-b300-gpus"
+            }
+          ],
+          "detail": {
+            "tldr": "Reflection AI 于 12 月 28 日宣布，旗下 501B 总参（每 token 激活 23B）的开源编码模型 Beam 现在只需 4 张 Nvidia B300 就能跑满 1M 上下文，比原版省掉一半显卡，单卡吞吐更是暴涨 6 倍，且基本不掉点。",
+            "background": "500B 级别的超大多模态/编程 MoE 模型虽然开源了，但全精度权重高达 934 GiB，必须 8 张顶级 B300 才能塞下，对大多数团队来说部署账单太沉重。此外，在 100 轮左右的长程代码调试里，传统解码和 KV 缓存膨胀也非常拖慢体验。",
+            "highlights": [
+              "FP8 与 NVFP4 无痛瘦身：官方联合 Nvidia 及 vLLM、SGLang、TokenSpeed 团队推出低比特版本，将权重从 934 GiB 分别压到 469 GiB（FP8）和约 274 GiB（NVFP4）；在 22 个基准的中位分上，两者分别保留了原版 **99.93%** 和 **98.98%** 的实力，4 卡 NVFP4 的单卡输出吞吐达到 8 卡原版的 **6 倍**。",
+              "DFlash2 投机解码加速：配了一个小巧的草稿模型 DFlash2——好比快手速记员先一口气写下 7 个候选词，主模型 Beam 再一次性核验，输出内容丝毫不变，但单用户生成速度直接快了 **2–3 倍**。",
+              "坦诚披露踩坑边界：团队也测试了实验性的 4-bit KV 缓存（显存能多塞 1.78 倍 token），但在约 100 轮对话的 DeepSWE 长程编程测试里掉了 5.3 分，说明长代码任务里过度压缩记忆缓存仍然会“忘事”。"
+            ],
+            "comparison": [
+              {
+                "label": "权重体积（BF16 → FP8 → NVFP4）",
+                "value": "934 → 469 → ~274 GiB",
+                "note": "部署卡数从 8× B300 降至 4× B300"
+              },
+              {
+                "label": "22 基准中位分保留率",
+                "value": "99.93% (FP8) / 98.98% (NVFP4)",
+                "note": "数据为 Reflection 官方自测，尚待独立复测"
+              },
+              {
+                "label": "短板：DeepSWE 对比",
+                "value": "44% vs 62%",
+                "note": "Mistral 初步数据指 Beam 仍落后 Mistral Large 4 preview"
+              }
+            ],
+            "takeaway": "这是 2026 年底“推理工程压榨硬件极限”的典型样本：开源大模型不仅在卷能力，更在卷 NVFP4 + 投机解码（DFlash2）让 500B 模型走进 4 卡节点。目前 Reflection 也在推进专为高速推理设计的 Beam 2.0；如果你自己做长程编程 Agent 部署，记住一条经验：权重可以大胆上 FP8/NVFP4，但 KV 缓存尽量别压到 4-bit。"
+          }
+        },
+        {
+          "id": "2026-12-29-trump-ai-chip-bill",
+          "date": "2026-12-28",
+          "category": "llm",
+          "title": "Trump 改口拒签《出口管制现代化法案》，或任其“不签字自动生效”",
+          "summary": "推翻 12 月 24 日签署承诺，Trump 12 月 28 日表示不会签署众议院 331–0 全票通过的对华 AI 芯片与光刻设备收紧法案，但仍未正式否决。",
+          "metrics": [
+            "众议院 331–0 全票",
+            "拟封锁 Blackwell 对华出口",
+            "ASML / 欧日反对"
+          ],
+          "tags": [
+            "芯片管制",
+            "政策",
+            "Nvidia",
+            "Blackwell",
+            "供应链"
+          ],
+          "sources": [
+            {
+              "title": "The Rundown AI: Trump says he will let China AI chip curbs become law unsigned",
+              "url": "https://www.therundown.ai/news/trump-china-ai-chip-export-bill-unsigned"
+            },
+            {
+              "title": "Emergent: Trump Won't Sign Bill Tightening AI Chip Export Limits",
+              "url": "https://emergent.sh/news/trump-wont-sign-ai-chip-export-limits-bill"
+            }
+          ],
+          "detail": {
+            "tldr": "刚刚在圣诞前（12 月 24 日）还说要签的 Trump，12 月 28 日突然急转弯表示不会签署《出口管制现代化法案》，并称其“充满敌意”；但按美国立法程序，如果他不签也不否决，这部全票通过的严厉芯片法案仍可能自动变成法律。",
+            "background": "美国众议院此前以 331–0 全票通过《出口管制现代化法案》（Export Controls Modernization Act），核心内容是进一步堵住算力漏洞：禁止 Nvidia 顶级 Blackwell 芯片流向中国、收紧云端远程租用监管、限制芯片制造设备出口、要求盟友对齐并强制企业追踪芯片去向防走私。",
+            "highlights": [
+              "政治博弈反转：据 ABC News 和 CBS News 报道，Trump 在给共和党议员的消息中指责该法案破坏了中国大宗农产品采购计划，甚至声称这会让台海冲突风险上升，因此拒绝在法案上签字。",
+              "立法仍悬在空中：所谓“不签字放行”意味着球并未彻底落地——只要国会未进入休会口袋否决窗口，法案在期满后仍可能自动生效；而目前中国、欧盟、日本和 ASML 均对该法案提出反对。",
+              "供应链与算力成本涟漪：同期 Epoch AI 数据指出，Nvidia AI 芯片目前已占全球 EUV 光刻产能的 6–9%，叠加新加坡起诉 Megaspeed 涉嫌非法转移 Nvidia 芯片，全球高端算力的合规追踪只会更紧。"
+            ],
+            "comparison": [
+              {
+                "label": "国会表决结果",
+                "value": "众议院 331–0",
+                "note": "两党罕见完全一致支持收紧出口"
+              },
+              {
+                "label": "核心管制对象",
+                "value": "Blackwell / 云端访问 / 设备",
+                "note": "含强制芯片防走私追踪机制"
+              },
+              {
+                "label": "相关方态度",
+                "value": "中/欧/日/ASML 反对",
+                "note": "Trump 拒签但未确认是否启动否决"
+              }
+            ],
+            "takeaway": "短期对已经拥有本地显卡或稳定云资源的研发者影响有限，但如果你正在规划 2027 年训练集群采购（尤其是跨区算力租用、A6000/B300/Jetson 边缘硬件备货），建议提前留意法案最终生效形态以及合规追踪要求带来的交期波动。"
+          }
+        },
+        {
+          "id": "2026-12-29-openai-gpt-ada-3d",
+          "date": "2026-12-28",
+          "category": "llm",
+          "title": "OpenAI 再放 GPT-Ada 新案例：用代码与工具打造“可逐帧编辑”的 3D 动画与游戏世界",
+          "summary": "继芯片设计与机器人初测后，OpenAI 12 月 28 日披露 Voyager 项目动画案例：GPT-Ada 不直接吐黑盒视频，而是生成可手动微调光照、表情与物理音效的 3D 场景并直转可玩游戏。",
+          "metrics": [
+            "可编辑 3D 场景",
+            "音画物理同步",
+            "电影→游戏管线互通"
+          ],
+          "tags": [
+            "OpenAI",
+            "GPT-Ada",
+            "Voyager",
+            "3D 动画",
+            "世界生成"
+          ],
+          "sources": [
+            {
+              "title": "Emergent: OpenAI previews GPT-Ada for editable 3D animation",
+              "url": "https://emergent.sh/news/openai-previews-gpt-ada-editable-3d-animation"
+            },
+            {
+              "title": "OpenAI Community: Introducing OpenAI Voyager and GPT-Ada",
+              "url": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
+            }
+          ],
+          "detail": {
+            "tldr": "以前 AI 生成视频最大的问题是“开盲盒”——人物眨眼早了半秒或光影歪了，只能整段抽卡重来。12 月 28 日 OpenAI 展示的 GPT-Ada 新案例直接换了路子：让模型写代码、调工具去搭一套**能被人类艺术家随时手动微调的 3D 动画场景**，还能顺手把它变成可探索的游戏。",
+            "background": "这是 OpenAI Voyager 内测计划继 RISC-V 芯片设计、机器人操作测试和两周开发两款游戏（CRITTERZ、Bite Size Town）之后的新案例，重点面向影视动画与游戏工作室。",
+            "highlights": [
+              "不是像素生成，而是“编码 + 工具调用建世界”：GPT-Ada 靠强大的编程和工具调度能力直接操作 3D 资产管线，把灯光、镜头和角色微笑时机做成可编辑参数。艺术家既可以继续对话修改，也可以像传统工作流那样直接上手拖滑块。",
+              "声画物理对齐：同一个推理过程还能把音效严丝合缝卡到画面动作的节奏和物理撞击点上，并支持声音设计师二次精调。",
+              "一条管线通吃影视与游戏：OpenAI 用它直接把动画电影里的世界转成了可交互探索的 3D 游戏世界，省去了“电影建模一套、游戏重做一套”的重复劳动。"
+            ],
+            "comparison": [
+              {
+                "label": "与传统视频生成区别",
+                "value": "可编辑资产 vs 一次性像素",
+                "note": "彻底解决“局部不满意只能重新抽卡”痛点"
+              },
+              {
+                "label": "开放范围",
+                "value": "仅限 Voyager 合作机构",
+                "note": "暂未向独立个人开发者开放公测申请"
+              },
+              {
+                "label": "数据说明",
+                "value": "如 900 万网格单元等为自报",
+                "note": "需待更多外部伙伴独立复测"
+              }
+            ],
+            "takeaway": "这个案例其实和具身智能的 Sim-to-Real / 仿真资产生成高度相通：大模型真正的杀手锏不是“替代渲染器画像素”，而是**当 3D 引擎的总编剧和脚本工程师**，产出结构化、可修改、物理一致的交互环境。一旦此类能力开放，搭建多样化机器人仿真测试场景的成本将呈数量级下降。"
+          }
+        },
+        {
+          "id": "2026-12-29-openmoss-eta-rl-27b",
+          "date": "2026-12-28",
+          "category": "embodied",
+          "title": "OpenMOSS 开源 27B 机器人大脑 ETA-RL-27B：零人类示范 RL 训练，OOD 达 76%",
+          "summary": "采用 Apache 2.0 协议开源，靠端到端可验证强化学习（RLVR）训练而无需人类遥操作示范；438 任务 Full-Bench 达 79.27%，并揭示“把指令写清楚”能暴涨 11.49 个百分点。",
+          "metrics": [
+            "Apache 2.0 开源",
+            "Full-Bench 79.27%",
+            "去歧义指令 +11.49 pp"
+          ],
+          "tags": [
+            "OpenMOSS",
+            "ETA-RL-27B",
+            "RLVR",
+            "开源权重",
+            "Robot-Use Agent"
+          ],
+          "sources": [
+            {
+              "title": "Hugging Face: OpenMOSS-Team/ETA-RL-27B",
+              "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B"
+            },
+            {
+              "title": "Physical AI News (Dec 28, 2026): OpenMOSS ETA-RL-27B analysis",
+              "url": "https://note.com/yasuhitoo/n/nff94eff13e58?hl=en"
+            },
+            {
+              "title": "Humanoid Mega Hub: OpenMOSS 27B robot brain",
+              "url": "https://www.humanoidmegahub.com/news/openmoss-trained-a-27b-robot-brain"
+            }
+          ],
+          "detail": {
+            "tldr": "OpenMOSS 团队正式开源了 **ETA-RL-27B** 权重（Apache 2.0 可商用）及配套 OpenETA-RL 训练/真机框架。它最大的狠活在于：**全程没用人类遥操作示范数据**，纯靠可验证强化学习（RLVR）自己试错练出来，就在 438 个多仿真器任务里拿到 79.27% 成功率。",
+            "background": "过去想训一个能看懂多路相机图、深度和自身姿态的 27B 级具身大模型，往往要烧掉成百上千小时昂贵的人类遥操作数据。如果能绕开人类示范、只靠仿真环境自动判对错（RLVR）把策略练出来，数据扩展性就会打开完全不同的天花板。",
+            "highlights": [
+              "端到端可验证强化学习（RLVR）：好比打电子游戏不用看攻略录像，系统直接给你明确的“过关/失败”判分器，模型根据多视角图像、深度图和本体关节状态不断试错迭代，自己摸索出厨房操作、双臂协作等复杂策略。",
+              "跨基准战绩非常扎实：在 438 任务的 Full-Bench 仿真测试（2,190 次尝试中成功 1,736 次）拿到 **79.27%**；在分布外（OOD）的 VLABench 拿到 **76.00%**，在标准 LIBERO-Std 拿到 **86.92%**。",
+              "极其值得记下的“提示词工程”发现：在**不给模型看评分标准**的公平条件下，同一套权重执行“原始口语指令”成功率只有 **68.24%**，而把指令改写成“消除歧义、把完成条件说清楚”后直接飙到 **79.73%（+11.49 个百分点）**！"
+            ],
+            "comparison": [
+              {
+                "label": "Full-Bench (438 任务)",
+                "value": "79.27% (1,736/2,190)",
+                "note": "涵盖厨房与双臂操作等 6 类仿真评测"
+              },
+              {
+                "label": "OOD VLABench / LIBERO-Std",
+                "value": "76.00% / 86.92%",
+                "note": "零人类示范下仍具备强泛化力"
+              },
+              {
+                "label": "指令去歧义消融",
+                "value": "68.24% → 79.73%",
+                "note": "单靠减少指令歧义就拉升 11.49 pp"
+              }
+            ],
+            "takeaway": "这是本周与你关注的 Robot-Use Agent / OpenETA 生态最直接相关的重磅开源（权重、训练、评测与真机运行时组件齐备，Apache 2.0）。目前核心成绩仍主要来自虚拟仿真环境，下一步值得重点观察它在真实光照和物体偏移下的表现；另外，“把目标条件明确讲清能白捡 11.5 分”这个结论，你今天就能直接用到自己的机器人 Prompt 上。"
+          }
+        },
+        {
+          "id": "2026-12-29-mv-jepa",
+          "date": "2026-12-28",
+          "category": "embodied",
+          "title": "MV-JEPA：用跨视角潜空间预测攻克“换个机位就抓瞎”，错位规划 1.2%→28.6%",
+          "summary": "针对当前画面与目标图机位/背景不一致时世界模型规划暴跌的痛点，MV-JEPA 提出单视角动作预测匹配全视角下一状态潜表征，在 18 组对照中全胜。",
+          "metrics": [
+            "错位规划 1.2% → 28.6%",
+            "追平同视角 27.4%",
+            "18/18 组合全胜"
+          ],
+          "tags": [
+            "JEPA",
+            "世界模型",
+            "跨视角",
+            "潜空间规划",
+            "LeWorldModel"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.39254 — MV-JEPA: A World Model for Planning across Observation Conditions",
+              "url": "https://arxiv.org/abs/2612.39254"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.39254v1/envs.png",
+                "caption": "MV-JEPA 评测环境：测试当前观测与目标图在不同机位/背景下的规划鲁棒性"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.39254v1/architecture.png",
+                "caption": "MV-JEPA 核心机制：单视角动作预测同时对齐所有同步视角的下一潜状态"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "给机器人看一张“别人角度拍的目标照片”，现有 JEPA 世界模型哪怕训练时见过这两个机位，到了规划阶段也直接崩盘（成功率仅 1.2%）。MV-JEPA 只改了一个极巧妙的跨视角预测损失，就把错位规划成功率拉高到 **28.6%**，甚至比同视角规划（27.4%）还高一点。",
+            "background": "目标条件规划（goal-conditioned planning）常要求机器人把环境变成“目标图里的样子”。但在真实场景里，目标图很可能是另一台相机、甚至不同背景拍的。如果世界模型的潜空间（latent space）把“相机角度”和“物体真实物理状态”混在一起，它就没法判断“我现在的动作有没有离目标更近”。",
+            "highlights": [
+              "核心技巧是“以一猜全”（Cross-View Prediction）：训练时拿到同一条轨迹的多视角同步视频，每次只给模型**单个视角**加上动作，却要求它预测的下一刻潜表征同时去对齐**所有视角**的下一状态特征。",
+              "数学分解非常优雅：作者证明这个预测损失可以精确拆成两项——①“共识预测项”（预测环境真实发生了什么物理变化）和 ②“成对对齐项”（强迫不同机位看到同一世界状态时落在潜空间的同一个位置）。打个比方，就像不管从正面还是侧面拍一只杯子，模型都学会把“杯子在哪”抽象成同一个坐标概念。",
+              "推理时依然极简：虽然训练用了配对多视角，但真正上机规划时**只需要 1 张当前视角图 + 1 张目标图**，没有任何额外多相机开销。"
+            ],
+            "comparison": [
+              {
+                "label": "错位观测规划（均值）",
+                "value": "28.6%",
+                "note": "对比原版 LeWorldModel 仅 1.2%、无跨视角基线仅 0.6%"
+              },
+              {
+                "label": "同视角规划（均值）",
+                "value": "27.4%",
+                "note": "跨视角不变性几乎实现“零损耗”"
+              },
+              {
+                "label": "稳定性覆盖",
+                "value": "18 / 18 组合全胜",
+                "note": "横跨 3 个仿真环境、多种模型容量与随机种子"
+              }
+            ],
+            "takeaway": "这是本周 JEPA / 世界模型赛道里最干净、最直觉的一篇“小而美”工作。如果你在做机器人视觉目标导航/操作或 LeWorldModel / V-JEPA 类表征学习，经常被“换机位、换光照就掉点”折磨，MV-JEPA 这种“训练配对、推理单视角”的跨视角对齐损失非常容易插进现有管线，几乎不增加部署成本。"
+          }
+        },
+        {
+          "id": "2026-12-29-ubtech-5000th",
+          "date": "2026-12-28",
+          "category": "robotics",
+          "title": "优必选第 5,000 台工业人形下线（Walker S3），一年扩产 4,000 台",
+          "summary": "12 月 26 日柳州工厂达成 5,000 台累计下线里程碑（距第 1,000 台整一年）；新款 Walker S3 减重至 59.3 kg、线束减 66%、支持 30 秒换电，但口径含轮式 Cruzr。",
+          "metrics": [
+            "累计下线 5,000 台",
+            "Walker S3 59.3 kg",
+            "30s 换电 / 8h 周期"
+          ],
+          "tags": [
+            "优必选",
+            "UBTECH",
+            "Walker S3",
+            "量产",
+            "工业人形"
+          ],
+          "sources": [
+            {
+              "title": "Humanoids Daily: UBTECH Builds Its 5,000th Industrial Humanoid, a Year After Its 1,000th",
+              "url": "https://www.humanoidsdaily.com/news/ubtech-5000th-industrial-humanoid-robot"
+            },
+            {
+              "title": "Physical AI News (Dec 28, 2026): UBTECH 5,000 units milestone",
+              "url": "https://note.com/yasuhitoo/n/nff94eff13e58?hl=en"
+            }
+          ],
+          "detail": {
+            "tldr": "优必选（UBTECH）在柳州工厂正式下线第 5,000 台工业人形机器人——一台全新的 Walker S3，距离 2025 年 12 月 26 日第 1,000 台 Walker S2 下线刚好整整一年，相当于过去 12 个月平均每月产出约 330 台。",
+            "background": "2026 年是人形机器人从“实验室手搓原型”转向“汽车级总装制造”的关键一年。优必选今年 9 月启用了设计年产能超 10,000 台（峰值约 1,500 台/月）的柳州新厂，此次仪式现场展示了数十台 Walker S3 自主开箱走出的画面。",
+            "highlights": [
+              "Walker S3 硬件明显向“好造耐用”进化：整机重量压到 **59.3 kg**（比上一代轻 14.29%），螺丝数量减半，线束减少 **66%**，总装复杂度下降 **40%**，官方宣称单任务周期最长可运行 8 小时并支持 30 秒快速换电（算力 2,070 TOPS）。",
+              "“用机器人造机器人”成常规动作：优必选在宣传片里专门强调了柳州工厂产线上已有机器人搬运料箱参与生产流程，体现供应链降本逻辑。",
+              "理性看统计口径：需注意这 5,000 台是**累计下线数（built）**，且合并计算了双足 Walker S 系列与轮式 **Cruzr S2 / Cruzr Y1**，优必选未公布各型号拆分，也未披露实际交付并正在客户工厂上岗的台数。作为参考，Counterpoint 估计其 Q3 全球人形出货份额已从 H1 的 4.4% 跃升至 19.8%（含服务机 U1）。"
+            ],
+            "comparison": [
+              {
+                "label": "扩产节奏",
+                "value": "1,000 → 5,000 台（12 个月）",
+                "note": "新增约 4,000 台，年均约 330 台/月"
+              },
+              {
+                "label": "Walker S3 减重与集成",
+                "value": "59.3 kg / 线束 -66%",
+                "note": "总装复杂度 -40%，螺丝数量 -50%"
+              },
+              {
+                "label": "待核实指标",
+                "value": "未披露交付与在岗率",
+                "note": "下线≠进厂稳定产生经济效益"
+              }
+            ],
+            "takeaway": "把产量从 1,000 台拉到 5,000 台，说明国内人形的供应链与装配节拍确实跑通了“量产关”（尤其是线束减 66% 这种直接决定故障率的工程优化）。接下来 2027 年最该盯的指标不再是“下线第几千台”，而是“客户工厂单班搬运件数”和“需要人工干预扶一把的频率”。"
+          }
+        },
+        {
+          "id": "2026-12-29-emotiv-donut-bci",
+          "date": "2026-12-28",
+          "category": "robotics",
+          "title": "Emotiv 联手 Donut Robotics：CES 2027 现场首秀“意念脑控”人形机器人",
+          "summary": "无需手柄、摇杆或语音，操作员佩戴非侵入式 Emotiv EPOC X 脑电头环即可实时指挥东京 Donut Robotics 的 cinnamon 2 人形机器人，瞄准高噪声工地与助残场景。",
+          "metrics": [
+            "CES 2027 现场实演",
+            "零手柄/零语音",
+            "EPOC X EEG + cinnamon 2"
+          ],
+          "tags": [
+            "脑机接口",
+            "BCI",
+            "CES 2027",
+            "Donut Robotics",
+            "Emotiv"
+          ],
+          "sources": [
+            {
+              "title": "PR Newswire / Morningstar: Emotiv and Donut Robotics to Debut Brain-Controlled Humanoid Robot at CES 2027",
+              "url": "https://www.morningstar.com/news/pr-newswire/20261228sf27167/emotiv-and-donut-robotics-to-debut-brain-controlled-humanoid-robot-at-ces-2027"
+            }
+          ],
+          "detail": {
+            "tldr": "美国神经科技公司 Emotiv 与日本 Donut Robotics 于 12 月 28 日官宣合作，将在 2027 年 1 月 6–7 日 CES 现场演示“纯意念指挥人形机器人”——戴上脑电头环，不用说话也不用摸手柄，就能让 cinnamon 2 执行指令。",
+            "background": "当人形机器人走进嘈杂的工厂或工地，语音指令很容易被背景噪音淹没，而手柄/触屏又会占满工人的双手。双方提出用非侵入式脑机接口（BCI）补齐“免手免声”的人机交互入口。",
+            "highlights": [
+              "技术链路：操作员佩戴 Emotiv 的 **EPOC X** 可穿戴脑电（EEG）头环采集脑电信号，经机器学习把经过训练的“意图模式”实时解码为机器人控制指令，驱动 Donut Robotics 的 **cinnamon 2** 人形机器人。",
+              "近期落地与长期愿景：短期瞄准高噪声工地巡检与安防（cinnamon 2 已在日本大型工地试点），中期切入医疗看护与助残场景，让行动不便甚至卧床者通过远程人形机器人参与工作。",
+              "Donut Robotics 同期动作：本月刚宣布自研 AI 芯片 `donut Gamma` 并在硅谷开设首个美国办公室，显示其正在借 CES 2027 加速北美曝光。"
+            ],
+            "comparison": [
+              {
+                "label": "交互方式",
+                "value": "非侵入式 EEG（免手免声）",
+                "note": "对比语音易受噪声干扰、手柄占双手"
+              },
+              {
+                "label": "CES 演示时间",
+                "value": "2027-01-06 / 07 13:00 PT",
+                "note": "拉斯维加斯 Venetian Expo 50339 展位"
+              },
+              {
+                "label": "Emotiv 生态基础",
+                "value": "156 国 / 4,000+ 机构",
+                "note": "成熟消费/科研级 EEG 软硬件"
+              }
+            ],
+            "takeaway": "实话实说，非侵入式 EEG 的控制带宽和抗干扰能力目前只适合发“高层离散意图指令”（比如走向哪、执行哪套动作原语），不可能用来做高频灵巧手遥操作。但它与大模型/高层任务规划器结合作为“免手触发器”，在特种作业与无障碍助残领域确实有独特想象空间，值得看下周 CES 现场实测延迟与误触发率。"
+          }
+        },
+        {
+          "id": "2026-12-29-japan-nedo-physical-ai",
+          "date": "2026-12-28",
+          "category": "robotics",
+          "title": "日本内阁敲定 4.6 万亿日元物理 AI 投资计划；NEDO 选定 Sakana AI 研发世界模型",
+          "summary": "日本《成长战略执行计划》锁定 2030 年国内落地 35 万台 AI 机器人，并由产综研（AIST）建实景测试中心；同期 NEDO 选定 Sakana AI 承担可自我进化世界模型项目。",
+          "metrics": [
+            "5 年 4.6 万亿日元",
+            "2030 目标 35 万台",
+            "Sakana AI 中标世界模型"
+          ],
+          "tags": [
+            "日本",
+            "物理 AI",
+            "Sakana AI",
+            "NEDO",
+            "世界模型"
+          ],
+          "sources": [
+            {
+              "title": "Physical AI News (Dec 28, 2026): Japan Cabinet plan & NEDO selects Sakana AI",
+              "url": "https://note.com/yasuhitoo/n/nff94eff13e58?hl=en"
+            }
+          ],
+          "detail": {
+            "tldr": "面对老龄化与劳动力缺口，日本政府正式下重注：未来 5 年在“物理 AI”领域预计投入 4.6 万亿日元官民资金，目标 2030 年在制造、物流、零售、建筑等领域落地 **35 万台** AI 机器人；同时 NEDO 选中当红初创 **Sakana AI** 来攻关从真实数据学习物体运动的世界模型。",
+            "background": "日本内阁 12 月 25 日通过了覆盖 17 个战略领域、总规模约 160 万亿日元的《日本成长战略执行计划》，物理 AI 成为其中最核心的落地抓手之一。",
+            "highlights": [
+              "补贴与数据飞轮挂钩：计划不只是给企业发钱买机器人，更强调“现场采数据反哺模型迭代”——引入机器人的企业收集的一线作业数据将被用于持续提升模型性能，并由日本产业技术综合研究所（AIST）牵头建设模拟真实职场的安全与性能验证枢纽。",
+              "NEDO 点将 Sakana AI：在“让 AI 自主改进模型与智能体”的国家项目中，NEDO 从 5 家竞标者里选中 Sakana AI。后者将从预训练阶段起步，同步研发面向 Agent 的语言模型和**从真实数据学习物体运动与规律的世界模型**，并与自家 `Sakana Sawara` 模型系列协同，公开评测基准与论文。",
+              "同步动向：中国工信部亦在本周全国工作会议上将人形机器人与具身智能列为 2027 年“揭榜挂帅”重点技术攻关任务；日本 Headwaters 也宣布基于 Azure 为美蓓亚三美（MinebeaMitsumi）22 关节三轴指尖力控手搭建 VLA 云端学习环境，准备亮相 CES 2027。"
+            ],
+            "comparison": [
+              {
+                "label": "日本 5 年投资（物理 AI）",
+                "value": "4.6 万亿日元",
+                "note": "占 17 大战略领域总盘子 160 万亿日元的一部分"
+              },
+              {
+                "label": "2030 年落地目标",
+                "value": "350,000 台 AI 机器人",
+                "note": "覆盖制造、物流、零售、建筑等行业"
+              },
+              {
+                "label": "NEDO 世界模型中标方",
+                "value": "Sakana AI（5 选 1）",
+                "note": "先在小中规模验证自进化方法，再放大至大模型"
+              }
+            ],
+            "takeaway": "全球具身竞争已经从“公司比 demo”上升为“国家级基建 + 数据共享机制”竞赛。日本把补贴和现场失败数据回流绑定、并押注 Sakana AI 的演化式世界模型路线，思路非常务实；后续可重点关注 Sakana AI 即将公开的世界模型评测基准和 AIST 的工业安全验证标准。"
+          }
+        },
+        {
+          "id": "2026-12-29-equikey-oneshot",
+          "date": "2026-12-28",
+          "category": "papers",
+          "title": "EquiKey：冻结 VLA 权重只学“1 条示范”，真机新任务成功率从 18.3% 飙至 73.3%",
+          "summary": "浙大与港大等团队提出 SE(3) 等变关键位姿预测器 EquiKey，用单条示范提取稀疏三维几何目标来引导冻结的 VLA 输出连续动作，RoboTwin 2.0 领先最强基线 42–45 pp。",
+          "metrics": [
+            "真机 1-shot 73.3%",
+            "RoboTwin 领先 +44.6 pp",
+            "冻结 VLA 不改权重"
+          ],
+          "tags": [
+            "重点论文",
+            "VLA",
+            "One-Shot",
+            "SE(3)等变",
+            "几何引导"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40587 — EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation",
+              "url": "https://arxiv.org/abs/2612.40587"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40587v1/pics/overview.png",
+                "caption": "EquiKey 分层框架：SE(3) 等变关键位姿引导冻结 VLA 完成单示范新任务适配"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40587v1/pics/method.png",
+                "caption": "方法流程：从单条示范提取以物体为中心的稀疏关键位姿，时序调度给连续动作策略"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "想教一个通用 VLA 做一件全新任务（比如倒水、插积木关抽屉），过去往往要录几十上百条示范再微调。浙大/港大团队的 **EquiKey** 只看 **1 条示范**、**不动 VLA 权重**，就把真机新任务成功率从最强基线的 18.3% 拉升到了 **73.3%**。",
+            "background": "预训练 VLA 虽然认识常见物体、也学会了不少基本抓取动作，但面对新任务只给 1 条示范时，它最容易卡在“不知道末端执行器在三维空间里具体该以什么角度、停在物体的哪个位置”。直接微调 VLA 权重不仅慢，1 条数据还会把模型训过拟合。",
+            "highlights": [
+              "把任务拆成“几何路标”+“肌肉记忆”：EquiKey（物体中心 SE(3) 等变关键位姿预测器）专门负责看一眼新任务那 1 条示范，抽出几个**最关键的三维路标位姿**（比如倒水前壶嘴该悬在杯口上方哪个角度）。所谓 **SE(3) 等变**，说人话就是“物体往左挪、歪着放，路标也自动跟着平移旋转，不用重新学一遍”。",
+              "冻结底座只换路标：执行时，高层按顺序把这些稀疏几何路标喂给**完全冻结的预训练 EQUIKEY-VLA**，由它看着最新相机画面把两个路标之间的连续平滑动作补出来。",
+              "小数据暴打重微调：在真机 3 个新任务（玩偶进盒、积木放抽屉并关上、水壶倒水进杯，各测 20 次共 60 次）上，1-shot 成功 **44/60（73.3%）**，对比最强现有基线只有 **18.3%**。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboTwin 2.0 Easy / Hard",
+                "value": "77.1% / 76.9%",
+                "note": "较最强 VLA 基线分别暴涨 +42.5% / +44.6%"
+              },
+              {
+                "label": "较最强 1-shot 适配基线",
+                "value": "+26.5% / +33.6%",
+                "note": "几何等变归纳偏置带来显著空间泛化"
+              },
+              {
+                "label": "真机 Task-OOD (1-shot)",
+                "value": "73.3% (44/60)",
+                "note": "最强对比基线仅为 18.3%"
+              }
+            ],
+            "takeaway": "这是本周与昨天 `GRAM` 遥相呼应的又一篇“几何派胜利”：VLA 的语义和手眼协调已经很强了，缺的往往是精准的 3D 关键位姿接口。对于你的 GR00T 操作任务或快速新任务适配需求，完全可以借鉴“冻结策略 + 轻量物体中心关键点引导器”的思路，极大减少现场录示范的工作量。"
+          }
+        },
+        {
+          "id": "2026-12-29-embodiedperf-thor",
+          "date": "2026-12-28",
+          "category": "papers",
+          "title": "EmbodiedPerf：揭示共享 GPU 算力打架真相，靠优先级调度把人形落地成功率从 56% 救回 94%",
+          "summary": "哥大/GT/哈佛联合发布具身系统评测基准 EmbodiedPerf 及运行时 Policy Backbone，在 Jetson Thor 上把控制 P99 延迟砍掉 5.8×，人形抗 300N 冲击落地从 28/50 提升至 47/50。",
+          "metrics": [
+            "Jetson Thor P99 降 5.8×",
+            "人形落地 56% → 94%",
+            "能耗预测误差 ≤3.1%"
+          ],
+          "tags": [
+            "重点论文",
+            "边缘算力",
+            "Jetson Thor",
+            "人形控制",
+            "系统优化"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.40954 — From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+              "url": "https://arxiv.org/abs/2612.40954"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.40954v1/fig01.png",
+                "caption": "EmbodiedPerf 系统全景：打通高层策略、底层控制与边缘 GPU 协同干扰评测"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.40954v1/figures/fig07a.jpg",
+                "caption": "共享 GPU 下的协同执行干扰与 Policy Backbone 优先级调度效果对比"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "很多人以为机器人摔跤是因为控制算法不够强，哥大/GT/哈佛联手用 **EmbodiedPerf** 狠狠打了脸：同一套人形平衡控制器，单跑时落地成功率 88%（44/50），但只要和高层规划策略挤在同一块 **Jetson Thor** 上跑，算力抢占导致延迟飙升，成功率直接腰斩到 **56%（28/50）**；加上他们的新调度器 **Policy Backbone** 后，立刻拉回到 **94%（47/50）**！",
+            "background": "以前具身论文汇报效率，大多只测“单个模型前向推理多少毫秒”，完全忽略了真实机器人的致命现实：一块有限的机载芯片（如 Jetson Orin / Thor）必须**同时**跑沉重的高层规划/VLA 和毫秒级的高频全身平衡控制。两者在 GPU 上互相抢队列、打断缓存，延迟抖动（P99 尾延迟）直接决定机器人是站稳还是拍在地上。",
+            "highlights": [
+              "统一的系统级评测契约：EmbodiedPerf 覆盖桌面操作、全身控制以及多策略并发干扰（co-execution），同时对齐测量“单次推理耗时、任务总延迟、整机能耗”和“最终任务成功率”，拒绝脱离结果空谈 FPS。",
+              "精准性能预测模型：打通算子级到任务级成本，把 4 种系统优化的效果建模出来，任务延迟预测误差控制在 **11.2%** 以内、能耗误差控制在 **3.1%** 以内。",
+              "Policy Backbone 运行时调度：说人话就是给 GPU 队列装个“救护车优先通行灯”——把决定生死的高频姿态控制放到绝对高优先级通道，压住高层规划的瞬时抢占。结果在不改一行控制器权重的情况下，P99 控制响应延迟在 Jetson Thor 上直降 **5.8×**（H100 降 3.0×，Jetson Orin 降 2.8×）。"
+            ],
+            "comparison": [
+              {
+                "label": "P99 控制延迟降幅",
+                "value": "5.8× (Thor) / 3.0× (H100) / 2.8× (Orin)",
+                "note": "对比同后端无协调并发执行"
+              },
+              {
+                "label": "人形 300N 冲击落地",
+                "value": "28/50 (56%) → 47/50 (94%)",
+                "note": "单跑控制器基线为 44/50 (88%)"
+              },
+              {
+                "label": "延迟 / 能耗预测误差",
+                "value": "≤11.2% / ≤3.1%",
+                "note": "可直接用于真机上线前算力排布估算"
+              }
+            ],
+            "takeaway": "这是做 Unitree G1、双臂真机部署或 Fast-RUA 系统工程必看的一篇“救命论文”！它提醒所有开发者：当你把 VLM/RUA 和底层 WBC/平衡控制器塞进同一台工作站或 Jetson 机载电脑时，**千万别只盯着平均推理速度**，先测 P99 尾延迟和 GPU 争用。只要做好优先级调度隔离，不用重训模型就能白捡近 40 个百分点的真机抗冲击稳定性。"
+          }
+        }
+      ]
+    },
     {
       "issueNo": "11",
       "date": "2026-12-28",
