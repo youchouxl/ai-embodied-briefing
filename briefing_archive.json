@@ -2,7 +2,7 @@
   "siteTitle": "AI 与具身智能前沿简报站",
   "subtitle": "每日追踪大模型、开源生态、VLA、世界模型、人形机器人与 arXiv 前沿论文",
   "timezoneNote": "北京时间上午 8:00 日报 / 周一上午 9:00 周报（对应美东 EST 19:00 / 周日 20:00）",
-  "lastUpdated": "2026-12-31 08:40 CST（美东 12-30 19:40）",
+  "lastUpdated": "2027-01-01 08:15 CST（美东 12-31 19:15）",
   "categories": [
     {
       "id": "all",
@@ -708,6 +708,736 @@
     }
   ],
   "daily": [
+    {
+      "issueNo": "15",
+      "date": "2027-01-01",
+      "displayDate": "2027 年 1 月 1 日",
+      "weekday": "周五 · 北京时间早间档",
+      "window": "覆盖美东时间 2026 年 12 月 30 日晚至 31 日晚（北京时间 2027 年 1 月 1 日早间档；聚焦 12 月 31 日 Grok 5 Beta、Tesla Optimus Gen 3、RoboColiseum II、Pantheon 机器人大爆发报告、美国五部门加密安全预警及 arXiv cs.RO 12 月 31 日 129 篇新论文精选）",
+      "headline": "Grok 5 Beta 带着 1.8T 循环架构与 TeslaBench 85.3% 登场；特斯拉亮出零遥操作 Optimus Gen 3；QMimic 让单卡 RTX 5090 十分钟教会 Unitree G1 近 13 万条动作",
+      "summary": "2027 年元旦早间档迎来年末最强爆发：通用模型侧，SpaceX Super Intelligence 正式开放 Grok 5 Beta（1.8T 循环 Transformer、22 万张 GPU 练 11 天、API 半价），专门打穿 Tesla/Optimus 嵌入式固件评测 TeslaBench（85.3%）；美国五大联邦机构联合警告 AI 已可低成本攻破 DSA/旧版 DH/配对 ECC。具身与人形产业侧，特斯拉公布 159 秒 Optimus Gen 3 无遥操作演示（1v1 踢球、双人抬沙发、自救捡球）并启动弗里蒙特产线；RoboColiseum II 同步亮相 OpenAI GPT-Ada 评测并增设世界模型与价值模型赛道；Pantheon 发布深度报告论证代码框架内的通用大模型正全面碾压传统专用策略。arXiv 12 月 31 日 cs.RO 更是神仙打架：ETH 的 QMimic 用纯无模型离策略 RL 仅花 10 分钟单卡训练 Unitree G1 掌握 129,514 条动作；Dobot Robotics 零外部机器人预训练+Roll-JEPA 实现全身操作 0 摔倒；WeaveWAM 仅用公开数据练出 31B 因果世界动作模型；Second Nature 与 RoboMurphy 分别刷新 RUA 的习惯蒸馏提速（15×）与连锁物理陷阱闭环评测。",
+      "items": [
+        {
+          "id": "2027-01-01-grok-5-beta",
+          "date": "2026-12-31",
+          "category": "llm",
+          "title": "SpaceX Super Intelligence 发布 Grok 5 Beta：1.8T 循环 Transformer、22 万张 GPU 练 11 天，TeslaBench 85.3% 领跑",
+          "summary": "专为硬核工程、芯片、航天与 Optimus 固件打造的 1.8T 循环架构模型；100T tokens 预训练，推理吞吐较前代翻 5 倍，Beta 期间 API 半价（输入 $1 / 输出 $3 每百万 tokens）。",
+          "metrics": [
+            "TeslaBench 85.3%（第一）",
+            "AA 智能指数 60（前代 34）",
+            "单卡吞吐 5× / Beta API 半价"
+          ],
+          "tags": [
+            "Grok 5",
+            "SpaceXSI",
+            "循环Transformer",
+            "TeslaBench",
+            "闭源API"
+          ],
+          "sources": [
+            {
+              "title": "SpaceX Super Intelligence: Introducing Grok 5",
+              "url": "https://spacexsi.com/news/grok-5"
+            },
+            {
+              "title": "Unite.AI: SpaceX Super Intelligence Debuts Grok 5 Beta With 50% API Discount",
+              "url": "https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/"
+            },
+            {
+              "title": "9to5Mac: Grok 5 beta launches with faster replies in Grok Bot",
+              "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/"
+            }
+          ],
+          "detail": {
+            "tldr": "2026 年最后一天，SpaceX Super Intelligence 正式开放 Grok 5 Beta。它不是单纯刷文科题的聊天机器人，而是专为航天飞控、芯片设计以及特斯拉汽车/Optimus 嵌入式固件打造的 1.8T 循环 Transformer，目前面向 Ultra 订阅用户和获批开发者开放，Beta 期间 API 直接打对折。",
+            "background": "过去大模型在通用编码和问答上很强，但一碰到真实世界物理工程——比如要同时跑在多个微控制器上、遵守 CAN/UDS/Ethernet 协议并过实时仿真测试的代码——往往顾头不顾尾。与此同时，传统扩参路线越来越贵，单靠堆叠层数会导致推理延迟和显存爆炸。",
+            "highlights": [
+              "**架构与算力猛料**：Grok 5 采用 **1.8 万亿参数循环 Transformer（Looped Transformer）**——通俗讲就是让同一批神经层在每个 token 上多“转几圈”，不用把模型体积翻倍也能做更深度的推理。它用全新 C++ 训练栈在 **22 万张 NVIDIA GPU** 上仅跑 **11 天**练完 **100T tokens**，机柜针对 **GB300 NVL72** 深度排程，中位功耗跑满额定的 **86%**。",
+              "**强化学习与推理重写**：团队重写了 RL 栈，把循环架构和长链 RL 结合（修正了有效深度变深带来的梯度方差过高问题），在 20 多个 SpaceX 与 Tesla 真实工程团队构建的仿真环境里跑了**数千万条轨迹**（单条可达百万 tokens）。推理端用纯 CUDA 与内联 PTX 手写算子，不依赖外部通讯库，单卡吞吐较 Grok 4.7 暴涨 **5 倍**，Grok Bot 首字响应提速约 **60%**。",
+              "**工程与成本表现**：官方展示它用 29,000 个 Agent 协作重建了 45,000 多栋曼哈顿建筑（含可乘坐地铁），还写出了 1 万行 Python 渲染星舰 33 台发动机羽流。标准价输入 **$2/M**、输出 **$6/M**、缓存 **$0.2/M**，Beta 期间 **50% 折扣**（即 $1/$3 每百万 tokens），Ultra 网页版月费 **$200**。"
+            ],
+            "comparison": [
+              {
+                "label": "TeslaBench（车+Optimus固件）",
+                "value": "85.3%（第一）",
+                "note": "领先 Opus 5.6 (82.7%)、GPT-6.3 Astra (82.0%)、Gemini 4 Neon (81.0%) 与 Grok 4.7 (68.9%)"
+              },
+              {
+                "label": "SpaceX GNC 航天制导",
+                "value": "94.8%（High）",
+                "note": "平均 122k tokens，远超 Grok 4.7 High (33.1% @ 191k tokens)"
+              },
+              {
+                "label": "AA 智能指数 v5.1.1",
+                "value": "60（前代 34）",
+                "note": "高于 Gemini 4 Neon (59)，略低于 GPT-6.3 Astra (61) 与 Claude Opus 5.6 (65)"
+              },
+              {
+                "label": "通用短板（HLE / CodeBench）",
+                "value": "60.2% / 67.5%",
+                "note": "HLE-Diamond 落后 Opus 5.6 (75.9%) 较多；CodeBench 4.1 微弱落后 Astra (67.7%)"
+              }
+            ],
+            "takeaway": "Grok 5 是一次典型的“物理工程垂直统治”发布：纯闭源 API，暂不开源权重。它的最大看点是循环 Transformer + RL 的工程落地以及极致的成本效率（AA Briefcase 单任务仅 $7.93，不到 Astra $17.58 的一半），对机器人底层控制器、仿真工具链与嵌入式 C++ 开发非常有参考价值；但纯推理题（HLE-Diamond）仍明显落后 Anthropic，实际跨代码库泛化能力还需开发者在 Beta 中实测。"
+          }
+        },
+        {
+          "id": "2027-01-01-us-ai-crypto-advisory",
+          "date": "2026-12-31",
+          "category": "llm",
+          "title": "美国五部门联合紧急预警：AI 已能低成本攻破 DSA、旧版 DH 与配对 ECC，催促加速迁移 PQC",
+          "summary": "ODNI、ONCD、NSA、CISA、NIST 联合发布公告：前沿 AI 实验室已展示低算力从公钥反推私钥的数学攻击，NIST 明确要求 2027 年底前停用 <384 位 ECC。",
+          "metrics": [
+            "3 类算法高危（含配对 ECC）",
+            "2027-12-31 停用 <384 位 ECC",
+            "2028-12-31 弃用量子易危算法"
+          ],
+          "tags": [
+            "AI安全",
+            "密码学",
+            "NIST",
+            "后量子加密",
+            "政策合规"
+          ],
+          "sources": [
+            {
+              "title": "Cybersecurity Dive: Federal agencies urge abandoning older encryption algorithms that AI can crack",
+              "url": "https://www.cybersecuritydive.com/news/encryption-ai-vulnerable-algorithms-government-warning/886812/"
+            }
+          ],
+          "detail": {
+            "tldr": "12 月 31 日，美国 ODNI、ONCD、NSA、CISA 和 NIST 五大机构罕见联合发声：AI 不再只是“帮黑客写钓鱼邮件”，前沿 AI 实验室已经演示了用极低算力从公钥直接反推出私钥的数学攻击。官方敦促所有机构立刻清查并停用三类老旧加密算法，加速向后量子密码（PQC）迁移。",
+            "background": "过去大家觉得“破解非对称加密”得等强大量子计算机问世（还要好几年），所以很多旧系统、区块链和嵌入式设备一直在安心使用旧版签名或密钥交换算法。但 AI 在数学证明和算法漏洞发现上的飞跃，直接把这个时间表提前到了当下。",
+            "highlights": [
+              "**点名三类已被 AI 演示低资源攻破的算法**：一是 **DSA**（数字签名算法），二是已弃用的旧版 **Diffie-Hellman（DH）** 密钥交换，三是 **配对型椭圆曲线加密（pairing-based ECC）**——后者被广泛用于以太坊等加密货币体系的零知识证明与签名。",
+              "**补充风险警示**：公告同时提醒，素域长度低于 **384 位**的普通椭圆曲线加密（ECC）同样面临上升风险，不能再被当作长期安全底座。",
+              "**NIST 明确倒计时**：把“迁移”从建议变成硬指标——**2027 年 12 月 31 日**后停止使用 <384 位 ECC；**2028 年 12 月 31 日**弃用更强 ECC 与 RSA 等量子易危算法；暂定 **2032 年 12 月 31 日**全面切断。"
+            ],
+            "comparison": [
+              {
+                "label": "高危点名算法",
+                "value": "DSA / 旧 DH / 配对 ECC",
+                "note": "已有 AI 实验室演示低算力公钥反推私钥"
+              },
+              {
+                "label": "<384 位 ECC 截止",
+                "value": "2027 年 12 月 31 日",
+                "note": "仅剩正好一年缓冲期"
+              },
+              {
+                "label": "RSA / 强 ECC 弃用",
+                "value": "2028 年 12 月 31 日",
+                "note": "暂定全面停用时间为 2032-12-31"
+              }
+            ],
+            "takeaway": "这是 2026 年底 AI 攻防格局质变的又一实证（接棒前两天 Gemini 4 安全漏洞与 RedAmon 开源渗透平台）。对于做机器人云端通讯、远程 OTA 固件签名或边缘设备鉴权的团队来说，现在就该盘点依赖库里的 DSA/旧 DH/弱 ECC，并在新项目中优先规划 NIST PQC 兼容路径。"
+          }
+        },
+        {
+          "id": "2027-01-01-nebius-token-factory-2026",
+          "date": "2026-12-31",
+          "category": "llm",
+          "title": "Nebius Token Factory 2026 年度复盘：开源权重流量占比从 31% 飙升至 78%，Agent 调用占 79%",
+          "summary": "披露一年来推理侧两大结构性拐点，以及用 Vera Rubin NVL72 跑 Kimi K3.1 Pro 在 AgentX 基准上的每兆瓦吞吐超越 GB200 NVL72。",
+          "metrics": [
+            "开源权重占比 31% → 78%",
+            "Agent Token 占比 ~20% → 79%",
+            "Vera Rubin 每兆瓦吞吐胜 GB200"
+          ],
+          "tags": [
+            "开源权重",
+            "推理基础设施",
+            "Nebius",
+            "Agent",
+            "Vera Rubin"
+          ],
+          "sources": [
+            {
+              "title": "Nebius Blog: 2026. The year of tokens — Open models and AI agents in 2026",
+              "url": "https://nebius.com/blog/posts/token-factory-2026"
+            }
+          ],
+          "detail": {
+            "tldr": "AI 推理平台 Nebius Token Factory 在 12 月 31 日发了篇很实在的年终工程复盘，直接甩出了 OpenRouter 上的两组关键趋势数字：这一年里，开源权重模型处理了近八成（78%）的 token，而 AI Agent 贡献了近八成（79%）的调用流量，推理优化的主战场彻底从“单轮聊天”切到了“低延迟多步 Agent”。",
+            "background": "当一个用户请求变成 Agent 的几十步连续调用（打开网页→筛选→点详情→查行李规定），每一步慢 1 秒，整件事就会变得没法用；而且 Agent 经常把同一段系统提示词和几十页代码反复发给模型，如果每次都重算一遍，GPU 算力就白白烧掉了。",
+            "highlights": [
+              "**两大流量拐点（引用 OpenRouter 数据）**：开源权重模型的 token 份额从 2025 年 12 月首周的 **31%** 暴涨至 2026 年 11 月末的 **78%**；同期来自 Agent 的 token 份额从约 **1/5（~20%）** 飙升至 **79%**。",
+              "**为 Agent 重塑推理栈的三板斧**：① **前缀缓存感知路由**：把请求精准路由到已经缓存了相同代码/指令前缀的 GPU 副本，减少重复读题；② **定制投机解码（SlimSpec）**：用客户真实推理日志训练小草稿模型，猜 Go/Python 下一行准得多；③ **MoNE 显存压缩**：向 vLLM 贡献 MoE 专家瘦身技术，腾出更多并发会话显存。",
+              "**新一代硬件实测**：12 月在 **NVIDIA Vera Rubin NVL72** 上采用 Prefill/Decode 分离部署 **Kimi K3.1 Pro**，在 SemiAnalysis AgentX 基准、同 P90 单用户速度下，**每兆瓦总吞吐超过 GB200 NVL72 参考成绩**。"
+            ],
+            "comparison": [
+              {
+                "label": "开源权重 Token 占比",
+                "value": "31% → 78%",
+                "note": "2025.12 首周 vs 2026.11 末（OpenRouter）"
+              },
+              {
+                "label": "Agent 调用 Token 占比",
+                "value": "~20% → 79%",
+                "note": "多步工具链成为绝对主力负载"
+              },
+              {
+                "label": "2027 核心评测指标",
+                "value": "每次修复总成本",
+                "note": "计入重试次数与所有调用后，按时通过测试的单次均价"
+              }
+            ],
+            "takeaway": "这篇文章非常点醒工程团队：以后别只盯着“每秒吐多少 token”，更该算“Agent 完成一个真任务（含重试）的总成本和时间”。无论是本地跑机器人规划大模型还是搭编码 Agent，前缀缓存 + 小草稿投机解码都是立竿见影的省钱加速手段。"
+          }
+        },
+        {
+          "id": "2027-01-01-dobot-lean-vl-flow",
+          "date": "2026-12-31",
+          "category": "embodied",
+          "title": "Dobot Robotics：0 小时外部机器人预训练，Qwen3.5-4B + Roll-JEPA 拿下 HumanoidDojo 40 任务 0 摔倒",
+          "summary": "仅靠头戴单目 RGB 与官方 50 条/任务演示（18.74 h，少于巨头 5,336 倍），在单张 B300 上练 56.3 h，Main-40 达 38.34% PS / 23.25% SR，超越 Fast-WAM 与 π0.5。",
+          "metrics": [
+            "0 h 外部机器人预训练",
+            "Main-40: 38.34% PS / 0 摔倒",
+            "1×B300 训练 56.3 h"
+          ],
+          "tags": [
+            "HumanoidDojo",
+            "Roll-JEPA",
+            "FlowMatching",
+            "全身操作",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.47654 — Dobot Robotics: Lean Vision-Language Flow Matching for Whole-Body Humanoid Loco-Manipulation",
+              "url": "https://arxiv.org/abs/2612.47654"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.47654v1/fig1_teaser.png",
+                "caption": "Dobot Robotics 仅用头戴单目 RGB 实现 180 秒全身人形操作，40 任务全部非零得分且 0/800 摔倒"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.47654v1/fig2_architecture.png",
+                "caption": "整体架构：Qwen3.5-4B 视觉语言骨干 + 14 层 OT-CFM DiT 动作块生成器 + 训练期专属 Roll-JEPA 辅助头"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "前沿人形机器人 VLA 动不动就喊“先在 10 万小时机器人数据上预训练”，小团队根本玩不起。Dobot Robotics 这篇论文反其道而行：完全不碰外部机器人预训练数据（0 小时），只拿通用 VLM（Qwen3.5-4B）加 18.74 小时官方演示，靠一套精巧的 Roll-JEPA 辅助训练和流匹配动作头，在 HumanoidDojo Main-40 评测里把 Fast-WAM 和 π0.5 都压在了身下，而且 800 局测试一次没摔。",
+            "background": "仅靠头部第一视角单目 RGB 摄像头（没有腕部相机，也没有特权位姿），让双足人形机器人同时维持平衡、双手伸展并用多指灵巧手连续作业 180 秒（50 Hz），难度极大。传统 VLA 严重依赖海量机器人预训练数据堆泛化，且推理时容易出现动作抖动或触觉无接触时漂移。",
+            "highlights": [
+              "**瘦身核心架构（4.84B 总参 / 629.9M 可训练）**：以通用 **Qwen3.5-4B** 为骨干（解冻 ViT + LoRA r=32 + 跨层融合），接一个 14 层 FP32 **OT-CFM Action-Chunk DiT**（最优传输条件流匹配动作块扩散 Transformer，d=768, H=32），一次平滑预测一整段动作块。",
+              "**仅训练期挂载、推理零开销的 Roll-JEPA**：给模型加上 **Roll-JEPA（4×8 BPTT + 双端动作锚定）** 与进度预测头（ProgressHead），逼着骨干网络在隐空间里预测未来几步的视觉演变，学会“动作导致什么物理后果”——**部署时直接卸掉，不增加一毫秒延迟**。另外设计的 `ContactGatedTacEncoder` 确保零接触时漂移严格为 0.0。",
+              "**部署稳定性三件套**：用 K=4 几何中值（geometric-medoid）的 8 步 Heun ODE 采样过滤极端离群动作，配 **SONIC 速率限制护栏（r=4.2/s）** 防止电机猛冲，再加严格历史环形缓冲区。"
+            ],
+            "comparison": [
+              {
+                "label": "Main-40（800 局 / 180 s）",
+                "value": "38.34% PS / 23.25% SR",
+                "note": "超越 Fast-WAM (38.1% PS) 与 π0.5 (36.0% PS / 21.5% SR)，工业场景达 46.12%"
+              },
+              {
+                "label": "摔倒率（核心安全指标）",
+                "value": "0 / 800（总计 0 / 1,432）",
+                "note": "40 个任务全部获得非零得分，完整解出 26/40 任务"
+              },
+              {
+                "label": "机器人数据与训练算力",
+                "value": "18.74 h / 1×B300 56.3 h",
+                "note": "相比 Xiaomi-Robotics-1 (>100,000 h) 少约 5,336 倍机器人小时"
+              },
+              {
+                "label": "Wuji-8 Tac-4 灵巧手触觉",
+                "value": "30.44% PS / 25.0% SR",
+                "note": "零接触漂移 0.00 pp"
+              }
+            ],
+            "takeaway": "这是对实验室和小团队极其友好的路线验证：**训练期 JEPA 辅助表征 + 通用 VLM + 精巧流匹配与采样护栏**，足以在少 3.7 个数量级的数据下干赢重型预训练方案。论文还特别量化了“模型汤（soup）合并直接掉点 -10.52 pp”等踩坑消融，非常值得做全身操作和 GR00T/VLA 微调的同学对照参考。"
+          }
+        },
+        {
+          "id": "2027-01-01-weavewam-causal-wam",
+          "date": "2026-12-31",
+          "category": "embodied",
+          "title": "WeaveWAM：只用公开人手视频与机器人数据练出 31B 因果世界动作模型，单张 RTX 5090 跑出 50 Hz",
+          "summary": "处理 60,000+ 小时第一视角视频构建四阶段数据引擎；非对称块因果注意力将视觉目标与动作动态解耦；RoboTwin 2.0 达 96.37%（榜首），真机双臂最高 90%。",
+          "metrics": [
+            "RoboTwin 2.0: 96.37%（榜首）",
+            "真机双臂 90% / 80%（RTX 5090）",
+            "37.8–50.0 actions/s（W4A16）"
+          ],
+          "tags": [
+            "WeaveWAM",
+            "世界动作模型",
+            "公开数据",
+            "第一视角视频",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.48085 — WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+              "url": "https://arxiv.org/abs/2612.48085"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.48085v1/overview.png",
+                "caption": "WeaveWAM 架构概览：稀疏视频骨干与紧凑动作专家通过非对称块因果注意力耦合"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.48085v1/data_pipeline.png",
+                "caption": "四阶段公开数据引擎：整合 60,000+ 小时第一视角人手视频与开源机器人日志"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "WeaveWAM 证明了想练出超强通用世界动作模型（WAM），不一定非得养一支昂贵的私有遥操作车队。团队只用开源/公开的人类第一视角视频（6 万+ 小时）和公开机器人数据，编织出一个 31B 参数的因果 WAM，在 RoboTwin 2.0 拿下 96.37% 历史最高，且量化到 W4A16 后在单张消费级 RTX 5090 上就能每秒吐出 37.8–50.0 个动作。",
+            "background": "把人类视频和机器人数据混在一起训练一直有三个大坑：① 人类头戴相机一直在晃，而机器人相机大多固定；② 人类用手有复杂关节，机器人多是两指夹爪，动作空间对不上；③ 传统世界动作模型每次动之前都要先“脑补一段未来视频”，延迟太高没法实时闭环。",
+            "highlights": [
+              "**非对称块因果注意力（解决延迟痛点）**：把模型分成“稀疏视频骨干”和“紧凑动作专家”，专门把**自生成的视觉目标**与**受动作约束的未来动态**拆开。通俗比喻就像先画一张“目标草图”挂在墙上重复看，中间每一步闭环微调时不用反复重新画完整视频，实现**稀疏目标复用 + 无视频闭环更新**。",
+              "**四阶段公开数据引擎**：清洗 **60,000+ 小时**公开第一视角视频，依次做相机跳变过滤、3D 手部-相机重建、VLM 审核的防事后诸葛亮（anti-hindsight）字幕与径向 tanh PRoPE，再把低幅人手运动桥接映射到夹爪，统一成可观测的末端执行器轨迹。",
+              "**消费级显卡实时部署**：不需要昂贵的 H100 集群推理，在 **W4A16** 量化下，**单张 RTX 5090** 即可驱动双臂真机达到 **37.8–50.0 actions/s**。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboTwin 2.0",
+                "value": "96.37%（所有基线第一）",
+                "note": "纯公开数据预训练+中训练"
+              },
+              {
+                "label": "RoboDojo（探索性评测）",
+                "value": "28.53% bare / 31.48% 轻量框架",
+                "note": "零私有遥操作数据表现"
+              },
+              {
+                "label": "真机双臂任务（RTX 5090）",
+                "value": "90.0% / 80.0%",
+                "note": "W4A16 推理速度 37.8–50.0 actions/s"
+              }
+            ],
+            "takeaway": "对于国内外预算有限的高校实验室而言，WeaveWAM 指明了一条极务实的路径：**数据上靠公开人手视频做强 3D 对齐清洗，架构上靠视觉目标复用避开每步生成视频的延迟**，最终能在一张 5090 上实时跑出 50 Hz 的双臂闭环控制。"
+          }
+        },
+        {
+          "id": "2027-01-01-robocoliseum-ii-gpt-ada",
+          "date": "2026-12-31",
+          "category": "embodied",
+          "title": "RoboColiseum II 正式亮相 OpenAI GPT-Ada 评测：50 任务四大新赛道，增设世界模型与价值模型榜",
+          "summary": "联合 Hugging Face、NVIDIA、清华、斯坦福等约 20 家机构发起，已吸引 250+ 战队；OpenAI 公布的 GPT-Ada 在无练习条件下拿到 58.4 分领跑。",
+          "metrics": [
+            "GPT-Ada 58.4（Open-RUA 零练习）",
+            "50 任务 / 4 新赛道 / 250+ 战队",
+            "新增世界模型 & 价值模型赛道"
+          ],
+          "tags": [
+            "RoboColiseum",
+            "GPT-Ada",
+            "Open-RUA",
+            "基准评测",
+            "世界模型"
+          ],
+          "sources": [
+            {
+              "title": "PR Newswire / Morningstar: RoboColiseum II Featured in OpenAI's Robotics Evaluation of GPT-Ada",
+              "url": "https://www.morningstar.com/news/pr-newswire/20261231cn27807/robocoliseum-ii-featured-in-openais-robotics-evaluation-of-gpt-ada"
+            },
+            {
+              "title": "RoboColiseum Official Site",
+              "url": "https://robocoliseum.ai/"
+            }
+          ],
+          "detail": {
+            "tldr": "具身智能统一擂台 RoboColiseum II 正式作为核心基准出现在 OpenAI 的 GPT-Ada 机器人评测中。第二赛季扩容到 50 个任务、四大新赛道，并首次为“世界模型”和“价值模型”单独开榜——标志着行业评测不再只看黑盒策略的最终成功率，而是开始拆分考核“能不能预测物理结果”和“能不能判断做到哪一步”。",
+            "background": "过去机器人基准碎片化严重，各家实验室挑自己擅长的固定任务拍演示视频，不同控制框架（harness）和是否有考前练习混在一起比，外部根本没法客观判断谁的底层模型更强。",
+            "highlights": [
+              "**豪华共建阵容与规模**：由 **Hugging Face、NVIDIA、清华大学、斯坦福大学**等约 **20 家机构**联合发起，目前已有 **250+ 支战队**注册。第二赛季覆盖 **50 个任务**，划分出四个硬核新赛道：灵巧操作、全身协调、精密操作、跨本体迁移。",
+              "**首次增设“世界模型”与“价值模型”赛道**：在原有的策略（Policies）与智能体（Agents）之外，新增 **World Models**（考察预测动作物理后果的能力）和 **Value Models**（考察进度判断、失败检测与恢复引导）。",
+              "**前沿模型同台成绩**：12 月 21 日 OpenAI Voyager 发布的成绩单显示，不同模型搭配不同框架拉开了明显代差——GPT-Ada 在无练习条件下依然压过带练习的定制框架 HexaShell。"
+            ],
+            "comparison": [
+              {
+                "label": "GPT-Ada（Open-RUA）",
+                "value": "58.4（无练习）",
+                "note": "目前公开榜单最高分"
+              },
+              {
+                "label": "HexaShell（GPT-6.2 Astra）",
+                "value": "54.1（含考前练习）",
+                "note": "定制框架方案，仍落后无练习 GPT-Ada"
+              },
+              {
+                "label": "Gemini 4 Neon（Agent2Act）",
+                "value": "24.4（无练习）",
+                "note": "明显低于 GPT-Ada 与 HexaShell"
+              },
+              {
+                "label": "Claude Fable 5.2 / Opus 5.5",
+                "value": "18.3 / 11.8（Agent2Act）",
+                "note": "同一 Agent2Act 框架下的横向对比"
+              }
+            ],
+            "takeaway": "把**世界模型**和**价值模型**独立设榜非常符合当下具身技术演进（比如今天 arXiv 也有论文专门测世界模型开环回放误差）。另外，同一榜单里 `Open-RUA` 和 `Agent2Act` 等框架差异极大，后续看分数时一定要把“模型本体”和“harness 框架 + 是否练习”分开看。"
+          }
+        },
+        {
+          "id": "2027-01-01-tesla-optimus-gen3",
+          "date": "2026-12-31",
+          "category": "robotics",
+          "title": "特斯拉发布 Optimus Gen 3：号称零遥操作全靠板载算力踢球搬沙发，弗里蒙特启动百万台级产线",
+          "summary": "发布 159 秒全自主演示视频（帕洛阿尔托草地 1v1 踢球、双机协作抬三人沙发、Optimus Academy 失手自救），未披露量化成功率和介入频次。",
+          "metrics": [
+            "159 秒全自主 / 零遥操作",
+            "弗里蒙特产线规划 100 万台/年",
+            "目标 2027 年底对外交付"
+          ],
+          "tags": [
+            "Tesla",
+            "Optimus Gen 3",
+            "人形机器人",
+            "无遥操作",
+            "量产"
+          ],
+          "sources": [
+            {
+              "title": "TMCnet: Optimus Gen 3 debuts as Tesla claims fully autonomous operation",
+              "url": "https://insight.tmcnet.com/insight/optimus-gen-3-debuts-as-tesla-claims-fully-autonomous-operation-c1d0f8"
+            },
+            {
+              "title": "BigGo Finance: Tesla Unveils Optimus Gen 3 With No Teleoperation",
+              "url": "https://finance.biggo.com/news/146fdfb2-58c1-4a66-a3d4-62cbfdb7ed7d"
+            }
+          ],
+          "detail": {
+            "tldr": "特斯拉在 12 月 31 日放出了一段 2 分 39 秒（159 秒）的 Optimus Gen 3 演示视频，最狠的一句话是“画面里所有动作都是全自主、无遥操作，完全靠机器人身上的摄像头和板载 AI 算力跑出来的”。外观更接近量产消费品，弗里蒙特工厂原 Model S/X 产线已启动改造。",
+            "background": "过去两年人形机器人发布会频频被质疑“背后有人戴 VR 遥操作”或“靠外部动捕相机开外挂”。就在前一天 1X 宣布砍掉 Neo 的远程专家模式后，特斯拉紧跟着在年末亮出“零遥操作+全板载”宣言，行业正式进入去遥操作比拼阶段。",
+            "highlights": [
+              "**四大演示名场面**：① 帕洛阿尔托总部外草坪，两台 Optimus 打 **1v1 足球**（甚至有穿裆过人动作）；② 办公室走廊及木屑覆盖的斜坡稳定行走；③ **两台机器人协作抬起一张蓝色三人沙发**；④ 在 **Optimus Academy（训练学院）** 里，接桌边滚落的红球失手后**自行调整姿态捡回恢复**，还有往货架摆柠檬/水瓶/果汁盒、往多孔板拧大螺栓等操作。",
+              "**外观与硬件迭代**：采用哑光黑四肢、香槟金/银色覆盖件、全包裹关节和光面面罩，**不再有裸露线束**（注：Forbes Japan 观察部分浇花洗碗镜头可能是早先黑白款旧机型）。",
+              "**产能与算力投入**：弗里蒙特原 Model S/X 产线已启动改造，设计年产能 **100 万台**；马斯克目标约一年后达到 **20,000 台/周** 并在 **2027 年底**对外交付（长期愿景定价 2–3 万美元，目前未开售）。计划内部训练机队 **1–2 万台**；Q3 财报披露 2026 年底 AI 训练算力目标 **400 MW**（Q2 曾斥资 $1.95B 采购 AI 硬件）。"
+            ],
+            "comparison": [
+              {
+                "label": "特斯拉 Optimus Gen 3",
+                "value": "零量化指标披露",
+                "note": "未给出任务速度、连续运行时长、成功率或人工介入频率"
+              },
+              {
+                "label": "对照：BMW Figure 02 试点",
+                "value": "1,250 h / >90,000 件",
+                "note": "10h×5d 班次实测，放置准确率目标 >99%"
+              },
+              {
+                "label": "产线与内部训练机队",
+                "value": "1M/年 / 10k–20k 台",
+                "note": "德州超级工厂远期目标 1,000 万台/年（建设中）"
+              }
+            ],
+            "takeaway": "动作流畅度和“失手自救”非常惊艳，结合今天同步发布的 Grok 5 在 TeslaBench（含 Optimus 固件）拿下 85.3%，特斯拉的软硬一体化闭环正在加速。但冷静来看，视频终究是精选剪辑，**没有像 BMW Figure 02 试点那样公布小时数、良率和介入率**，真要验证量产实用性还得看 2027 年工厂里的连续班次数据。"
+          }
+        },
+        {
+          "id": "2027-01-01-pantheon-robot-explosion",
+          "date": "2026-12-31",
+          "category": "robotics",
+          "title": "Pantheon 重磅报告《The Robot Explosion》：代码框架里的通用大模型在 RoboDojo-RC 冲至 92.5%，全面反超专用模型",
+          "summary": "同一模型 GPT-6.2 Astra 从工具调用（26%）放进 Codex 代码框架直接跃升至 92.5%；6 个月内任务耗时从 437 分钟压至 6.1 分钟，成本从 $212 降至 $4.95。",
+          "metrics": [
+            "RoboDojo-RC: 92.5% vs 31%",
+            "PhAIL DROID: 84.5% vs 70%",
+            "单任务成本 $212 → $4.95"
+          ],
+          "tags": [
+            "Pantheon",
+            "Coding Harness",
+            "通用大模型",
+            "产业预测",
+            "报告"
+          ],
+          "sources": [
+            {
+              "title": "Pantheon: The Robot Explosion (Dec 31, 2026)",
+              "url": "https://pantheon.inc/the-robot-explosion"
+            }
+          ],
+          "detail": {
+            "tldr": "Pantheon 在 12 月 31 日甩出了一篇火药味十足的年度重磅长文《机器人大爆发》。核心论点非常激进但数据扎实：**别低估通用大模型接管机器人的速度**。只要把前沿大模型放进 Codex / Claude Code 这类编程智能体框架（Coding Harness）里，它们在零样本真机基准上只用了半年就从 1% 飙到 92.5%，几乎把传统专用 VLA 和世界模型摁在地上摩擦。",
+            "background": "机器人学术界过去习惯“一个任务采几百条演示微调一个策略”，模型一旦换个物体位置就傻眼，而且很少有可靠的失败恢复机制。反观大模型虽然延迟高一点、API 贵一点，但推理、空间定位和代码编写能力正以惊人的指数级速度复利增长。",
+            "highlights": [
+              "**惊人的“框架效应（Harness Effect）”**：同样是 **GPT-6.2 Astra**，在 RoboDojo-RC Tier 1 上只用直接工具调用只能完成 **26%**；一旦放进 **Codex 代码框架**（允许它自己缩放图像、写控制小工具、规划和纠错），成功率瞬间暴涨到 **92.5%**！Anthropic 的 **Fable 5.2** 也从 **25%** 跳到 **72%**（Claude Code）。同期最强专用机器人世界模型 Dream-1 只有 **27%**（最佳机器人模型线 31%）。",
+              "**“又慢又贵”的借口正在崩塌**：五个月内，RoboDojo-RC 单任务完成耗时从 **437 分钟压到 6.1 分钟**，API 成本从 **$212 压到 $4.95**。更绝的是“大模型当机器人工程师”模式：Claude Opus 5.6 看一段参考视频后直接写出一份纯像素控制脚本，之后折毛巾**推理成本归零（$0/条）**；而高速电脑操控模型 Skydive 已经能实时守门（扑救 **53/62** 球，**85.5%**）。",
+              "**经济落地三阶段预测**：① **替代（Substitution）**——最快但阻力最大（加州 SB 951 已要求 2027 年 1 月 1 日起披露 AI 裁员，工会强力反弹）；② **增强（Augmentation）**——保留人力提高上限；③ **机器人原生工厂（Robot-Native Production）**——从头建厂由机器人完成 99% 劳动。"
+            ],
+            "comparison": [
+              {
+                "label": "RoboDojo-RC Tier 1",
+                "value": "92.5% vs 31%",
+                "note": "Codex (GPT-6.2 Astra) 碾压专用机器人模型线"
+              },
+              {
+                "label": "PhAIL DROID（289 日常任务）",
+                "value": "84.5% vs 70%",
+                "note": "GPT-6.3 Astra 零样本逼近人类遥操作 (95%)"
+              },
+              {
+                "label": "时间与成本压缩（5 个月）",
+                "value": "6.1 min / $4.95",
+                "note": "此前为 437 min / $212；同能力价格每年跌约 13×"
+              }
+            ],
+            "takeaway": "这篇长文是理解 2027 年具身智能路线之争的必读材料。它没有否认底层高频运动控制器的价值，而是指出**规划、恢复和泛化的上限正在由前沿 LLM + Coding Harness 快速吃下**，这与昨天的 Agent2Body（CLI 智能体零样本碾压 XR-1）以及今天的 Second Nature 高度呼应。"
+          }
+        },
+        {
+          "id": "2027-01-01-qmimic-g1-10min",
+          "date": "2026-12-31",
+          "category": "papers",
+          "title": "QMimic：ETH 证明无需世界模型！纯无模型离策略 RL 单卡 RTX 5090 十分钟教 Unitree G1 学会 12.95 万条动作",
+          "summary": "苏黎世联邦理工（Raffaello D'Andrea 团队）扩展 HE-FastSAC 并简化动作采样器；在 BONES-SEED 全部 129,514 条动作上仅训 10 分钟，精度追平世界模型方案 MimicNow。",
+          "metrics": [
+            "1×RTX 5090 训练仅 10 分钟",
+            "129,514 条动作单策略全通",
+            "Unitree G1 追平 MimicNow"
+          ],
+          "tags": [
+            "QMimic",
+            "Unitree G1",
+            "动作模仿",
+            "无模型RL",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.49114 — QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
+              "url": "https://arxiv.org/abs/2612.49114"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.49114v1/figures/teaser/strip.png",
+                "caption": "QMimic 在 Unitree G1 上单卡 10 分钟学会 BONES-SEED 129,514 条高动态全身动作"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "以前大家想用单个策略教会人形机器人模仿超过 10 万条动作，几乎都默认必须先练一个“世界模型”或者用“可微仿真器”来反向传播梯度。ETH 的 Raffaello D'Andrea 团队刚发了篇极干脆的报告 QMimic，直接打破了这个执念：**不需要世界模型，也不需要仿真梯度，纯靠无模型离策略强化学习（Model-Free Off-Policy RL）**，一张消费级 **RTX 5090** 跑 **10 分钟**，就能让仿真 **Unitree G1** 学会 BONES-SEED 数据集里的全部 **129,514 条动作**。",
+            "background": "在人形机器人全身动作追踪（Motion Tracking / Mimic）领域，在线策略 RL（如传统 PPO）样本效率低，训十万条动作非常慢；而为了求快，近期的热门方法（如 MimicNow、部分世界模型方法）往往得额外维护一套可微物理模型或学出来的世界模型，工程复杂度高、超参难调且容易模型失真。",
+            "highlights": [
+              "**核心配方极简**：QMimic 基于近期的离策略强力算法 **HE-FastSAC** 进行规模化扩展，并搭配一个**简化版动作采样器**。打个比方，如果说传统 PPO 是“每次摔完就把经验全扔掉重新练”，而世界模型路线是“先花大力气造个虚拟物理脑子再抄作业”，QMimic 就是“把高效经验回放池做大做好，直接用真实仿真反馈把动作练到滚瓜烂熟”。",
+              "**惊人的训练效率**：在包含 **129,514 条动作**的超大规模数据集 **BONES-SEED** 上，从零开始训练单个统一策略追踪全部动作，在 **单张 RTX 5090** 上全程只要 **10 分钟**。",
+              "**精度对标顶尖世界模型**：最终动作追踪精度与近期代表性的世界模型方案 **MimicNow** 持平，但彻底省掉了训练世界模型和可微梯度反传的麻烦。"
+            ],
+            "comparison": [
+              {
+                "label": "训练数据集规模",
+                "value": "129,514 条（BONES-SEED）",
+                "note": "单个统一策略覆盖全部动作"
+              },
+              {
+                "label": "训练硬件与耗时",
+                "value": "1×RTX 5090 / 10 分钟",
+                "note": "完全消费级单卡，极大降低复现门槛"
+              },
+              {
+                "label": "对比方法（MimicNow）",
+                "value": "精度持平，无世界模型",
+                "note": "无需维护可微仿真器或额外学习世界模型"
+              }
+            ],
+            "takeaway": "这是本周与 **Unitree G1 / SuperMimic** 学习路线契合度最高的一篇论文！它强烈提醒我们：在全身动作模仿这个方向，别急着一上来就堆复杂的世界模型管道，**把 off-policy RL（如 HE-FastSAC）和动作采样器做对，单卡十分钟就能出惊人结果**。后续非常值得跟踪作者是否会开源代码及真机 G1 Sim-to-Real 部署效果。"
+          }
+        },
+        {
+          "id": "2027-01-01-world-model-replay-gap",
+          "date": "2026-12-31",
+          "category": "papers",
+          "title": "世界模型“看着像成功”却回放翻车：27.0% 视觉通过的轨迹开环回放失败，闭环反馈可救回 71.3%",
+          "summary": "在 LIBERO 上对 4,500 条 WoVR 世界模型筛选动作做配对实测，揭示“视觉奖励说成功”≠“真机按动作回放能成功”，也同样出现在 OpenSora 视频里。",
+          "metrics": [
+            "27.0% 视觉通过轨迹回放失败",
+            "71.3% 失败起点闭环可救回",
+            "4,500 条 WoVR + LIBERO 配对"
+          ],
+          "tags": [
+            "世界模型",
+            "评测陷阱",
+            "LIBERO",
+            "VLA",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.47436 — Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+              "url": "https://arxiv.org/abs/2612.47436"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.47436v1/figures/generated.png",
+                "caption": "世界模型生成的视觉“成功”视频与真实仿真器动作回放对比，揭示 27.0% 的幻觉成功缺口"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "现在很多团队爱用视频世界模型（比如 WoVR、OpenSora）来给机器人当“考场”或筛动作：如果生成的视频里看起来任务完成了，就觉得这串动作没问题。这篇论文泼了一盆极有价值的冷水：在 **4,500 条**配对实测里，被视觉奖励模型判为“成功”的动作序列，拿回真实 LIBERO 仿真器原样回放时，居然有 **27.0%** 直接翻车！",
+            "background": "生成式世界模型最大的隐患就是“画面合理但物理不对”——比如物体自己顺着夹爪吸进去、碰撞稍微穿模了一下。如果下游直接拿它生成的动作做开环执行，或者拿它当唯一的评分裁判，就会把大量“看起来很美”的失败轨迹混进数据或评测里。",
+            "highlights": [
+              "**严苛配对实验设计**：团队先让 VLA 策略在 **WoVR** 世界模型的视觉反馈下挑选出 **4,500 条**动作序列，再分别做两件事：① 把动作序列原样在真实 **LIBERO** 仿真器里开环回放；② 让同一个策略在真实仿真器反馈下从同一初始状态闭环重跑。",
+              "**两个反直觉的硬数字**：① 被视觉奖励模型判为“成功”的轨迹里，**27.0%**（95% 置信区间 25.2%–28.8%）在真实回放中失败；② 更关键的是，从这些翻车轨迹的同一个初始状态出发，只要允许策略看到真实反馈（闭环），它有 **71.3%** 的概率能把任务做成功！说明**很多时候不是策略不行，而是世界模型里攒出来的开环动作串不可靠**。",
+              "**连人类肉眼也被骗**：类似翻车同样出现在 **OpenSora** 生成的视频里；而且很多人类观察者在单看视频时，也经常把实际会失败的序列预测成“成功”，哪怕他们在看完配对视频后能指出画面差异。"
+            ],
+            "comparison": [
+              {
+                "label": "视觉成功轨迹的回放失败率",
+                "value": "27.0%（95% CI 25.2–28.8%）",
+                "note": "超过四分之一的“好评”轨迹在物理回放中翻车"
+              },
+              {
+                "label": "失败起点的闭环救回率",
+                "value": "71.3%",
+                "note": "切回真实反馈后策略本身大部分能完成任务"
+              },
+              {
+                "label": "历史数据预警（LIBERO-Goal）",
+                "value": "60 条历史/任务有帮助",
+                "note": "逻辑回归/最近邻可筛掉更多失败，但会误杀部分成功；Spatial 上效果较弱"
+              }
+            ],
+            "takeaway": "这对所有用世界模型做 VLA 评估、RL 奖励或数据筛选的团队都是必读避坑指南：**千万别把“生成视频里的成功”和“物理可执行的动作成功”画等号**。在关键部署前，要么结合真实仿真器/真机闭环校验，要么对高风险开环回放引入历史执行先验进行过滤。"
+          }
+        },
+        {
+          "id": "2027-01-01-second-nature-rua",
+          "date": "2026-12-31",
+          "category": "papers",
+          "title": "Second Nature：让 Robot-Use Agent 把“深思熟虑”练成“肌肉记忆”，LIBERO 成功率反升且中位耗时提速 15×",
+          "summary": "同一模型整合慢思考（推理）与快习惯（直觉）双模式；行为监控器发现异常时切回慢思考救场，再把成功经验反哺下一轮巩固。",
+          "metrics": [
+            "习惯模式 84.7% vs 推理 83.7%",
+            "中位任务耗时提速 15×",
+            "即将开源代码"
+          ],
+          "tags": [
+            "Robot-Use Agent",
+            "快慢系统",
+            "习惯巩固",
+            "LIBERO",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.47702 — Second Nature: Consolidating Experience and Reasoning into the Habits of a Robot-Use Agent",
+              "url": "https://arxiv.org/abs/2612.47702"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.47702v1/figures/teaser.png",
+                "caption": "Second Nature 双模式循环：先用思考模式探索，再将成功经验沉淀为 15× 更快的习惯模式"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.47702v1/figures/method.png",
+                "caption": "部署期由行为监控器动态切换慢思考与快习惯，并将救场成功轨迹回流用于下一轮巩固"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "Robot-Use Agent（RUA）之所以慢，是因为它干啥都要先写一大段推理——就像老司机开车却每次踩刹车都得背一遍驾校口诀。Second Nature 这篇论文把“快思考/慢思考”装进了**同一个模型**里：平时练车时用慢思考，练熟后把成功经验巩固成“肌肉记忆（习惯模式）”，部署时直接猛冲，遇到不对劲再切回慢思考救场。结果中位耗时直接提速 **15 倍**，成功率还涨了 1 个点。",
+            "background": "大模型驱动的机器人智能体泛化很强，但每动一下都先做显式推理（Chain-of-Thought）导致在熟悉任务上慢得让人抓狂；如果直接把推理全砍掉，遇到新场景或异常又容易瞬间抓瞎。",
+            "highlights": [
+              "**单模型双模式循环**：**Thinking 模式**（慢思考）负责逐动作推理应对新指令；模型把自己成功的轨迹经验蒸馏巩固进 **Habitual 模式**（快习惯，跳过显式推理直接出动作）。",
+              "**行为监控 + 救场反哺**：部署时默认跑快习惯，一旦行为监控器察觉到失败迹象（比如卡住、进度异常），立刻唤醒慢思考接管救场；而**连同被救场成功在内的所有好轨迹**，都会喂进下一轮巩固，让习惯越来越稳。",
+              "**很有意思的心理学副作用发现**：论文发现，练得越熟的“第二天性（习惯）”，在**目标突然改变时反而越难改掉**！这说明慢思考的一个核心价值不只是解难题，更是**及时认出“虽然看着眼熟，但这次得换个做法”**。"
+            ],
+            "comparison": [
+              {
+                "label": "LIBERO 熟悉任务成功率",
+                "value": "84.7% vs 83.7%",
+                "note": "快习惯模式反而比全程慢思考高 1.0 pp"
+              },
+              {
+                "label": "中位单局耗时",
+                "value": "提速 15×",
+                "note": "大幅消除熟悉场景里的冗余推理等待"
+              },
+              {
+                "label": "开源状态",
+                "value": "论文承诺即将开源",
+                "note": "单个模型即可完成双模式切换，无需维护多套权重"
+              }
+            ],
+            "takeaway": "这是本周继昨天 `LazyRUA` 和 `Uni-MemRSI` 之后，**Robot-Use Agent 提速与经验沉淀**方向的又一力作，而且思路非常贴近人类神经科学。在做 RUA 或 Fast-RUA 真机部署时，“快习惯默认跑 + 异常监测切回慢推理”是兼顾速度与泛化的黄金架构。"
+          }
+        },
+        {
+          "id": "2027-01-01-robomurphy-traps",
+          "date": "2026-12-31",
+          "category": "papers",
+          "title": "RoboMurphy：专坑 Robot-Use Agent 的“墨菲定律”基准，四连物理陷阱下平均成功率从 64.4% 腰斩至 27.0%",
+          "summary": "Isaac Sim 5.1 构建 101 个双臂桌面任务、202 个场景，埋入超重物体、旋钮锁抽屉、卡死盖子与断电电器等隐蔽物理陷阱，评测 886 局揭示闭环物理推理短板。",
+          "metrics": [
+            "Easy 64.4% → Pro 27.0%",
+            "总平均 45.5%（4 全测模型）",
+            "101 双臂任务 / 202 配对场景"
+          ],
+          "tags": [
+            "RoboMurphy",
+            "Robot-Use Agent",
+            "物理推理",
+            "Isaac Sim",
+            "arXiv"
+          ],
+          "sources": [
+            {
+              "title": "arXiv:2612.47970 — RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps",
+              "url": "https://arxiv.org/abs/2612.47970"
+            }
+          ],
+          "media": {
+            "images": [
+              {
+                "url": "https://arxiv.org/html/2612.47970v1/teaser.png",
+                "caption": "RoboMurphy 的“墨菲定律”桌面陷阱示例：锁死的旋钮抽屉、超重物体、断电设备等隐蔽物理障碍"
+              },
+              {
+                "url": "https://arxiv.org/html/2612.47970v1/pipeline.png",
+                "caption": "每组任务均配有陷阱版与无陷阱反事实对照场景，专项检验闭环失败诊断与纯连续控制恢复"
+              }
+            ]
+          },
+          "detail": {
+            "tldr": "真实世界从来不会像演示视频里那样一帆风顺——墨菲定律说“会出错的事一定会出错”。RoboMurphy 专门给风头正劲的 Robot-Use Agent（RUA）设计了一个“整蛊考场”：在桌面任务里埋进 1 到 4 个肉眼很难提前看出的**连锁物理陷阱**（比如抽屉被旋钮锁着、锅太重抬不动、盖子卡死了、电器没插电），结果四款全测模型在单陷阱下还能拿 64.4%，一到四连陷阱直接崩到 **27.0%**。",
+            "background": "目前 RUA 评测大多停留在“正常标称操作”（物体位置规整、机关一拉就开），模型靠视觉提示顺水推舟就能拿高分。但真进家庭或实验室，经常遇到“怎么拉不开？是不是被锁住了？”这类必须通过**试错反馈 + 物理因果推理**才能解决的隐蔽障碍。",
+            "highlights": [
+              "**101 任务 / 202 反事实配对场景**：基于 **Isaac Sim 5.1** 搭建双臂桌面环境，横跨 **4 个难度层级、5 大核心支柱和 5 种室内主题**。最严谨的设计在于：每个带 1–4 个连锁陷阱的场景，都配了一个**无陷阱反事实对照场景**，确保考的是“排障能力”而不是“任务本身太难”。",
+              "**专门拷问纯连续控制闭环恢复**：不给模型高层作弊按钮，必须自己通过底层工具调用去碰一碰、感受拉不动或没反应、推断物理原因，再调整策略解除陷阱继续完成任务。",
+              "**886 局实测成绩**：5 个模型累计跑了 **886 局**（其中 4 个模型跑满全部 101 个任务），随着陷阱链条变长，成功率呈断崖式下跌。"
+            ],
+            "comparison": [
+              {
+                "label": "Easy（单陷阱）",
+                "value": "64.4%",
+                "note": "4 个全测模型均值"
+              },
+              {
+                "label": "Pro（四连物理陷阱）",
+                "value": "27.0%",
+                "note": "较单陷阱直接暴跌 37.4 个百分点"
+              },
+              {
+                "label": "全部 101 任务 Trap 均值",
+                "value": "45.5%",
+                "note": "暴露出严重的闭环动力学推理与恢复短板"
+              }
+            ],
+            "takeaway": "把 RoboMurphy 和今天的 Pantheon 报告放在一起看特别清醒：虽然常规 RoboDojo 基准上 Coding Harness 大模型已经刷到了 92.5%，但在**需要真实动力学试错的隐蔽物理陷阱**面前，RUA 还远远没有毕业。这套基准很适合作为后续评估“世界模型/力反馈/RUA 闭环纠错”的试金石。"
+          }
+        }
+      ]
+    },
     {
       "issueNo": "14",
       "date": "2026-12-31",
